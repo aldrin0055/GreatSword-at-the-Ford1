@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"1.9",d:"26 December 2026",t:"One very long cut",l:["A new hero: Ysra, who fights with a katana longer than she is tall. She makes few attacks, but each one is huge.","Two great skills, Quiet Horizon and Three Breaths, and a finisher where she simply walks past.","She has two class upgrades, a passive, a trigger skill and a Japanese voice. In a saved game she is waiting on your bench."]},
 {v:"1.8",d:"26 December 2026",t:"Twin swords and dancing fans",l:["Ren's Tempest blade class now fights with two swords: new poses, new combos and two new great skills, Thunder Spiral and Thunder Crossing.","A new hero: Sorrel, the fan dancer. She heals the whole squad at once, hands out extra moves, and still fights.","Sorrel dances her gifts in the middle of the field, where everybody can see.","Sorrel has two class upgrades of her own, a finisher and a Japanese voice. In a saved game she is waiting on your bench."]},
 {v:"1.7",d:"26 December 2026",t:"Tao's echo",l:["The mountain and the hand are gone from Tao's skills. His blows now end in echoes that spread out and repeat.","His finisher is now called Last Echo."]},
 {v:"1.6",d:"26 December 2026",t:"Tao, in jade ink",l:["New effects for all of Tao's great skills: painted fists, hills that rise behind the enemy, war drums, and a hand seal to finish.","The circles and signs in the sky are gone from every hero's skills, so the fight is easier to see."]},
