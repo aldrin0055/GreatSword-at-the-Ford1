@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Greatsword at the ford</title>
+<meta name="claude:search" content="A playable turn-based tactics game in the browser with original pixel art. Move squads across a living map of tiles, capture towns, spend valor, then watch team battles play out on a 3 by 6 grid. Riders, flyers, a lycan, monsters, and an auto mode.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Alegreya+SC:wght@700;800&family=Alegreya+Sans+SC:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="stage">
+  <h1 class="sr">Greatsword at the ford</h1>
+  <canvas id="map" width="1152" height="864" tabindex="0" aria-label="Campaign map. Keys 1 to 4 choose a squad, arrow keys move the pointer from tile to tile, Enter moves or attacks, U takes a move back, E ends the turn, T suggests a move, A switches auto."></canvas>
+  <canvas id="fight" width="1280" height="960" hidden role="img" aria-label="Squad battle on a three by six grid. Open the squad sheet on the map to change formation with the keyboard."></canvas>
+  <div id="clock"><button id="play" class="go">End turn</button><button id="pace" title="Show enemy reach" aria-label="Show enemy reach" aria-pressed="false">Reach</button><button id="tipb" title="Suggest a move" aria-pressed="false" data-ic="tip!">Suggest a move</button><button id="auto" title="Auto: squads move and fight by themselves" aria-pressed="false" data-ic="auto">Auto</button><button id="menub" data-ic="menu!">Menu</button></div>
+  <button id="goal" title="Show the enemy leader"></button>
+  <p id="log" role="status"></p>
+  <aside id="info" aria-label="Squad sheet" hidden></aside>
+  <div id="dock"><div id="acts"></div><div id="team" role="group" aria-label="Your squads"></div></div>
+  <div id="fbar" hidden><button id="fast" title="Speed" aria-label="Speed 1 times">1×</button><button id="skip" data-ic="skip!">Skip</button></div>
+  <div id="loot" role="status" hidden></div>
+  <div id="over" hidden><h2 id="overt"></h2><p id="overp"></p><button id="again" data-ic="again">Play again</button></div>
+</main>
+<dialog id="menu" aria-labelledby="mtitle">
+  <div class="vhead"><h2 id="mtitle">Menu</h2><button id="mclose" class="go" data-ic="play">Back to game</button></div>
+  <h3>Your army</h3>
+  <div class="tools"><button id="squads" data-ic="team">Squads</button><button id="people" data-ic="people">Characters</button><button id="gearb" data-ic="bag">Gear</button><button id="viewer" data-ic="moves">Moves</button></div>
+  <h3>Game</h3>
+  <div class="tools"><button id="savesb" data-ic="save">Saves</button><button id="homeb" data-ic="hold">Main menu</button><button id="newsb" data-ic="info">What's new</button><button id="restart" data-ic="again">Restart</button></div>
+  <h3>Settings</h3>
+  <div class="tools"><button id="scenes" data-ic="scenes" aria-pressed="true">Show battles</button><button id="tipsb" data-ic="tip" aria-pressed="true">Tips</button><button id="cool" data-ic="cool" title="Uses less battery: 30 pictures a second" aria-pressed="false">Cool phone</button><button id="gentle" data-ic="feather" title="No flashes, shaking or zooming" aria-pressed="false">Gentle effects</button><button id="sound" data-ic="sound" aria-pressed="true">Sound</button></div>
+  <div id="vols" role="group" aria-label="Volume"><label>Music<input type="range" min="0" max="100" step="5" data-v="music"><output></output></label><label>Effects<input type="range" min="0" max="100" step="5" data-v="fx"><output></output></label><label>Voices<input type="range" min="0" max="100" step="5" data-v="voice"><output></output></label></div><details class="vcred"><summary>Voice credits</summary><p>Japanese voices made with VOICEVOX.</p><p lang="ja">VOICEVOX:東北ずん子、VOICEVOX:離途、VOICEVOX:白上虎太郎、VOICEVOX:WhiteCUL、VOICEVOX:九州そら、VOICEVOX:麒ヶ島宗麟、VOICEVOX:剣崎雌雄、VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:満別花丸、VOICEVOX:雨晴はう、VOICEVOX:冥鳴ひまり、VOICEVOX:春日部つむぎ、VOICEVOX:黒沢冴白、VOICEVOX:†聖騎士 紅桜†、VOICEVOX:あんこもん、VOICEVOX:中部つるぎ、VOICEVOX:四国めたん、VOICEVOX:あいえるたん、VOICEVOX:ちび式じい、VOICEVOX:猫使アル、VOICEVOX:小夜/SAYO、VOICEVOX:猫使ビィ、VOICEVOX:波音リツ、VOICEVOX:春歌ナナ、VOICEVOX:ナースロボ＿タイプＴ、VOICEVOX:雀松朱司、VOICEVOX:東北イタコ</p></details>
+  <h3>How to play</h3>
+  <div id="help">
+    <details open><summary data-ic="flag">The basics</summary><ul>
+      <li><b>Win</b> by beating the enemy leader before the turns run out.</li>
+      <li><b>You lose</b> if Ren falls, the enemy takes your camp, or time runs out.</li>
+      <li><b>Each turn</b> every squad can move once and attack once. Tap a blue tile to move, or an enemy to attack.</li>
+      <li><b>Undo</b> takes back a move. <b>The light bulb</b> suggests one. <b>Auto</b> plays for you until you press it again.</li>
+    </ul></details>
+    <details><summary data-ic="plain">The map</summary><ul>
+      <li><b>Forests and hills</b> are slower to enter but protect you.</li>
+      <li><b>Rivers</b> are crossed by bridge, or by any squad with a flyer. Riders move 1 tile further.</li>
+      <li><b>Towns:</b> end your turn on one to take it. They give valor and coins, and heal squads resting there. Taking both enemy towns stops reinforcements.</li>
+      <li><b>The eye</b> shows every tile the enemy could strike next turn.</li>
+      <li><b>Merge</b> two small squads with the button that has the other leader's name. Split sends them back.</li>
+    </ul></details>
+    <details><summary data-ic="fight">Battles</summary><ul>
+      <li><b>Best</b> finds a good formation and tactic. You can also drag people yourself.</li>
+      <li><b>Front column</b> hits harder up close. <b>Back column</b> takes less from bows and magic.</li>
+      <li><b>Clash:</b> when two close-range fighters stand in front and face each other in the same row, their attack often becomes a clash. The stronger one usually wins and hits for half as much again. Crossed swords before the fight show who may clash. Up to two a battle.</li>
+    <li><b>Weapons:</b> sword beats axe, axe beats lance, lance beats sword.</li>
+      <li><b>Neighbours</b> can team up for combos, up to twice a battle.</li>
+      <li><b>Orders</b> cost valor and help the whole squad for one battle.</li>
+      <li><b>Plans</b> tell each fighter what to do, when, and to whom.</li>
+      <li><b>Bosses</b> change at 60% and 30% health. They mark your fighters in red, then land a great blow. Hit their weak spot, or hit them hard, to stop it.</li>
+      <li><b>The win chance</b> is a guide. Every fight goes a little differently.</li>
+    </ul></details>
+    <details><summary data-ic="chart">Growing stronger</summary><ul>
+      <li><b>Camp</b> comes after each chapter. Everyone heals, and the fallen return.</li>
+      <li><b>Levels</b> give 2 points each to spend on stats. At levels 5 and 10 you choose a new skill.</li>
+      <li><b>Class upgrades:</b> at level 10 each hero picks one of two advanced classes, with a new outfit, a new skill and better stats.</li>
+      <li><b>Gear:</b> everyone can carry a weapon, armour and a charm. Beaten squads drop items and coins.</li>
+      <li><b>Shop and tavern</b> sell gear and hire new people, with a new selection each chapter.</li>
+    </ul></details>
+    <details><summary data-ic="save">Saving</summary><ul>
+      <li>The game saves itself after every move and fight. Press Continue to carry on.</li>
+      <li><b>Saves</b> has three slots of your own.</li>
+    </ul></details>
+  </div>
+</dialog>
+<dialog id="home" aria-labelledby="htitle">
+  <canvas id="hview" role="img" aria-label="A swordsman sits on a rock under a great tree, his sword beside him, looking over a green valley to a castle. Clouds drift and the grass sways."></canvas>
+  <div id="hmenu"><h1 id="htitle"><span>Greatsword</span><svg viewBox="0 0 330 30" aria-hidden="true"><defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#cfd8f0"/><stop offset=".5" stop-color="#8c9ac4"/><stop offset="1" stop-color="#5c6a9c"/></linearGradient></defs><path d="M2 15a6 6 0 1 1 12 0a6 6 0 1 1-12 0z" fill="#f0c050"/><path d="M13 11.500h36v7H13z" fill="#4a3020"/><path d="M19 11.500l4 7M27 11.500l4 7M35 11.500l4 7" stroke="#c09060" stroke-width="1.500"/><path d="M47 1l9 3v22l-9 3z" fill="#f0c050"/><path d="M56 6h244l28 9-28 9H56z" fill="url(#hb)"/><path d="M62 13.500h222l6 1.500-6 1.500H62z" fill="#c07a34"/></svg><i>at the ford</i></h1>
+  <nav aria-label="Main menu"><button id="hgo" class="go" hidden><b data-ic="play">Continue</b><small id="hinfo"></small></button><button id="hnew" data-ic="fight">New game</button><button id="hspire" data-ic="tower">Endless tower</button><button id="hchap" data-ic="flag">Chapters</button><button id="hload" data-ic="save">Load</button><button id="hcuts" data-ic="scenes">Cutscenes</button><button id="hpeople" data-ic="people">Characters</button><button id="hsound" data-ic="sound" aria-pressed="true">Sound</button><button id="hnews" data-ic="info">What's new</button></nav></div>
+</dialog>
+<dialog id="saves" aria-labelledby="stitle">
+  <div class="vhead"><h2 id="stitle">Your games</h2><button id="sclose" data-ic="close!">Close</button></div>
+  <div id="slist"></div>
+  <p id="snote" class="note" role="status"></p>
+  <div class="bfoot"><button id="snew" data-ic="fight">New game</button></div>
+</dialog>
+<dialog id="story" aria-labelledby="sname">
+  <canvas id="sback" width="960" height="540" aria-hidden="true"></canvas><h2 id="scard" hidden></h2><button id="sskip" data-ic="skip">Skip</button>
+  <div class="talk"><div class="duet" aria-hidden="true"><canvas id="sface" width="480" height="480"></canvas><canvas id="sface2" width="480" height="480"></canvas></div><div class="sbox"><h3 id="sname"></h3><p id="stext" aria-live="polite"></p><div class="sfoot"><small id="sdots"></small><button id="snext" class="go">Next</button></div></div></div>
+</dialog>
+<dialog id="camp" aria-labelledby="camptitle">
+  <canvas id="cfire" width="1280" height="400" role="img" aria-label="Your leaders around a campfire at night"></canvas>
+  <div class="vhead"><div><h2 id="camptitle">Campfire</h2><p id="cwhere"></p></div><button id="ctalk">Talk</button><button id="cspread" data-ic="auto">Choose for me</button></div>
+  <div class="cgrid"><div id="clist" role="group" aria-label="Your company"></div><div id="cone"></div></div>
+  <div class="bfoot"><p id="cleft" class="note" role="status"></p><button id="chome" data-ic="hold">Main menu</button><button id="cshop" data-ic="shop">Shop</button><button id="ctav" data-ic="tavern">Tavern</button><button id="cgear" data-ic="bag">Gear</button><button id="cgo" class="go" data-ic="play">March on</button></div>
+</dialog>
+<dialog id="talks" aria-labelledby="ktitle"><div class="vhead"><h2 id="ktitle">Around the fire</h2><button id="kclose" data-ic="close!">Close</button></div><div id="klist"></div></dialog>
+<dialog id="gear" aria-labelledby="gtitle">
+  <div class="vhead"><h2 id="gtitle">Gear</h2><strong id="gcoins"></strong><button id="gshop" data-ic="shop">Shop</button><button id="gbest" data-ic="auto">Best fit</button><button id="gclose" data-ic="close!">Close</button></div>
+  <div class="cgrid"><div id="gwho" role="group" aria-label="Your company"></div><div id="gone"></div></div><p id="gmsg" class="note" role="status"></p>
+</dialog>
+<dialog id="chaps" aria-labelledby="chapt"><div class="vhead"><h2 id="chapt">Choose a chapter</h2><button id="chapx" data-ic="close!">Close</button></div><p class="note">Start a new game at any chapter. Your army arrives with the levels, coins and gear to match.</p><div id="chapl"></div></dialog>
+<dialog id="town" aria-labelledby="ttitle">
+  <div class="tshow"><canvas id="tscene" width="1280" height="480" role="img" aria-label="Inside, by lamplight"></canvas><div class="tname"><h2 id="ttitle"></h2><p id="tsub"></p></div></div>
+  <div class="vhead"><button id="tshop" data-ic="shop" aria-pressed="true">Shop</button><button id="ttavern" data-ic="tavern" aria-pressed="false">Tavern</button><strong id="tcoins"></strong><button id="tclose" data-ic="close!">Close</button></div>
+  <div id="tlist"></div><p id="tmsg" class="note" role="status"></p>
+</dialog>
+<dialog id="chest" aria-labelledby="ctitle"><h2 id="ctitle">The chief's chest</h2><p class="note">There is only time to carry one thing. Which do you take?</p><div id="cpicks"></div></dialog>
+<dialog id="build" aria-labelledby="btitle">
+  <div class="vhead"><h2 id="btitle">Build your squads</h2><p id="bcount"></p></div>
+  <div id="bdiff" class="pick" role="group" aria-label="Difficulty"></div><p id="bmsg" role="status"></p>
+  <section class="bbar"><h3>Bench</h3><div id="bbench"></div></section>
+  <div id="bsq"></div>
+  <div class="blow"><section id="bwho"></section></div>
+  <p class="note">The numbers show damage dealt to damage taken against each enemy squad, as a rough guide on open ground. Terrain and support change the real fight.</p>
+  <div class="bfoot"><button id="bshop" data-ic="shop">Shop</button><button id="btav" data-ic="tavern">Tavern</button><button id="bgear" data-ic="bag">Gear</button><button id="bpeople" data-ic="people">Characters</button><button id="breset" data-ic="again">Reset</button><button id="bgo" class="go" data-ic="fight">Start</button></div>
+</dialog>
+<dialog id="chars" aria-labelledby="chtitle">
+  <div class="vhead"><h2 id="chtitle">Characters</h2><div id="ctabs" role="tablist" aria-label="Pages"></div><button id="cclose" data-ic="close!">Close</button></div>
+  <div id="cwho" role="group" aria-label="Choose a character"></div>
+  <div class="cbody"><div class="cleft"><div id="cname" class="cname"></div><div class="cshow"><div class="cfacew"><canvas id="cface" width="480" height="480" role="img" aria-label="Portrait"></canvas><div id="cmood" role="group" aria-label="Expression"></div></div><canvas id="cview" width="630" height="420" role="img" aria-label="Move preview"></canvas></div><div id="cpick" hidden></div></div><div id="cinfo" tabindex="0" role="tabpanel"></div></div>
+</dialog>
+<dialog id="anims" aria-label="Animations">
+  <div class="vhead"><h2>Animations</h2><button id="vclose" data-ic="close!">Close</button></div>
+  <div class="vbody"><canvas id="view" width="640" height="512" role="img" aria-label="Animation preview"></canvas><div><div id="vanim" class="pick"></div></div></div>
+  <div id="vwho" class="pick"></div>
+</dialog>
+<script src="pulse.js"></script>
+<script src="icons.js"></script>
+<script src="fit.js" defer></script>
+<script src="scenery.js"></script>
+<script src="world.js"></script>
+<script src="rules.js"></script>
+<script src="ranks.js"></script>
+<script src="plans.js"></script>
+<script src="arcane.js"></script><script src="puppet.js"></script><script src="cast.js"></script>
+<script src="voices.js"></script>
+<script src="shows.js"></script>
+<script src="finish.js"></script><script src="monsters.js"></script><script src="reaper.js"></script>
+<script src="brush.js"></script><script src="props.js"></script><script src="stage.js"></script>
+<script src="game.js"></script>
+<script src="audio.js"></script>
+<script src="living.js"></script><script src="chars.js"></script><script src="guide.js"></script>
+<script src="home.js"></script>
+<script src="scenes.js"></script><script src="story.js"></script>
+<script src="gear.js"></script>
+<script src="town.js"></script>
+<script src="cuts.js"></script>
+<script src="tower.js"></script>
+<script src="saves.js"></script>
+<script src="news.js"></script>
+<script src="pad.js"></script>
+<script src="second.js"></script>
+
+</body></html>

@@ -1,0 +1,18 @@
+"use strict";
+/* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
+const NEWS=[
+{v:"1.3",d:"26 December 2026",t:"Updates you can see",l:["A loading screen shows when an update is downloading, and what is in it.","This page lists what changed in each version.","The whole game can be saved on the device for playing without internet."]},
+{v:"1.2",d:"26 December 2026",t:"Two screens",l:["On the AYN Thor, the buttons can sit on the lower screen, leaving the upper one clear for battles."]},
+{v:"1.1",d:"26 December 2026",t:"Controllers",l:["The whole game can be played with buttons and sticks.","A and B can be swapped. See Menu, Controller."]},
+{v:"1.0",d:"26 December 2026",t:"First version on the web",l:["Heroes have their own sign in the sky during great skills.","New painted effects for every hero, boss and monster.","Clashes: two front fighters lock weapons, and the winner strikes with a finisher.","The back row is better protected from close attacks.","The endless tower is harder.","Cool phone setting, for less heat and battery use."]}];
+(()=>{const $=i=>document.getElementById(i),KEY="ford-news",L=()=>window.Loader_,mb=n=>n<1e6?Math.max(1,Math.round(n/1e3))+" KB":(n/1e6).toFixed(n<1e7?1:0)+" MB";let seen="";try{seen=localStorage.getItem(KEY)||""}catch{}
+const box=document.createElement("dialog");box.id="news";box.setAttribute("aria-labelledby","ntitle");
+box.innerHTML=`<div class="vhead"><h2 id="ntitle">What's new</h2><button id="nclose" data-ic="close!">Close</button></div><div id="nweb" hidden><p id="nsay" role="status"></p><div class="tools"><button id="ncheck" data-ic="again">Check for updates</button><button id="nall" data-ic="save">Save for offline</button></div><div id="nbar" hidden><i></i></div></div><div id="nlist">${NEWS.map((n,i)=>`<article><h3>${n.t}</h3><p class="when">Version ${n.v}${i?"":", newest"} <span>${n.d}</span></p><ul>${n.l.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")}</div>`;
+$("menu").after(box);for(const b of box.querySelectorAll("[data-ic]")){const k=b.dataset.ic,w=b.textContent;if(k.endsWith("!")){b.innerHTML=ic(k.slice(0,-1));b.setAttribute("aria-label",w);b.title=w}else b.innerHTML=il(k,w)}
+const say=t=>$("nsay").textContent=t,dots=()=>{for(const i of["hnews","newsb"])$(i)?.classList.toggle("fresh",seen!==NEWS[0].v)};
+async function left(){const n=await L().left();$("nall").hidden=!n;if(n)$("nall").querySelector("span").textContent=`Save for offline, ${mb(n)}`;return n}
+async function open(){box.showModal();box.scrollTop=0;seen=NEWS[0].v;try{localStorage.setItem(KEY,seen)}catch{}dots();$("nweb").hidden=!L();if(L()&&!busy){say(`You have version ${L().v||NEWS[0].v}.`);await left()}}
+let busy=false;$("nclose").onclick=()=>box.close();
+$("ncheck").onclick=async()=>{if(busy)return;busy=true;say("Checking for updates.");const r=await L().check();busy=false;if(r==="new"){say("An update is ready. Restarting to download it.");if(typeof save==="function"&&!window.Home_?.on)try{save()}catch{}setTimeout(()=>location.reload(),1200)}else say(r==="offline"?"No internet right now. Try again later.":"You have the newest version.")};
+$("nall").onclick=async()=>{if(busy)return;busy=true;$("nbar").hidden=false;$("nall").disabled=true;const ok=await L().all((a,b)=>{$("nbar").firstElementChild.style.width=100*a/b+"%";say(`Saving the game: ${mb(a)} of ${mb(b)}`)});busy=false;$("nbar").hidden=true;$("nall").disabled=false;await left();say(ok?"The whole game is on this device. It works without internet.":"The connection was lost. Press again to go on from here.")};
+for(const[i,f]of[["hnews",()=>{}],["newsb",()=>$("menu").close()]])if($(i))$(i).onclick=()=>{f();open()};dots();window.News_={open}})();

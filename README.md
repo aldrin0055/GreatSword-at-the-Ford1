@@ -16,6 +16,10 @@ Built-in handheld controls and Bluetooth controllers work too. The list of butto
 
 Progress is saved on the device you play on. If the phone gets warm, turn on **Menu, Cool phone**.
 
+## Changing the game
+
+The page of the game is `game.html`; `index.html` is the loading screen. After any change, add an entry to `news.js` and run `python3 tools/build.py`, so players get the update.
+
 ## Credits
 
 Japanese voices made with VOICEVOX. The full list of voices is in the game under Menu, Voice credits.
