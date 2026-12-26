@@ -173,8 +173,8 @@ const ARMY=[()=>[
   squad("m1","The Lamplighter",true,288,168,"lead",[man("gloombat","Soot bat",0,[17,5,6,9,3]),man("lanternwraith","The Lamplighter",4,[27,8,7,5,4]),man("gloombat","Soot bat",2,[17,5,6,9,3])],{ai:"guard"}),
   squad("m2","Cindermaud",true,608,312,"press",[man("dragon","Cindermaud",1,[34,8,7,6,7]),man("armadillo","Iron armadillo",0,[26,5,4,3,8]),man("orchex","Orc hexer",7,[18,8,6,6,3])],{ai:"guard"}),
   squad("boss","Orrun",true,700,258,"press",[man("warden","Orrun",1,[48,10,8,6,9]),man("bellgolem","Slag golem",0,[30,7,5,3,8]),man("bellgolem","Slag golem",2,[30,7,5,3,8]),man("lanternwraith","Ember wraith",6,[18,8,6,6,3]),man("lanternwraith","Ember wraith",8,[18,8,6,6,3])],{ai:"stay"})])];
-/* gear. k: weapon, armour or charm; w: who can hold it; t: rarity; b: stats; f: effects in battle */
-const it=(n,k,t,b,f,w)=>({n,k,t,b,f,w});
+/* gear. k: weapon, armour or charm; w: who can hold it; t: grade, 1 to 4; s: the set it belongs to; b: stats; f: effects in battle */
+const it=(n,k,t,b,f,w,s)=>({n,k,t,b,f,w,s});
 const ITEMS={
   s1:it("Militia blade","w",1,{str:1,skl:1},0,"sword"),s2:it("Heron sabre","w",2,{str:2,spd:1},{crit:6},"sword"),s3:it("Lunebreaker","w",3,{str:4},{pierce:2},"sword"),
   l1:it("Ash spear","w",1,{str:1,skl:1},0,"lance"),l2:it("Hawthorn pike","w",2,{str:2,def:1},{hit:8},"lance"),l3:it("Frostgate lance","w",3,{str:3,spd:2},{pierce:2},"lance"),
@@ -186,10 +186,24 @@ const ITEMS={
   y1:it("Paper fan","w",1,{str:1,spd:1},0,"fan"),y2:it("Lacquered fans","w",2,{str:1,spd:1},{mend:4},"fan"),y3:it("Four-season fans","w",3,{str:3,spd:2},{mend:6},"fan"),
   h1:it("Pilgrim's staff","w",1,{def:1},{mend:2},"staff"),h2:it("Lantern staff","w",2,{max:3},{mend:4},"staff"),h3:it("Abbey crozier","w",3,{max:4,def:1},{mend:7},"staff"),
   a1:it("Quilted coat","a",1,{max:3},0),a2:it("Studded vest","a",1,{def:1,max:1},0),a3:it("Traveller's cloak","a",1,{spd:1},{dodge:6}),a4:it("River mail","a",2,{def:2,max:2},0),a5:it("Fox-fur mantle","a",2,{max:3,spd:1},{dodge:8}),a6:it("Oakheart plate","a",3,{def:3,max:5},0),a7:it("Owlfeather cape","a",3,{spd:3,def:1},{dodge:12}),
-  c1:it("Copper ring","c",1,{str:1},0),c2:it("Lucky button","c",1,0,{crit:6}),c3:it("Herb pouch","c",1,0,{regrow:4}),c4:it("Archer's monocle","c",1,{skl:1},{hit:6}),c5:it("Wolf-tooth cord","c",2,{str:1,spd:1},{crit:6}),c6:it("Honeycomb locket","c",2,{max:3},{regrow:6}),c7:it("Whetstone charm","c",2,{str:1},{pierce:2}),c8:it("Bell shard","c",3,{str:2,spd:2,skl:2},0),c9:it("Ember heart","c",3,{str:2,max:4},{drain:1})};
+  c1:it("Copper ring","c",1,{str:1},0),c2:it("Lucky button","c",1,0,{crit:6}),c3:it("Herb pouch","c",1,0,{regrow:4}),c4:it("Archer's monocle","c",1,{skl:1},{hit:6}),c5:it("Wolf-tooth cord","c",2,{str:1,spd:1},{crit:6}),c6:it("Honeycomb locket","c",2,{max:3},{regrow:6}),c7:it("Whetstone charm","c",2,{str:1},{pierce:2}),c8:it("Bell shard","c",3,{str:2,spd:2,skl:2},0),c9:it("Ember heart","c",3,{str:2,max:4},{drain:1}),
+  s4:it("Tollkeeper's sabre","w",2,{str:2,def:1},{hit:6},"sword"),s5:it("Larkspur blade","w",3,{str:3,spd:2},{crit:8},"sword"),s6:it("Nightferry","w",4,{str:5,spd:2},{first:4},"sword"),
+  l4:it("Reed glaive","w",2,{str:2,spd:1},{first:2},"lance"),l5:it("Weathervane","w",3,{str:3,def:2},{hit:10},"lance"),l6:it("Dawnpiercer","w",4,{str:5,def:2},{pierce:3},"lance"),
+  x4:it("Mill hatchet","w",2,{str:2,spd:1},{crit:6},"axe"),x5:it("Cinder splitter","w",3,{str:5},{rage:3},"axe"),x6:it("Old Rumble","w",4,{str:6,max:4},{reap:6},"axe"),
+  b4:it("Hollow recurve","w",2,{str:2},{back:2},"bow"),b5:it("Rainmaker","w",3,{str:3,spd:2},{hunt:3},"bow"),b6:it("Last light","w",4,{str:5,skl:2},{back:3,crit:6},"bow"),
+  f4:it("Rope wraps","w",2,{str:2,spd:1},{dodge:6},"fist"),f5:it("Quarry gauntlets","w",3,{str:3,def:2},{rage:3},"fist"),f6:it("Avalanche hands","w",4,{str:5,spd:2},{drain:1,crit:6},"fist"),
+  g4:it("Goosefoot pistol","w",2,{str:2},{crit:8},"gun"),g5:it("Harbour rifle","w",3,{str:3,skl:3},{back:2},"gun"),g6:it("The Quiet Word","w",4,{str:5,skl:2},{crit:12},"gun"),
+  t4:it("Moth-eaten folio","w",2,{str:2,skl:1},{crit:5},"tome"),t5:it("Winter ledger","w",3,{str:3,def:1},{fresh:3},"tome"),t6:it("Unwritten book","w",4,{str:5,spd:2},{drain:1,hit:8},"tome"),
+  y4:it("Reed fans","w",2,{str:2,spd:1},{dodge:6},"fan"),y5:it("Swallowtail fans","w",3,{str:3,spd:2},{crit:8},"fan"),y6:it("Thousand-lantern fans","w",4,{str:4,spd:3},{mend:8},"fan"),
+  h4:it("Willow crook","w",2,{spd:1,max:2},{mend:3},"staff"),h5:it("Shepherd's moon","w",3,{def:2,max:3},{mend:5,pulse:1},"staff"),h6:it("Hearthstar","w",4,{max:6,def:2},{mend:10,aura:1},"staff"),
+  a8:it("Padded jack","a",1,{max:2},{ward:1}),a9:it("Bramble coat","a",2,{def:2},{thorn:2},0,"bramble"),a10:it("Warded robe","a",2,{max:3},{ward:3}),a11:it("Ferryman's coat","a",2,{def:1,max:3},0,0,"ferry"),a12:it("Watchman's furs","a",3,{def:3,max:3},{hide:2},0,"winter"),a13:it("Festival sash","a",2,{spd:2},{crit:4},0,"festival"),a14:it("Night-sky robe","a",3,{skl:2,max:4},{ward:3},0,"stars"),a15:it("Rootbound mail","a",4,{def:4,max:8},0,0,"oak"),a16:it("Courier's jacket","a",3,{spd:3,max:3},{first:2}),a17:it("Mantle of the ford","a",4,{def:2,spd:3,max:5},{dodge:12}),
+  c10:it("Ferry lantern","c",2,{skl:2},{hit:6},0,"ferry"),c11:it("Thorn brooch","c",1,{def:1},0,0,"bramble"),c12:it("Frost whistle","c",2,{spd:1},{first:3},0,"winter"),c13:it("Drummer's bell","c",2,{str:1},{crit:5},0,"festival"),c14:it("Brass astrolabe","c",3,{skl:2,spd:2},{hit:8},0,"stars"),c15:it("Acorn heart","c",3,{max:6},{pulse:1},0,"oak"),c16:it("Worn dice","c",1,0,{crit:4,dodge:3}),c17:it("Captain's whistle","c",3,{def:1},{lead:1}),c18:it("Keepsake locket","c",3,{max:3},{will:1}),c19:it("Owl feather","c",2,{skl:1,spd:1},{dodge:4}),c20:it("Splinter of the spire","c",4,{str:3,spd:2,skl:2},{ap:1}),c21:it("Harvest doll","c",2,{max:2},{reap:4}),c22:it("Riverstone","c",1,{def:1},0)};
+/* matching armour and charm: worn together they give something more */
+const SETS={bramble:{n:"Bramble",b:{def:1},f:{thorn:2}},ferry:{n:"Ferryman",b:{spd:1},f:{dodge:6}},winter:{n:"Winter watch",f:{pulse:2}},festival:{n:"Festival",b:{str:2}},stars:{n:"Stargazer",b:{str:1},f:{crit:10}},oak:{n:"Old oak",f:{will:1}}},
+  GRADE=["","Common","Rare","Wondrous","Legendary"],setIn=g=>{const L=Object.values(g||{}).map(id=>ITEMS[id]?.s).filter(Boolean);return L.find((k,i)=>L.indexOf(k)!==i)},setOf=m=>setIn(m.gear),pairOf=id=>Object.keys(ITEMS).filter(k=>k!==id&&ITEMS[k].s===ITEMS[id].s);
 const FX={crit:["+","% critical chance"],hit:["+","% accuracy"],dodge:["+","% dodge"],pierce:["Ignores "," defence"],drain:["Heals ",""],regrow:["Heals "," HP after each battle"],mend:["Heals allies for "," more"]},STATN={max:"HP",str:"strength",skl:"skill",spd:"speed",def:"defence"};
-const tells=id=>[...Object.entries(ITEMS[id].b||{}).map(([k,v])=>`+${v} ${STATN[k]}`),...Object.entries(ITEMS[id].f||{}).map(([k,v])=>k==="drain"?"Heals 3 HP with each hit":FX[k][0]+v+FX[k][1])].join(", ");
-const price=id=>[0,40,90,190][ITEMS[id].t],fits=(id,m)=>!ITEMS[id].w||ITEMS[id].w===cls(m).w;
+const tellsOf=t=>[...Object.entries(t.b||{}).map(([k,v])=>`+${v} ${STATN[k]}`),...Object.entries(t.f||{}).map(([k,v])=>k==="drain"?"heals 3 HP with each hit":FX[k]?FX[k][0]+v+FX[k][1]:MTELL[k](v))].join(", ").replace(/^./,c=>c.toUpperCase()),tells=id=>tellsOf(ITEMS[id]);
+const price=id=>[0,40,90,190,380][ITEMS[id].t],fits=(id,m)=>!ITEMS[id].w||ITEMS[id].w===cls(m).w;
 /* milestones: at levels 5 and 10 a hero picks one of two. sk: a new special skill; f: a lasting habit, or what the skill does on top */
 const AT=[5,10],ms_=(n,f)=>({n,f}),mk_=(s,f)=>({n:s.n,sk:f?{...s,f}:s});
 const MILE={
@@ -226,12 +240,12 @@ const AREA_={row:"a whole column",one:"one enemy",all:"every enemy",lane:"a whol
 const mtell=o=>{const t=o.sk?[`hits ${AREA_[o.sk.area]} at ${Math.round(o.sk.pw*100)}% power`,...twist(o.sk.f)]:Object.entries(o.f).map(([k,n])=>MTELL[k](n));return t.join(", ").replace(/^./,c=>c.toUpperCase())+"."};
 /* one habit each for people hired in a tavern */
 const QUIRK={lucky:{n:"Lucky",d:"8% more critical hits",f:{crit:8}},keen:{n:"Keen eye",d:"10% more likely to hit",f:{hit:10}},slip:{n:"Slippery",d:"8% harder to hit",f:{dodge:8}},grudge:{n:"Prickly",d:"Whoever hits them up close loses 1 HP",f:{thorn:1}},pry:{n:"Finds the gap",d:"Ignores 1 point of defence",f:{pierce:1}},warded:{n:"Superstitious",d:"Takes 2 less from magic",f:{ward:2}},hearty:{n:"Big breakfast",d:"Heals a little during battle",f:{regrow:2}},drink:{n:"Bloodthirsty",d:"Heals a little when they hit",f:{drain:1}}};
-const fx=(m,k)=>{let n=(m.fx?.[k]||0)+(QUIRK[m.q]?.f[k]||0);if(m.ms)for(const o of picks(m))n+=o.f?.[k]||0;return n},worn=(m,k)=>Object.values(m.gear||{}).reduce((n,id)=>n+(ITEMS[id]?.b?.[k]||0),0);
-const turnGear=(m,id,d)=>{const t=ITEMS[id];for(const k in t.b||{}){m[k]+=d*t.b[k];if(k==="max"&&m.hp>0)m.hp=Math.max(1,Math.min(m.max,m.hp+d*t.b[k]))}m.fx??={};for(const k in t.f||{})m.fx[k]=(m.fx[k]||0)+d*t.f[k]};
-const doff=(s,m,k)=>{const id=m.gear?.[k];if(!id)return;turnGear(m,id,-1);delete m.gear[k];s.bag.push(id)};
-const wear=(s,m,id)=>{const i=s.bag.indexOf(id);if(i<0||!fits(id,m))return false;s.bag.splice(i,1);const k=ITEMS[id].k;doff(s,m,k);(m.gear??={})[k]=id;turnGear(m,id,1);return true};
+const fx=(m,k)=>{let n=(m.fx?.[k]||0)+(QUIRK[m.q]?.f[k]||0);if(m.ms)for(const o of picks(m))n+=o.f?.[k]||0;return n},worn=(m,k)=>Object.values(m.gear||{}).reduce((n,id)=>n+(ITEMS[id]?.b?.[k]||0),SETS[setOf(m)]?.b?.[k]||0);
+const turnGear=(m,id,d)=>turnOn(m,ITEMS[id],d),turnSet=(m,d)=>{const k=setOf(m);if(k)turnOn(m,SETS[k],d)},turnOn=(m,t,d)=>{for(const k in t.b||{}){m[k]+=d*t.b[k];if(k==="max"&&m.hp>0)m.hp=Math.max(1,Math.min(m.max,m.hp+d*t.b[k]))}m.fx??={};for(const k in t.f||{})m.fx[k]=(m.fx[k]||0)+d*t.f[k]};
+const doff=(s,m,k)=>{const id=m.gear?.[k];if(!id)return;turnSet(m,-1);turnGear(m,id,-1);delete m.gear[k];turnSet(m,1);s.bag.push(id)};
+const wear=(s,m,id)=>{const i=s.bag.indexOf(id);if(i<0||!fits(id,m))return false;s.bag.splice(i,1);const k=ITEMS[id].k;doff(s,m,k);turnSet(m,-1);(m.gear??={})[k]=id;turnGear(m,id,1);turnSet(m,1);return true};
 /* what turns up: rarer things in later chapters, and never a weapon nobody in the company can hold */
-const find=(s,odds,not=[])=>{const r=Math.random(),t=r<odds[0]?1:r<odds[0]+odds[1]?2:3,men=s.units.filter(u=>!u.foe).flatMap(u=>u.m),k=["w","w","a","a","c"][Math.random()*5|0];let L=Object.keys(ITEMS).filter(id=>ITEMS[id].t===t&&ITEMS[id].k===k&&!not.includes(id)&&men.some(m=>fits(id,m)));if(!L.length)L=Object.keys(ITEMS).filter(id=>ITEMS[id].t===t&&ITEMS[id].k!=="w"&&!not.includes(id));return L[Math.random()*L.length|0]};
+const find=(s,odds,not=[])=>{const r=Math.random(),t=r<odds[0]?1:r<odds[0]+odds[1]?2:odds[0]<.5&&Math.random()<.16?4:3,men=s.units.filter(u=>!u.foe).flatMap(u=>u.m),k=["w","w","a","a","c"][Math.random()*5|0];let L=Object.keys(ITEMS).filter(id=>ITEMS[id].t===t&&ITEMS[id].k===k&&!not.includes(id)&&men.some(m=>fits(id,m)));if(!L.length)L=Object.keys(ITEMS).filter(id=>ITEMS[id].t===t&&ITEMS[id].k!=="w"&&!not.includes(id));return L[Math.random()*L.length|0]};
 const ODDS=[[.8,.2],[.4,.5],[.15,.55],[0,.5],[0,.35]];
 const loot=(s,e)=>{const c=s.ch||0,mini=miniOf(e);return{c:15+c*8+e.m.length*5+(e.id==="boss"?60:mini?30:0),id:mini?find(s,[0,c>1?.4:.75]):e.id==="boss"||/^w\d/.test(e.id)?null:find(s,ODDS[c])}};
 const several=(s,n,odds)=>{const L=[];for(let i=0;L.length<n&&i<n*20;i++){const id=find(s,odds,L);if(id&&!L.includes(id))L.push(id)}return L};
@@ -270,7 +284,7 @@ const shakeUp=e=>{const R=Math.random,T=Object.keys(TAC),O=Object.keys(ORDERS);e
 const AURA={fierce:{n:"Fierce aura",s:"25% more damage",d:"Once it is full, they deal 25% more damage for the rest of the battle."},steady:{n:"Steady aura",s:"Takes 25% less",d:"Once it is full, they take 25% less damage for the rest of the battle."},keen:{n:"Keen aura",s:"+25% critical",d:"Once it is full, their blows are 25% more likely to be critical for the rest of the battle."},gentle:{n:"Gentle aura",s:"Heals the squad",d:"Once it is full, everyone in the squad gets 5 health back."}},
   auraOf=m=>{const c=cls(m);return/staff|fan/.test(c.w)?"gentle":c.pas==="cover"||/^(hilda|soldier|warden|armadillo|bellgolem|mossgrave)$/.test(m.cls)?"steady":wpn(m).far||m.cls==="isla"?"keen":"fierce"},GLOW={hit:21,crit:12,kill:18,hurt:14,dodge:10,fall:11};
 /* Pure and seeded: one roll always plays out the same way, so the stage can show it blow by blow. flat: ignore terrain, neighbours and support, for the squad builder. */
-function sim(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m).find(o=>o.f?.[k])?.n||(QUIRK[m.q]?.f[k]?QUIRK[m.q].n:"Drain");
+function sim(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m).find(o=>o.f?.[k])?.n||ITEMS[Object.values(m.gear||{}).find(id=>ITEMS[id].f?.[k])]?.n||(SETS[setOf(m)]?.f?.[k]?SETS[setOf(m)].n:0)||(QUIRK[m.q]?.f[k]?QUIRK[m.q].n:"Drain");
   // relics from the tower: rules that only your side plays by
   const REL=S.spire?.relics||[],rl=REL.length?(m,k)=>REL.includes(k)&&!own.get(m)?.foe:()=>false,room=m=>rl(m,"twin")?0:m.max-hp[m.id];
   const land=q=>flat?{a:0,d:0}:World.land(q.x,q.y);
@@ -404,9 +418,9 @@ function sim(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m)
     if(e.k==="act"&&/^special/.test(e.an)&&!e.cue&&up(own.get(e.x)).some(k=>k!==e.x&&cue(k,"allyskill",e.tg.flat()[0].y)))return}};
   // Rafe's curse: badly hurt, he becomes something else for the rest of the battle
   const shift=()=>{for(const m of own.keys())if(m.cls==="rafe"&&low(m)&&hp[m.id]>0&&!used["ly"+m.id]){used["ly"+m.id]=1;const n=Math.min(8,room(m));hp[m.id]+=n;ev.push({k:"shift",x:m,n:PAS.rafe.n,tg:[{y:m,heal:n,left:hp[m.id]}]})}};shift();stirs();
-  for(const m of own.keys())if(m.ms&&fx(m,"raise")){const q=own.get(m);wall[q.id]=(wall[q.id]||0)+fx(m,"raise");ev.push({k:"buff",x:m,n:by_(m,"raise"),cue:WHEN.start,say:"Shielded",shield:true,tg:up(q).map(y=>({y})),ap:ap[m.id]})}
+  for(const m of own.keys())if(fx(m,"raise")){const q=own.get(m);wall[q.id]=(wall[q.id]||0)+fx(m,"raise");ev.push({k:"buff",x:m,n:by_(m,"raise"),cue:WHEN.start,say:"Shielded",shield:true,tg:up(q).map(y=>({y})),ap:ap[m.id]})}
   if(!flat)for(const m of mixed([...own.keys()]))if(rnd()<.6)cue(m,"start");
-  const pulse=()=>{for(const m of own.keys())if(m.ms&&hp[m.id]>0&&room(m)>0&&fx(m,"pulse")){const n=Math.min(fx(m,"pulse"),m.max-hp[m.id]);hp[m.id]+=n;ev.push({k:"heal",x:m,n:by_(m,"pulse"),cue:"Each round",tg:[{y:m,heal:n,left:hp[m.id]}],ap:ap[m.id]})}};
+  const pulse=()=>{for(const m of own.keys())if(hp[m.id]>0&&room(m)>0&&fx(m,"pulse")){const n=Math.min(fx(m,"pulse"),m.max-hp[m.id]);hp[m.id]+=n;ev.push({k:"heal",x:m,n:by_(m,"pulse"),cue:"Each round",tg:[{y:m,heal:n,left:hp[m.id]}],ap:ap[m.id]})}};
   for(let i=0;i<3;i++)for(const a of(turn=i,i&&up(A).length&&up(D).length&&pulse(),init=new Map([...own.keys()].map(m=>[m,m.spd+(flat?0:rnd()*7)+(own.get(m)===A?.01:0)+(rl(m,"clock")?99:0)-(rl(m,"anchor")?99:0)])),[...own.keys()]).sort((x,y)=>init.get(y)-init.get(x)))if(hp[a.id]>0&&ap[a.id]>0&&up(A).length&&up(D).length){const n=ev.length;if(ap[a.id]===1)cue(a,"late");if(up(A).length&&up(D).length&&ap[a.id]>0)act(a);if(!flat)react(n);shift();ignite();stirs();circle(A);circle(D)}
   // time runs out with the blow still hanging: it falls now
   if(king&&kst.wind&&hp[king.id]>0&&up(own.get(king)===A?D:A).length){strike_();shift()}
