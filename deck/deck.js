@@ -1,8 +1,8 @@
 "use strict";
 /* The lower screen: draws the buttons the game sends, sends back taps, and passes on the handheld's own buttons, which go to whichever screen was touched last. */
-const C=new BroadcastChannel("ford-second"),stage=document.getElementById("stage"),lost=document.getElementById("lost"),full=document.getElementById("full");let v=0,heard=-1e9,kind="";
+const gone=()=>!window.FordLink&&document.hidden,C=(()=>{const L=window.FordLink;if(!L)return new BroadcastChannel("ford-second");const c={onmessage:null,postMessage:m=>L.send(JSON.stringify(m))};window.fordGot=s=>c.onmessage?.({data:JSON.parse(s)});return c})(),stage=document.getElementById("stage"),lost=document.getElementById("lost"),full=document.getElementById("full");let v=0,heard=-1e9,kind="";
 document.documentElement.style.setProperty("--planks",`url("${new URL("../img/ui/planks.webp",location.href).href}")`);
-const hi=()=>{if(!document.hidden)C.postMessage({t:"hi",v});lost.hidden=performance.now()-heard<3200;full.hidden=/[?&]app/.test(location.search)||!!document.fullscreenElement||matchMedia("(display-mode:fullscreen)").matches};
+const hi=()=>{if(!gone())C.postMessage({t:"hi",v});lost.hidden=performance.now()-heard<3200;full.hidden=/[?&]app/.test(location.search)||!!document.fullscreenElement||matchMedia("(display-mode:fullscreen)").matches};
 C.onmessage=({data:m})=>{if(m.t==="yo"){heard=performance.now();lost.hidden=true;return}if(m.t==="view")draw(m)};let page=0,shown_=null;
 function draw(m){shown_=m;heard=performance.now();lost.hidden=true;v=m.v;
   const at=m.kind===kind?stage.scrollTop:0,said=document.createElement("div");said.id="say";if(m.kind==="play")said.textContent=m.title;else{const h=document.createElement("h2");h.textContent=m.title;said.append(h);if(m.note&&m.note.length<70){const n=document.createElement("p");n.textContent=m.note;said.append(n)}}kind=m.kind;
@@ -15,8 +15,8 @@ function draw(m){shown_=m;heard=performance.now();lost.hidden=true;v=m.v;
 const tell=()=>{if(shown_?.kind!=="cards")return;const r={};for(const b of stage.querySelectorAll("[data-dk]")){const q=b.getBoundingClientRect();r[b.dataset.dk]=[q.x,q.y,q.width,q.height]}C.postMessage({t:"at",v,r})};
 stage.addEventListener("click",e=>{if(e.target.closest("#more")){page++;draw(shown_);return}const b=e.target.closest("[data-dk]");if(!b)return;e.preventDefault();navigator.vibrate?.(12);C.postMessage({t:"tap",v,i:+b.dataset.dk})});
 full.onclick=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
-document.addEventListener("visibilitychange",()=>document.hidden?C.postMessage({t:"bye"}):hi());addEventListener("pagehide",()=>C.postMessage({t:"bye"}));setInterval(hi,900);hi();
-let was="",beat=0;setInterval(()=>{let p=null;try{p=[...navigator.getGamepads()].find(p=>p&&p.connected)}catch{}if(!p||document.hidden)return;const o={connected:true,mapping:p.mapping,axes:p.axes.map(a=>Math.abs(a)<.2?0:Math.round(a*20)/20),buttons:p.buttons.map(b=>({pressed:b.pressed,value:b.pressed?1:Math.round(b.value*10)/10}))},s=JSON.stringify(o),n=performance.now();if(s!==was||n-beat>200){was=s;beat=n;C.postMessage({t:"pad",p:o})}},16);
+document.addEventListener("visibilitychange",()=>gone()?C.postMessage({t:"bye"}):hi());addEventListener("pagehide",()=>C.postMessage({t:"bye"}));setInterval(hi,900);hi();
+let was="",beat=0;setInterval(()=>{let p=null;try{p=[...navigator.getGamepads()].find(p=>p&&p.connected)}catch{}if(!p||gone())return;const o={connected:true,mapping:p.mapping,axes:p.axes.map(a=>Math.abs(a)<.2?0:Math.round(a*20)/20),buttons:p.buttons.map(b=>({pressed:b.pressed,value:b.pressed?1:Math.round(b.value*10)/10}))},s=JSON.stringify(o),n=performance.now();if(s!==was||n-beat>200){was=s;beat=n;C.postMessage({t:"pad",p:o})}},16);
 // keeps the screen from falling asleep while playing with the buttons above
-let lock=null;const awake=async()=>{try{if(!document.hidden&&(!lock||lock.released))lock=await navigator.wakeLock?.request("screen")}catch{}};addEventListener("pointerdown",awake);document.addEventListener("visibilitychange",awake);awake();
+let lock=null;const awake=async()=>{try{if(!gone()&&(!lock||lock.released))lock=await navigator.wakeLock?.request("screen")}catch{}};addEventListener("pointerdown",awake);document.addEventListener("visibilitychange",awake);awake();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});

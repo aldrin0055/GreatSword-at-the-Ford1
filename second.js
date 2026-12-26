@@ -1,8 +1,8 @@
 "use strict";
 /* A second screen (made for the AYN Thor). A small page, deck/, opened on the lower screen of the same device shows the game's buttons.
    This side sends it what can be pressed right now and carries out its taps. With no such page open, nothing here changes the game. */
-window.Second_=(()=>{if(typeof BroadcastChannel==="undefined")return null;
-const el=i=>document.getElementById(i),C=new BroadcastChannel("ford-second"),SEL="button,summary";let heard=-1e9,on=false,sent="",ver=0,late=0;const kept=new Map;
+window.Second_=(()=>{if(!window.FordLink&&typeof BroadcastChannel==="undefined")return null;const gone=()=>!window.FordLink&&document.hidden;
+const el=i=>document.getElementById(i),C=(()=>{const L=window.FordLink;if(!L)return new BroadcastChannel("ford-second");const c={onmessage:null,postMessage:m=>L.send(JSON.stringify(m))};window.fordGot=s=>c.onmessage?.({data:JSON.parse(s)});return c})(),SEL="button,summary";let heard=-1e9,on=false,sent="",ver=0,late=0;const kept=new Map;
 const shown=e=>{if(e.closest("[hidden]"))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=="hidden"};
 let stack=[];const top_=()=>{const L=[...document.querySelectorAll("dialog[open]")];stack=stack.filter(d=>L.includes(d));for(const d of L)if(!stack.includes(d))stack.push(d);return stack.at(-1)||null};
 // in the tower the buttons are pressed in the order they have on the lower screen; the team above counts as higher up
@@ -27,16 +27,16 @@ function look(){document.body.classList.remove("deckcards","decklobby");const d=
   return out}
 function send(force){const o=look(),s=JSON.stringify([o.parts,o.title,o.kind,o.cls]);if(s!==sent||force){sent=s;kept.set(++ver,o.live);kept.delete(ver-4);late=performance.now()+700;return post(o)}if(late&&performance.now()>late){late=0;post(o)}}
 function post(o){const pics=o.cv.map(c=>{try{return c.width*c.height>9e4?"":c.toDataURL("image/webp",.85)}catch{return""}});C.postMessage({t:"view",v:ver,parts:o.parts,title:o.title,kind:o.kind,cls:o.cls,rest:!!o.rest,note:o.note||"",pics})}
-function set(v){if(on===v)return;on=v;document.body.classList.toggle("decked",v);if(!v)document.body.classList.remove("deckcards","decklobby");clearInterval(tick);if(v){sent="";tick=setInterval(()=>{if(performance.now()-heard>3500)return set(false);if(!document.hidden)send()},120)}}
+function set(v){if(on===v)return;on=v;document.body.classList.toggle("decked",v);if(!v)document.body.classList.remove("deckcards","decklobby");clearInterval(tick);if(v){sent="";tick=setInterval(()=>{if(performance.now()-heard>3500)return set(false);if(!gone())send()},120)}}
 let tick=0;
-C.onmessage=({data:m})=>{if(document.hidden&&m.t!=="bye")return;
+C.onmessage=({data:m})=>{if(gone()&&m.t!=="bye")return;
   if(m.t==="hi"){heard=performance.now();if(!on){set(true);send(true)}else if(m.v!==ver)send(true);C.postMessage({t:"yo"})}
   else if(m.t==="bye")set(false);
   else if(m.t==="at")spots=m;
   else if(m.t==="tap"){heard=performance.now();const b=kept.get(m.v)?.[m.i];if(b?.isConnected&&!b.disabled&&(!b.closest("dialog")||b.closest("dialog").open)){Pulse.wake();b.click()}setTimeout(()=>on&&send(true),30)}
   else if(m.t==="pad"){heard=performance.now();window.Pad_?.far(m.p)}};
 // how to set it up, in the menu; only where the lower page can be opened
-const M=el("menu");if(M&&!window.claude&&/^http/.test(location.protocol)){const D=document.createElement("details");D.id="sechelp";const u=new URL("deck/",location.href).href;
+const M=el("menu");if(M&&!window.claude&&!window.FordLink&&/^http/.test(location.protocol)){const D=document.createElement("details");D.id="sechelp";const u=new URL("deck/",location.href).href;
   D.innerHTML=`<summary>Second screen (AYN Thor)</summary><p>Puts the buttons on the lower screen and leaves the upper one for the game.</p><ol><li>On the lower screen, open Chrome and go to <b class="addr">${u.replace(/^https?:\/\//,"")}</b></li><li>Open this game on the upper screen. The buttons move down by themselves.</li><li>Press <b>Full screen</b> on the lower page.</li></ol><button id="seccopy">Copy the address</button>`;
   D.querySelector("#seccopy").onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent="Copied"}catch{e.target.textContent="Could not copy"}};
   const v=el("padhelp");v?v.after(D):M.append(D)}
