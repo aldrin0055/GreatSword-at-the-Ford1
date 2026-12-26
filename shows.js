@@ -51,9 +51,20 @@ isla:{
     for(const t of T){const N=T.length>1?4:8;for(let i=0;i<N&&K.ok();i++){const a=i*2.4+.4,R=46,x=t.x+Math.cos(a)*R,y=t.y+Math.sin(a)*12+2;K.ghost([6,19,20,29,17][i%5],x,y,{flip:x<t.x,a:.85,ms:330,lift:i%3===1?26:0});K.cut(t.x,t.y-23,a*1.3,46,330);K.S("sword",{rate:1.25+i*.05,vol:.6,every:0});K.hit(t,i,N+1);await K.w(74-i*3)}}
     const t=T[T.length-1];K.at(t.x-K.s*40,t.y+1);K.face(K.v.x-K.s*40);K.P(24);appear(K);K.smoke(K.v.x,K.v.y);await K.w(360);K.P(33);K.S("tap");for(const t of T){K.cut(t.x,t.y-23,.75,66,420);K.cut(t.x,t.y-23,-.75,66,420);K.finish(t)}K.petals(t.x,t.y-14,"#ff8ab0",26);await K.w(430)}},
 tao:{
-  // eight fists, one quiet breath, one open hand. Then the mountain answers
-  async special(K){const{T,s}=K,t=T[0];await K.run(t,36);const F=[6,28,29,19,6,20,29,7];for(const[i,n]of F.entries()){K.P(n);K.v.x=t.x+s*(33-(i%2)*4);{const px=t.x+rnd(-6,6),py=t.y-23+[-9,6,-2,-14,8,-6,2,-3][i];K.punch(px,py,.75+i*.07);if(i%2)K.ghost(n,K.v.x+s*13,K.v.y,{a:.35,ms:150})}K.S("fist",{rate:.9+i*.05,every:0,vol:.7});K.hit(t,i,10);await K.w(i<5?72:96)}
-    K.P(21);K.dim(.6);K.glowUp(520);const o={x:K.v.x-s*4,y:K.v.y-46,r:0};K.palm(o,1180);K.S("charge",{rate:.6});await K.ease(k=>{o.r=62*(1-(1-k)**3)},420);await K.w(60);K.P(22);K.ease(k=>{o.x=K.v.x-s*4+(t.x-s*34-K.v.x+s*4)*k;o.r=62+34*k},170,.6);K.S("force",{rate:.8});await K.w(110);K.flash(.3);K.freeze(150);for(let i=0;i<3;i++)K.ring(t.x-s*i*16,t.y-22,22+i*17,i*90,1);K.hit(t,8,10);await K.w(300);K.push(t,34,420);K.quake(260);for(const[i,d]of[-30,-52,-74].entries())setTimeout(()=>K.ok()&&K.rock(t.x+s*d,t.y+(i%2?7:-6),1+i*.28),i*60);for(const q of T)K.finish(q);await K.w(260);K.P(24);await K.w(240)}},
+  // six fists, each from its own side. Then one finger, a silence, and the hills behind them answer
+  async special(K){const{T,s,v}=K,t=T[0],w=[...T].reduce((a,q)=>a+q.x,0)/T.length;K.el("ink");await K.run(t,40);const A=[[6,.05,-24],[28,.62,-34],[29,-.55,-12],[19,.1,-38],[20,-.35,-16],[7,.95,-42]];
+    for(const[i,[n,a,h]]of A.entries()){K.P(n);v.x=t.x+s*(31-(i%2)*5);K.knock(t.x+s*rnd(-2,5),t.y+h,a,.56+i*.05);if(i%2)K.ghost(n,v.x+s*14,v.y,{a:.32,ms:150});K.S("fist",{rate:.86+i*.07,every:0,vol:.72});await K.w(34);K.hit(t,i,8);await K.w([76,76,92,70,70,120][i])}
+    K.P(15);await K.to(t.x+s*46,t.y+1,170);K.P(21);K.dim(.62);const o={x:t.x-s*8,y:t.y+6,z:1.12,sink:0,jolt:0};K.peaks(o,1950);K.gather(420);K.S("charge",{rate:.5,vol:.7});await K.w(470);
+    // the touch: hardly anything happens
+    await K.to(t.x+s*27,t.y+1,120);K.P(22);K.spark(t.x+s*10,t.y-24,9);K.S("bell",{rate:1.5,vol:.35});K.hit(t,6,8);await K.w(330);
+    // and then it does
+    o.jolt=3;K.S("quake",{rate:.6});K.quake(300);K.freeze(110);K.ease(k=>o.sink=k*k,360);K.answer(t.x,t.y);K.hit(t,7,8);K.push(t,38,460);K.moon(t.x+s*10,t.y-26,50,s,360);for(let i=0;i<5;i++)setTimeout(()=>K.ok()&&K.spike(t.x-s*(8+i*22),t.y+(i%2?6:-5),1.15-i*.13,-s*(.12+i*.05)),i*58);for(const q of T)K.finish(q);await K.w(330);K.P(24);await K.w(330)},
+  // a drum behind each of them, and he plays the whole row from one end to the other
+  async special1(K){const{T,s,v}=K,D=[];K.el("ink");K.P(33);K.dim(.5);for(const t of T){const o={x:t.x-s*7,y:t.y-30,z:T.length>1?.66:.86,hit:0};D.push(o);K.drumhead(o,1750+T.length*470);K.S("fist",{rate:.5,vol:.4,every:0});await K.w(90)}K.P(12);await K.w(150);
+    const beat=(o,r)=>{o.hit=K.now_();K.S("quake",{rate:r,vol:.62,every:0});K.S("fist",{rate:r*.8,vol:.6,every:0})};
+    for(const[i,t]of T.entries()){const X=v.x,Y=v.y,x=t.x+s*30;K.P(16);K.ghost(16,X,Y,{a:.35});const up=K.ease(k=>K.up(Math.sin(k*PI)*30),190);await K.to(x,t.y+1,190);await up;const n=T.length>1?2:4;for(let j=0;j<n;j++){K.P([29,19,20,6][(i+j)%4]);K.knock(t.x+s*3,t.y-[20,34,27,14][j],[.1,-.6,.7,0][j],.6+j*.06,260);await K.w(32);beat(D[i],1.15+j*.12);K.hit(t,j,n+1);await K.w(j===n-1?96:104)}}
+    // the last beat is all of them together
+    const c=T.reduce((a,t)=>a+t.x,0)/T.length,y=T.reduce((a,t)=>a+t.y,0)/T.length;K.P(16);const up=K.rise(44,220);await K.to(c+s*40,y+1,230);await up;await K.w(110);K.P(17);await K.fall(110);K.P(22);K.S("force",{rate:.6});K.quake(260);K.answer(c,y,2);for(const[i,t]of T.entries()){beat(D[i],.8);K.stamp({x:t.x,y:t.y-28,z:.5,r:rnd(-.2,.2)},430);K.hit(t,9,10);K.finish(t)}await K.w(300);K.P(24);await K.w(260)}},
 corvin:{
   // a red moon, a murder of crows, and then the reaper's blade goes through the whole row and keeps going
   async special(K){const{T,s,v}=K,cx=T.reduce((a,t)=>a+t.x,0)/T.length,cy=T.reduce((a,t)=>a+t.y,0)/T.length;K.imbue("shade");K.P(34);K.S("wings",{rate:.6});K.feathers(v.x,v.y,14,54);K.dim(.55);K.redmoon(cx,cy-86,30,2900);await K.w(260);

@@ -19,8 +19,8 @@ guard:["Slam the Gate",async K=>{const t=K.T[0];for(let i=0;i<2;i++){K.P(9);K.v.
 isla:["Nine Petals",async K=>{const t=K.T[0],y=K.v.y,x=K.v.x;K.v.al=0;K.smoke(x,y);K.S("dodge",{rate:1.3});for(let i=0;i<4;i++){const d=i%2?1:-1;K.ghost(i%2?20:6,t.x+d*26,y,{flip:d<0,at:i*62,ms:240,a:.8});}
   for(let i=0;i<3;i++){await K.w(75);K.cut(t.x,t.y-H,[.5,-.6,1.2][i],38,330);K.hit(t,i,4)}K.at(t.x+K.s*30,y);K.v.al=1;K.P(20);K.cut(t.x,t.y-H,.05,60,420);K.petals(t.x,t.y-H,"#ff9ac0",20);K.finish(t);await K.w(420)}],
 // the open hand, as big as a door
-tao:["Mountain Palm",async K=>{const t=K.T[0];for(let i=0;i<3;i++){K.P(i%2?6:20);K.punch(t.x+K.s*10,t.y-16-i*7,.8);K.S("hit",{rate:1.25+i*.1,every:0});K.hit(t,i,4);await K.w(72)}
-  K.P(21);await K.w(190);K.P(22);const X=t.x+K.s*20,o={x:X,y:t.y-30,r:20,f:k=>{o.r=34+30*Math.min(1,k*3);o.x=X-K.s*150*Math.max(0,k-.12)}};K.palm(o,560);K.quake(200);K.ring(t.x,t.y-H,40,0,1);K.finish(t);await K.w(420)}],
+tao:["Mountain Palm",async K=>{const t=K.T[0],s=K.s,o={x:t.x-s*6,y:t.y+6,z:.98,sink:0,jolt:0};K.el("ink");K.peaks(o,1150);for(let i=0;i<3;i++){K.P([6,29,20][i]);K.knock(t.x+s*3,t.y-15-i*9,[0,-.6,.7][i],.6+i*.08);K.S("fist",{rate:.95+i*.12,every:0});await K.w(34);K.hit(t,i,4);await K.w(62)}
+  K.P(21);K.dim(.55);K.gather(230);await K.w(230);K.P(22);K.stamp({x:t.x+s*2,y:t.y-H-4,z:.74,r:-s*.12},620);K.S("force",{rate:.7});K.quake(200);await K.w(110);o.jolt=3;K.ease(k=>o.sink=k*k,300);K.answer(t.x,t.y,2);K.finish(t);await K.w(400)}],
 // he comes apart into feathers, the moon turns red, and he is already falling out of it
 corvin:["Midnight Reaping",async K=>{const t=K.T[0],y=K.v.y,x=K.v.x,X=t.x+K.s*34;K.el("shade");K.dim(.7);K.redmoon(t.x+K.s*30,t.y-104,27,1150);K.pool(t.x,t.y+1,40,1000);K.S("bell",{rate:.6,vol:.5});K.P(12);K.feathers(x,y,12,34);await K.w(130);
   K.smoke(x,y);K.S("wings",{rate:.9});K.v.al=0;await K.w(150);K.at(t.x+K.s*46,y);await K.rise(78,10);K.v.al=1;K.P(16);await K.w(150);
