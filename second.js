@@ -1,0 +1,34 @@
+"use strict";
+/* A second screen (made for the AYN Thor). A small page, deck/, opened on the lower screen of the same device shows the game's buttons.
+   This side sends it what can be pressed right now and carries out its taps. With no such page open, nothing here changes the game. */
+window.Second_=(()=>{if(typeof BroadcastChannel==="undefined")return null;
+const el=i=>document.getElementById(i),C=new BroadcastChannel("ford-second"),SEL="button,summary";let heard=-1e9,on=false,sent="",ver=0,late=0;const kept=new Map;
+const shown=e=>{if(e.closest("[hidden]"))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=="hidden"};
+let stack=[];const top_=()=>{const L=[...document.querySelectorAll("dialog[open]")];stack=stack.filter(d=>L.includes(d));for(const d of L)if(!stack.includes(d))stack.push(d);return stack.at(-1)||null};
+// a copy of one piece of the page, with its buttons numbered and its small pictures as files
+function copy(e,out){const c=e.cloneNode(true),a=[e,...e.querySelectorAll("*")],b=[c,...c.querySelectorAll("*")];a.forEach((x,i)=>{const y=b[i];if(x.matches(SEL)){y.dataset.dk=out.live.length;out.live.push(x)}if(x.tagName==="CANVAS"){y.dataset.pic=out.cv.length;out.cv.push(x)}y.removeAttribute("autofocus")});return c.outerHTML}
+function look(){const d=top_(),out={live:[],cv:[],parts:{},title:"",kind:"play",cls:el("stage").className};
+  if(d||!el("over").hidden){const r=d||el("over");out.kind=d?d.id:"over";out.title=[...(r.querySelector("h1:not(.sr),h2")||r).childNodes].slice(0,3).map(n=>n.textContent.trim()).filter(Boolean).join(" ").slice(0,60);
+    const all=[...r.querySelectorAll("button")].filter(b=>shown(b)&&!b.closest(".slot")),text=b=>b.textContent.trim(),brief=all.filter(b=>text(b).length<=18&&!b.querySelector("canvas"));
+    // a page with a lot on it stays on the upper screen; only its main buttons come down here
+    const few=all.length<=9&&brief.length===all.length,way=b=>b.matches(".go")||/^(close|back|skip|leave|done)\b/i.test(text(b)||b.getAttribute("aria-label")||b.title)||/close/.test(b.id+(b.dataset.ic||"")),
+      L=few?all:[...new Set([...brief.filter(way).slice(0,3),...brief.filter(b=>b.closest('.bfoot,[role="tablist"]'))])].slice(0,6).sort((a,b)=>all.indexOf(a)-all.indexOf(b));
+    out.rest=!few;out.parts.list=L.map(b=>copy(b,out)).join("")}
+  else{for(const k of["clock","acts","team","fbar"]){const e=el(k);if(e&&!e.hidden&&getComputedStyle(e).display!=="none"&&e.innerHTML.trim())out.parts[k]=copy(e,out)}
+    const g=el("coach");if(g&&!g.hidden)out.parts.coach=copy(g,out);out.title=/busy/.test(out.cls)?"":el("log")?.textContent||""}
+  return out}
+function send(force){const o=look(),s=JSON.stringify([o.parts,o.title,o.kind,o.cls]);if(s!==sent||force){sent=s;kept.set(++ver,o.live);kept.delete(ver-4);late=performance.now()+700;return post(o)}if(late&&performance.now()>late){late=0;post(o)}}
+function post(o){const pics=o.cv.map(c=>{try{return c.width*c.height>9e4?"":c.toDataURL("image/webp",.85)}catch{return""}});C.postMessage({t:"view",v:ver,parts:o.parts,title:o.title,kind:o.kind,cls:o.cls,rest:!!o.rest,pics})}
+function set(v){if(on===v)return;on=v;document.body.classList.toggle("decked",v);clearInterval(tick);if(v){sent="";tick=setInterval(()=>{if(performance.now()-heard>3500)return set(false);if(!document.hidden)send()},120)}}
+let tick=0;
+C.onmessage=({data:m})=>{if(document.hidden&&m.t!=="bye")return;
+  if(m.t==="hi"){heard=performance.now();if(!on){set(true);send(true)}else if(m.v!==ver)send(true);C.postMessage({t:"yo"})}
+  else if(m.t==="bye")set(false);
+  else if(m.t==="tap"){heard=performance.now();const b=kept.get(m.v)?.[m.i];if(b?.isConnected&&!b.disabled&&(!b.closest("dialog")||b.closest("dialog").open)){Pulse.wake();b.click()}setTimeout(()=>on&&send(true),30)}
+  else if(m.t==="pad"){heard=performance.now();window.Pad_?.far(m.p)}};
+// how to set it up, in the menu; only where the lower page can be opened
+const M=el("menu");if(M&&!window.claude&&/^http/.test(location.protocol)){const D=document.createElement("details");D.id="sechelp";const u=new URL("deck/",location.href).href;
+  D.innerHTML=`<summary>Second screen (AYN Thor)</summary><p>Puts the buttons on the lower screen and leaves the upper one for the game.</p><ol><li>On the lower screen, open Chrome and go to <b class="addr">${u.replace(/^https?:\/\//,"")}</b></li><li>Open this game on the upper screen. The buttons move down by themselves.</li><li>Press <b>Full screen</b> on the lower page.</li></ol><button id="seccopy">Copy the address</button>`;
+  D.querySelector("#seccopy").onclick=async e=>{try{await navigator.clipboard.writeText(u);e.target.textContent="Copied"}catch{e.target.textContent="Could not copy"}};
+  const v=el("padhelp");v?v.after(D):M.append(D)}
+return{get on(){return on},look}})();

@@ -12,6 +12,8 @@ Turn on GitHub Pages (Settings, Pages, Deploy from a branch, `main`, `/ (root)`)
 
 Built-in handheld controls and Bluetooth controllers work too. The list of buttons is under **Menu, Controller**.
 
+**Two screens (AYN Thor):** open the game on the upper screen and the `deck/` page of the same address in Chrome on the lower one. The buttons move to the lower screen while it is open.
+
 Progress is saved on the device you play on. If the phone gets warm, turn on **Menu, Cool phone**.
 
 ## Credits

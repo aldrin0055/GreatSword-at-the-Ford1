@@ -3,8 +3,8 @@
  "short_name": "Greatsword",
  "description": "An original turn-based tactics game with squad battles and pixel art.",
  "id": "./",
- "start_url": "./",
- "scope": "./",
+ "start_url": "./index.html",
+ "scope": "./index.html",
  "display": "fullscreen",
  "display_override": [
   "fullscreen",

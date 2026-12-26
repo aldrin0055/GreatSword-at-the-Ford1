@@ -1,0 +1,38 @@
+/* the lower screen: the game's own buttons, large, in the order a thumb wants them */
+:root{--u:clamp(1px,.62px + .13vmin,1.5px)}
+html,body{height:100%}body{overflow:hidden;background:linear-gradient(#2a190e40,#1a0d06a0),var(--planks);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#stage#stage{position:static;display:flex;flex-direction:column;gap:8px;width:100%;height:100dvh;max-width:none;margin:0;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));overflow:auto;border:0;background:none;aspect-ratio:auto}
+#stage>*{position:static!important;translate:none!important;transform:none!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0!important;opacity:1!important;visibility:visible!important;animation:none!important}
+#say{order:-2;min-height:1.4em;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);text-shadow:0 1px 2px #000}#say h2{font-size:24px;color:var(--hi)}
+#stage #clock{order:-1;display:flex!important;gap:6px}#stage #clock button{flex:1 1 0;min-width:0!important;min-height:48px;font-size:16px;padding:4px 6px}#stage #clock #play{flex:2.2 1 0}#clock #play i{display:inline!important}#clock #auto span{display:inline!important}
+#stage #acts#acts{flex:1 1 auto;align-content:center;display:flex!important;flex-wrap:wrap;gap:8px;padding:8px;box-shadow:none;background:none;border:0;border-image:none}
+#stage #acts:has(.board){display:grid!important}#stage #acts .seg{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:7px}
+#stage .pickb#stage .pickb,#stage .pickb{min-height:62px!important;min-width:0!important;font-size:15.5px!important}
+#stage .board{width:100%;grid-template-columns:1fr 1fr!important;gap:10px 14px!important}#stage .board :is(h4,.says){display:flex!important}#stage .board .says{display:block!important;font-size:14.5px;text-align:center;margin:0;grid-column:1/-1}
+#stage .go3{grid-column:1/-1!important;gap:7px!important}#stage .go3 button{min-height:66px!important;font-size:16px!important;flex-direction:column;gap:2px}#stage .go3 .go{font-size:24px!important}
+#stage #team#team{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.prep #team#team{display:none!important}
+#stage #info{display:grid!important;border-width:12px;box-shadow:none}
+#stage #fbar#fbar{flex:1;display:flex!important;gap:14px;align-items:center;justify-content:center}#stage #fbar button{flex:1 1 0;max-width:190px;min-height:110px;font-size:26px}
+#coach#coach{order:-1;display:block!important;box-shadow:none}#coach::after,#coach::before{display:none!important}
+#list{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;align-content:center;align-items:stretch}
+#list button{position:static!important;width:auto!important;height:auto!important;max-width:none!important;min-width:0!important;min-height:52px!important;margin:0!important;padding:6px 8px!important;inset:auto!important;translate:none!important;transform:none!important;opacity:1!important;font-size:16px!important;line-height:1.15;display:flex!important;align-items:center;justify-content:center;gap:7px;overflow:hidden;white-space:normal}
+#list button canvas{width:44px!important;height:44px!important;flex:none}#list .go{min-height:62px!important;font-size:20px!important}
+#list[data-kind=story] button,#list[data-kind=cine] button{min-height:110px!important;font-size:24px!important}
+#stage .padon{outline:3px solid #ffd76a;outline-offset:2px}#stage button:active{filter:brightness(1.35)}
+#lost{position:fixed;inset:0;z-index:5;display:grid;align-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:linear-gradient(#2a190e90,#1a0d06d0),var(--planks)}#lost h1{color:var(--hi);font-size:30px}#lost p{margin:0;max-width:30ch;font-size:18px}#lost .small{font-size:14.5px;color:var(--soft)}
+#full{position:fixed;right:12px;bottom:12px;z-index:6;min-height:44px;padding:6px 14px;font-size:15px}
+@media(max-height:380px){#stage#stage{gap:5px;padding-block:5px}#stage #clock button{min-height:42px}#stage .pickb{min-height:52px!important}#stage .go3 button{min-height:54px!important}#stage .board{gap:6px 12px!important}}
+#stage>*{flex-shrink:0!important}#stage.busy :is(#team,#acts){display:none!important}
+#stage #clock button{font-size:15px;gap:5px;padding:4px}#stage #clock #auto{flex:1.5 1 0}
+#say{padding:0 104px;min-height:32px;display:grid;align-content:center}
+#full{top:6px;right:8px;bottom:auto;min-height:32px;padding:2px 9px;font-size:13.5px}
+body:has(#full[hidden]) #say{padding:0}
+#stage #info .men{display:grid;gap:6px}
+#stage.busy #team#team,#stage.busy #acts#acts{display:none!important}
+#stage#stage{overflow:hidden}
+#list{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}#list button{min-height:64px!important;font-size:18px!important}
+#stage #acts .seg{grid-template-columns:repeat(4,minmax(0,1fr))}
+#stage #team#team button{display:flex;flex-direction:row;align-items:center;gap:6px;height:54px;padding:0 6px 0 0;font-size:14.5px}#stage #team canvas{width:46px;height:50px;flex:none}#stage #team .tx{flex:1;min-width:0}
+#rest{text-align:center;color:var(--soft);font-size:15px;margin:0 0 6px!important}
+@media(max-height:380px){#list button{min-height:52px!important}#stage #team#team button{height:46px}#stage #team canvas{height:42px;width:40px}}
+#stage #team#team button{gap:5px}#stage #team#team b{font-size:14px;letter-spacing:0}#stage #team canvas{width:38px}#stage #team kbd{display:none}

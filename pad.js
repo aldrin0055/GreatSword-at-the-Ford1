@@ -6,7 +6,7 @@ const KEY="ford-pad";let swap=false,on=false,timer=0,was=[],hold={},mode="",hud=
 try{swap=localStorage.getItem(KEY)==="swap"}catch{}
 const $q=(s,r=document)=>r.querySelector(s),el=i=>document.getElementById(i),shown=e=>{if(e.disabled||e.closest("[hidden],[inert]"))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=="hidden"};
 const PICK='button,select,input,textarea,summary,a[href],[tabindex="0"]:not(canvas)';
-const pads=()=>{try{return[...navigator.getGamepads()].filter(p=>p&&p.connected)}catch{return[]}};
+let far=null,farT=-1e9;const pads=()=>{let L=[];try{L=[...navigator.getGamepads()].filter(p=>p&&p.connected)}catch{}if(far&&performance.now()-farT<600)L.push(far);return L};
 // the dialog on top of the others: the last one opened
 let stack=[];const dialog=()=>{const L=[...document.querySelectorAll("dialog[open]")];stack=stack.filter(d=>L.includes(d));for(const d of L)if(!stack.includes(d))stack.push(d);return stack.at(-1)||null};
 const G=()=>window.game,fighting=()=>G()?.fight;
@@ -88,4 +88,4 @@ const m=el("menu");if(m){const row=(k,t)=>`<tr><th scope="row">${k.split(" ").ma
 <table><caption>During a battle</caption>${row("A","Speed")}${row("Start","Skip")}</table>
 <table><caption>Menus and story</caption>${row("A","Press, or next line")}${row("B","Back")}${row("L1 R1","Next page or person")}${row("Start","Skip a story scene")}</table></div>`};
   draw();D.addEventListener("click",e=>{if(!e.target.closest("#padswap"))return;swap=!swap;try{localStorage.setItem(KEY,swap?"swap":"")}catch{}el("padswap").setAttribute("aria-pressed",swap)});const v=$q(".vcred",m);v?v.before(D):m.append(D)}
-return{get on(){return on},get mode(){return where()},get cell(){return cell},get mark(){return mark}}})();
+return{far(p){far=p;farT=performance.now();poll()},get on(){return on},get mode(){return where()},get cell(){return cell},get mark(){return mark}}})();
