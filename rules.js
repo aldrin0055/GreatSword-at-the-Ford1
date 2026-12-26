@@ -13,7 +13,7 @@ const CLS={
   doran:{c:"Warrior",art:"doran",w:"axe",ap:3,pp:0,cs:["Timber Drop","combo2"],sk:[row("Fault Walker","special",.75,{burn:1}),one("Treefeller","special1",1.5,{stun:1})],about:"Heavy blows that guards can't block"},
   sylv:{c:"Sniper",art:"sylv",w:"bow",ap:3,pp:0,cs:["Dancing Arrows","combo3"],sk:[all("Thousand Leaves","special1",.55,{chill:1}),one("Silver Thread","special",1.4,{last:1.35})],about:"Hits anyone, and fires a volley to support squads nearby"},
   guard:{c:"Guard",art:"cade",w:"sword",ap:2,pp:2,pas:"cover",cs:["Shield Breaker","combo2"],sk:[one("Ram the Gate","special",1.05,{ward:1,stun:1})],about:"Steps in for allies in the same or next lane, halving the blow"},
-  isla:{c:"Blade dancer",art:"isla",w:"sword",ap:2,pp:0,cs:["Behind You","combo3"],sk:[one("Nine Shadows","special",1.35,{again:1})],about:"So fast that most attacks land twice"},
+  isla:{c:"Blade dancer",art:"isla",w:"sword",ap:2,pp:0,cs:["Behind You","combo3"],sk:[one("Knife Weather","special",1.35,{again:1})],about:"So fast that most attacks land twice"},
   tao:{c:"Brawler",art:"tao",w:"fist",ap:3,pp:1,pas:"riposte",cs:["Skyward Rush","air1"],sk:[one("Mountain Echo","special",1.4,{stun:1})],about:"Fists have no weapon weakness, and strike back once when hit"},
   corvin:{c:"Reaper",art:"corvin",w:"lance",ap:2,pp:0,cs:["Dark Rake","combo2"],sk:[row("Crow Harvest","special",.75,{leech:3}),one("Last Toll","special1",1.35,{last:1.35})],about:"Reaps a whole column. The scythe counts as a lance"},
   celeste:{c:"Duelist",art:"celeste",w:"sword",ap:3,pp:1,pas:"riposte",cs:["Ribbon Step","combo3"],sk:[lane("Needle Waltz","special1",.95,{chill:1}),one("Mirror Petals","special",1.35,{again:1})],about:"Quick and precise, and strikes back once when hit"},

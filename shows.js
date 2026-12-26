@@ -61,10 +61,16 @@ guard:{
   // shield first, everything else after
   async special(K){const{T,s}=K,t=T[0];K.P(9);K.pane(500);await K.w(260);K.S("march",{rate:.8});const X=K.v.x;K.dash(t.x+s*24,t.y+1,300,9);await K.to(t.x+s*24,t.y+1,300,1.6);K.S("block",{rate:.7});K.S("heavy");K.quake(240);K.ring(t.x,t.y-20,44);K.push(t,26,300);K.hit(t,0,3);await K.w(230);K.P(28);await K.to(t.x+s*4,t.y+1,120);K.P(19);K.hit(t,1,3);K.toss(t,30,420);await K.w(210);K.P(8);await K.w(150);K.P(7);K.finish(t);for(const q of T.slice(1)){K.cut(q.x,q.y-22,.2,48,300);K.finish(q)}await K.w(170);await K.hop(X+(t.x+s*50-X)*.8,K.v.y,260,18,14);K.P(9);K.pane(620);await K.w(260)}},
 isla:{
-  // she goes out like a candle, and there are nine of her
-  async special(K){const{T}=K;K.P(24);K.S("shade",{rate:1.4,vol:.6});K.smoke(K.v.x,K.v.y);await K.w(130);K.v.al=.01;K.dim(.6);
-    for(const t of T){const N=T.length>1?4:8;for(let i=0;i<N&&K.ok();i++){const a=i*2.4+.4,R=46,x=t.x+Math.cos(a)*R,y=t.y+Math.sin(a)*12+2;K.ghost([6,19,20,29,17][i%5],x,y,{flip:x<t.x,a:.85,ms:330,lift:i%3===1?26:0});K.cut(t.x,t.y-23,a*1.3,46,330);K.S("sword",{rate:1.25+i*.05,vol:.6,every:0});K.hit(t,i,N+1);await K.w(74-i*3)}}
-    const t=T[T.length-1];K.at(t.x-K.s*40,t.y+1);K.face(K.v.x-K.s*40);K.P(24);appear(K);K.smoke(K.v.x,K.v.y);await K.w(360);K.P(33);K.S("tap");for(const t of T){K.cut(t.x,t.y-23,.75,66,420);K.cut(t.x,t.y-23,-.75,66,420);K.finish(t)}K.petals(t.x,t.y-14,"#ff8ab0",26);await K.w(430)}},
+  // up, and up; then it rains knives. By the time anyone looks for her she is standing behind them
+  async special(K){const{T,s}=K,v=K.v,H=24,cx=T.reduce((a,t)=>a+t.x,0)/T.length,t=T[T.length-1],N=5;K.P(12);await K.w(140);K.dust();K.P(16);K.S("wings",{rate:1.5,vol:.6});K.dim(.5);const up=K.rise(128,330);await K.to(cx+s*58,t.y+1,330);await up;K.look(T);
+    K.P(34);await K.w(120);const D=[],n=T.length>1?12:26;for(let q=0;q<T.length;q++)for(let i=0;i<n;i++){const h=i%3===0,x=T[q].x+(h?rnd(-9,9):rnd(-46,46)),y=h?T[q].y-rnd(12,34):T[q].y+rnd(-9,9);D.push([x,y,i*(T.length>1?44:21)+q*40+rnd(0,14),h])}K.knives(v.x,v.y-(v.lift||0)-26,D,1900);
+    for(let i=0;i<8;i++){K.P(i%2?28:19);K.S("dodge",{rate:1.7+i*.05,every:0,vol:.45});if(i>1&&i%2)for(const q of T)K.hit(q,(i-3)>>1,N+T.length);await K.w(74)}K.quake(80);
+    // she is not there any more
+    K.P(14);await K.w(90);K.S("shade",{rate:1.5,vol:.6});K.smoke(v.x,v.y-(v.lift||0));K.ghost(14,v.x,v.y,{a:.7,ms:360});v.al=.01;await K.fall(20);await K.w(170);
+    for(const[qi,q]of T.entries()){const b=q.x-s*37;K.at(b,q.y+1);K.face(q.x);appear(K);K.smoke(b,q.y);K.P(24);await K.w(qi?70:210);
+      // fury: faster and faster, both hands
+      K.el("petal");      const m=T.length>1?7:13,A=[.7,-.8,.1,2.4,-.35,.95,-1.25,.35];for(let i=0;i<m&&K.ok();i++){const L=i%2?9:0;K.P([19,6,20,29,28,22,7][i%7]);K.at(b+s*L,q.y+1);if(i%3===2)K.ghost([20,29,6][i%3],b-s*12,q.y+1,{a:.42,ms:150});K.cut(q.x+rnd(-8,8),q.y-H+rnd(-12,10),A[i%8]+rnd(-.15,.15),36+i,170);K.S("sword",{rate:1.35+i*.035,vol:.55,every:0});if(i%2)K.hit(q,N-1,N+T.length);await K.w(Math.max(36,78-i*5))}}
+    K.P(21);await K.w(230);const e=v.x+s*92;K.P(13);K.dash(e,v.y,120,2);await K.to(e,v.y,120);K.face(e+s*40);K.P(23);await K.w(190);K.S("tap");for(const q of T){for(const a of[.75,-.75])K.cut(q.x,q.y-H,a,68,420);K.petals(q.x,q.y-14,"#ff8ab0",26);K.finish(q)}K.quake(120);await K.w(430)}},
 tao:{
   // six fists, each from its own side. Then one touch, a silence, and the echo
   async special(K){const{T,s,v}=K,t=T[0],w=[...T].reduce((a,q)=>a+q.x,0)/T.length;K.el("ink");await K.run(t,40);const A=[[6,.05,-24],[28,.62,-34],[29,-.55,-12],[19,.1,-38],[20,-.35,-16],[7,.95,-42]];
