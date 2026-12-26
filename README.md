@@ -10,6 +10,8 @@ Turn on GitHub Pages (Settings, Pages, Deploy from a branch, `main`, `/ (root)`)
 - **iPhone:** open it in Safari, tap **Share**, then **Add to Home Screen**.
 - **Computer:** `python3 -m http.server` in this folder, then open http://localhost:8000. Opening `index.html` directly does not work.
 
+Built-in handheld controls and Bluetooth controllers work too. The list of buttons is under **Menu, Controller**.
+
 Progress is saved on the device you play on. If the phone gets warm, turn on **Menu, Cool phone**.
 
 ## Credits

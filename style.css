@@ -374,3 +374,10 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 #cwho button{width:max(74px,calc(80*var(--u)))!important}#lab .cast{grid-template-columns:repeat(auto-fill,minmax(max(72px,calc(80*var(--u))),1fr))}
 @media(max-width:760px) and (min-height:561px){#goal{top:calc(121*var(--u) + max(38px,44*var(--u)) + 8px)}#stage:not(.prep) #log{top:calc(121*var(--u) + 2*max(38px,44*var(--u)) + 18px)}}
 #spire #spmore .go:disabled{opacity:1;filter:grayscale(.75) brightness(.62)}
+
+/* controller */
+.pad .padon,.pad .padon:focus,.pad .padon:focus-visible{outline:3px solid #ffd76a;outline-offset:2px;box-shadow:0 0 0 6px #1a0e08b0}
+#padhelp{margin-top:10px}#padhelp summary{cursor:pointer;font-weight:700;min-height:34px;display:flex;align-items:center}#padhelp p{margin:4px 0 8px}
+#padhelp .pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:10px;align-items:start}
+#padhelp table{border-collapse:collapse;width:100%;font-size:max(13px,calc(15*var(--u)))}#padhelp caption{text-align:left;font-weight:700;padding-bottom:4px}
+#padhelp :is(p,td,th,kbd,caption){font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-variant:normal;text-align:left;letter-spacing:0}#padhelp td{font-weight:400}#padhelp th{white-space:nowrap;padding:3px 10px 3px 0;width:1%}#padhelp td{padding:3px 0}#padhelp kbd{display:inline-block;min-width:24px;text-align:center;padding:1px 6px;margin-right:3px;border:1px solid #a87a45;border-radius:6px;background:#1c0f08;font:inherit;font-weight:700}
