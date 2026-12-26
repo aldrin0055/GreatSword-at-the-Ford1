@@ -4,9 +4,11 @@
 const FINISH=(()=>{const PI=Math.PI,H=22;
 const back=async(K,d,ms=170)=>{K.P(14);K.dust();await K.to(K.v.x+K.s*d,K.v.y,ms,.7)};
 const step=async(K,t,d,ms,n=13)=>{K.P(n);K.S("dodge",{rate:.9});K.dash(t.x+K.s*d,K.v.y,ms,n);await K.to(t.x+K.s*d,K.v.y,ms,.7)};
+// Tempest blade: both swords through them, and a wall of violet fire closes behind him
+const violet=async K=>{const t=K.T[0],s=K.s,v=K.v;await back(K,16,120);K.P(21);K.dim(.6);K.kindle(v.x-26,v.y+3,v.x+26,v.y+3,900,1.4);K.S("flame",{rate:1.1});await K.w(330);const x0=v.x;K.P(22);K.dash(t.x-s*44,v.y,95,22);await K.to(t.x-s*44,v.y,95);for(const d of[-1,1])K.cut(t.x,t.y-H,d*.6,60,420);K.kindle(x0,v.y+2,t.x-s*30,v.y+2,900,1.3);K.S("fire",{rate:.7});K.pyre(t.x,t.y+3,128,900);K.quake(180);K.finish(t);K.P(7);await K.w(420)};
 return{
 // the storm runs down his blade three times, then he lets go of all of it at once
-ren:["Storm Breaker",async K=>{const t=K.T[0];await back(K,16,120);K.P(21);K.dim(.6);K.S("charge",{rate:1.4});for(let i=0;i<3;i++){const[x,y]=K.tip();K.bolt(x+(i-1)*36,y-170,x,y,230,2.4+i*.6);K.S("thunder",{rate:1.5,vol:.35,every:0});await K.w(105)}
+ren:["Storm Breaker",async K=>{if(K.v.m.adv===0)return violet(K);const t=K.T[0];await back(K,16,120);K.P(21);K.dim(.6);K.S("charge",{rate:1.4});for(let i=0;i<3;i++){const[x,y]=K.tip();K.bolt(x+(i-1)*36,y-170,x,y,230,2.4+i*.6);K.S("thunder",{rate:1.5,vol:.35,every:0});await K.w(105)}
   await step(K,t,30,80);K.P(22);K.moon(t.x+K.s*6,t.y-H,50,-K.s,380);K.bolt(t.x+K.s*46,t.y-H,t.x-K.s*90,t.y-H-10,300,4);K.crack(t.x,t.y,30);K.quake(180);K.finish(t);await K.w(400)}],
 // a long step back, one breath, and a red line
 mira:["Red Line",async K=>{const t=K.T[0],y=K.v.y;await back(K,58,190);K.P(12);K.dim(.55);await K.w(170);const x=K.v.x;K.P(13);K.comet(x,y-H,t.x+K.s*20,y-H,120);await K.to(t.x+K.s*36,y,115,.6);K.P(22);K.beam(t.x+K.s*34,y-H,t.x-K.s*120,y-H,13,360);K.ring(t.x-K.s*12,y-H,34,0,1);K.ring(t.x-K.s*44,y-H,24,60,1);K.quake(160);K.finish(t);await K.w(400)}],
