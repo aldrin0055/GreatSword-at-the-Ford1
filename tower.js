@@ -52,12 +52,12 @@ const keep_=k=>{held().push(k);if(!meta.relics.includes(k))meta.relics.push(k);s
 // a full shelf means something has to stay behind; returns true when it was simply taken
 const claim=(k,then)=>{if(held().length<most()){keep_(k);return true}run().want=k;run().step="shelf";run().after_=then};
 const take_=id=>{run().boons.push(id);for(const m of all())bless(m,id)};
-const slotFor=(m,L)=>{const far=/bow|tome|staff|gun/.test(cls(m).w),t=new Set(L.map(o=>o.slot));return(far?[7,6,8,4,3,5]:[1,0,2,4,3,5]).map(six).find(s=>!t.has(s))??[...Array(CELLS).keys()].find(s=>!t.has(s))};
+const slotFor=(m,L)=>{const far=/bow|tome|staff|gun|fan/.test(cls(m).w),t=new Set(L.map(o=>o.slot));return(far?[7,6,8,4,3,5]:[1,0,2,4,3,5]).map(six).find(s=>!t.has(s))??[...Array(CELLS).keys()].find(s=>!t.has(s))};
 const join=(m)=>{for(const id of run().boons)bless(m,id);if(me().m.length<SQUAD_MAX){m.slot=slotFor(m,me().m);me().m.push(m);dress(me().m)}else{S.bench.push(m);dress(S.bench)}};
 const level=()=>Math.round(1+lvl("start")+(run()?.floor||0)*.8);
 const heal=(p,L=all().filter(m=>m.hp>0))=>{for(const m of L)m.hp=Math.min(m.max,m.hp+Math.ceil(m.max*p))};
 // a and b trade places: one in the squad, one in reserve (either may be missing)
-const far_=m=>/bow|tome|staff|gun/.test(cls(m).w),trade=(a,b)=>{const F=me().m,B=S.bench,i=F.indexOf(a),j=B.indexOf(b);if(a&&b){F[i]=b;B[j]=a;b.slot=far_(a)===far_(b)?a.slot:slotFor(b,F.filter(m=>m!==b))}else if(b){B.splice(j,1);b.slot=slotFor(b,F);F.push(b)}else{F.splice(i,1);B.push(a)}dress(F);dress(B);for(const d of run().doors||[])delete d.win};
+const far_=m=>/bow|tome|staff|gun|fan/.test(cls(m).w),trade=(a,b)=>{const F=me().m,B=S.bench,i=F.indexOf(a),j=B.indexOf(b);if(a&&b){F[i]=b;B[j]=a;b.slot=far_(a)===far_(b)?a.slot:slotFor(b,F.filter(m=>m!==b))}else if(b){B.splice(j,1);b.slot=slotFor(b,F);F.push(b)}else{F.splice(i,1);B.push(a)}dress(F);dress(B);for(const d of run().doors||[])delete d.win};
 // whoever is down is relieved by whoever is still standing
 const relieve=()=>{const L=[];for(const a of me().m.filter(m=>m.hp<=0)){const b=S.bench.find(m=>m.hp>0);if(!b)break;trade(a,b);L.push(`${b.name} steps in for ${a.name}`)}return L};
 const grow=()=>{const L=[];for(const m of all()){const hp=m.hp,mx=m.max;trained(m,(m.lv||1)+1);m.hp=hp>0?hp+m.max-mx:0;for(const n of skills(m))L.push(`${m.name} learns ${n}`)}return L};

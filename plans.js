@@ -40,7 +40,7 @@ const AIMS={
 /* everything this fighter could be told to do */
 const dos=m=>{const far={row:"a whole column",one:"one enemy",all:"every enemy",lane:"a whole lane"},L=cls(m).w==="staff"
   ?[{k:"heal",n:"Heal",ic:"mend",d:"Heals one friend. Uses 1 action."},{k:"bless",n:"Bless",ic:"hymn",d:"Strengthens the whole squad, once a battle. Uses 1 action."}]
-  :[...[...cls(m).sk,...picks(m).flatMap(o=>o.sk||[])].map(s=>({k:"s:"+s.n,n:artOf(m,s),ic:"special",sk:s,d:`Hits ${far[s.area]} with ${Math.round(s.pw*100)}% power${twist(s.f).map(t=>", "+t).join("")}. Uses 2 actions.`})),
+  :[...(cls(m).w==="fan"?[{k:"breeze",n:"Soft Wind",ic:"mend",d:"Heals everyone in the squad who is hurt. Uses 1 action."}]:[]),...[...cls(m).sk,...picks(m).flatMap(o=>o.sk||[])].map(s=>({k:"s:"+s.n,n:artOf(m,s),ic:"special",sk:s,d:`Hits ${far[s.area]} with ${Math.round(s.pw*100)}% power${twist(s.f).map(t=>", "+t).join("")}. Uses 2 actions.`})),
     {k:"hit",n:"Plain attack",ic:"fight",d:"One enemy. Uses only 1 action, so they can act more often."},...(wpn(m).far?[]:[{k:"clash",n:"Clash",ic:"counter",d:"Locks weapons with the enemy facing them in the same row. The stronger one wins and hits half as hard again. Skipped if nobody faces them."}]),{k:"team",n:"Team combo",ic:"pincer",d:"Starts a team combo with neighbours who can still act, up to twice a battle."}];
   return[...L,{k:"any",n:"Best move",ic:"dice",d:"They choose what to do. You choose when, and at whom."}]};
 // plans written before the skills were renamed still find them
@@ -54,6 +54,7 @@ const answers=(m,hp)=>{const k=m.care||"any",half=hp[m.id]<=m.max*.5;return k===
 /* ready-made orders to start from */
 const READY=m=>{if(cls(m).w==="staff")return{
     "Healer":[{do:"heal",when:"hurt",aim:"pct"},{do:"bless"},{do:"heal",aim:"pct"}],"Blesser":[{do:"bless"},{do:"heal",aim:"pct"}],"Bodyguard":[{do:"heal",aim:"lead"},{do:"bless"}]};
+  if(cls(m).w==="fan")return{"Healer":[{do:"breeze",when:"hurt"},{do:"any"}],"Dancer":[{do:"s:Swallow's Return"},{do:"any"}],"Fighter":[{do:"s:Orchard Wind",when:"many"},{do:"any",aim:"half"}]};
   return{"Finisher":[{do:"any",aim:"half"}],
   "Hunter":[{do:"any",aim:"far"}],
   "Slayer":[{do:"any",aim:"strong"}],

@@ -10,6 +10,21 @@ const many=K=>K.T.length>1?1:3;                       // several enemies: one cl
 const rush=async(K,t,d,ms=170,pose=13)=>{K.P(pose);const x=t.x+K.s*d,n=5,X=K.v.x,Y=K.v.y;K.S("dodge",{rate:.8});for(let i=1;i<n;i++)K.ghost(pose,X+(x-X)*i/n,Y+(t.y+1-Y)*i/n,{at:ms*i/n*.8,a:.38});await K.to(x,t.y+1,ms,.7)};
 const appear=K=>{K.v.al=1};
 return{
+// Ren as Tempest blade: two light swords, so never one great blow but many, and the thunder comes last
+ren_a0:{
+  // through each of them from both sides, two cuts that cross, and lightning along the cross
+  async special1(K){const{T,s}=K;K.P(21);K.dust();K.gather(360);await K.w(300);
+    for(const t of T){const y=t.y+1;for(const[q,d]of[[22,-1],[13,1]]){const X=t.x+s*d*40;K.face(X);K.P(q);K.dash(X,y,120,q);K.trail(K.v.x,K.v.y-22,X,y-22,6,260);await K.to(X,y,120,.7);K.cut(t.x,t.y-24,d*.62,46,420);K.touch(t);await K.w(24)}}
+    K.face(K.v.x-s*40);K.P(7);K.dust();await K.w(230);K.P(9);K.S("sword",{rate:1.3});K.dim(.4);await K.w(210);
+    await Promise.all(T.map(async(t,i)=>{await K.w(i*90);K.S("thunder",{rate:1.2,vol:.6,every:80});for(const d of[-1,1])K.bolt(t.x+d*34,t.y-62,t.x-d*24,t.y-4,300,2.6);K.finish(t)}));K.quake(170);await K.w(420)},
+  // one enemy: round and round them, a cut from every side. Many: a whirlwind that carries him from one to the next
+  async special(K){const{T,s}=K,one=T.length===1;K.P(12);K.gather(380);await K.w(260);
+    if(one){const t=T[0],P=[19,20,6,19,13,20];await K.run(t,44);for(let i=0;i<6;i++){const a=i*2.4+.4,X=t.x+Math.cos(a)*s*40,Y=t.y+1+Math.sin(a)*9;K.face(t.x-(X-t.x));K.P(P[i]);K.dash(X,Y,74,P[i]);await K.to(X,Y,74,.8);K.v.flip=t.x>X;K.cut(t.x,t.y-24+(i%3-1)*8,(i%2?1:-1)*(.25+i*.12),38+i*2,300);if(i%2)K.hit(t,i>>1,4);else K.touch(t);await K.w(46-i*4)}
+      K.at(t.x+s*44,t.y+1);K.v.flip=t.x>K.v.x;K.toss(t,34,760);K.P(8);K.dim(.45);K.S("charge",{rate:1.5});for(const d of[-1,1])K.bolt(K.v.x+d*26,K.v.y-112,K.v.x+d*10,K.v.y-60,360,2);await K.w(330);
+      K.P(22);K.dash(t.x-s*42,t.y+1,110,22);await K.to(t.x-s*42,t.y+1,110,.7);for(const d of[-1,1])K.cut(t.x,t.y-32,d*.7,60,460);K.bolt(t.x+20,t.y-120,t.x,t.y-8,340,3.4);K.S("thunder",{rate:1});K.finish(t);K.quake(200);K.P(7);K.dust();await K.w(420);return}
+    K.S("gale",{rate:1.1});for(const[i,t]of T.entries()){const X=t.x+s*(i%2?-34:34),n=i%2?20:19;K.face(X);K.P(13);K.dash(X,t.y+1,105,13);await K.to(X,t.y+1,105,.8);K.v.flip=t.x>X;K.P(n);K.twister(t.x,t.y+2,58,520);K.cut(t.x,t.y-24,i%2?.55:-.55,42,360);K.touch(t);await K.w(58)}
+    const m=T[T.length>>1];K.P(16);K.S("dodge");const up=K.rise(44,190);await K.to(m.x+s*66,m.y+1,190);await up;K.P(8);K.dim(.4);await K.w(170);K.P(18);await K.fall(100);
+    await Promise.all(T.map(async(t,i)=>{await K.w(i*60);K.bolt(t.x+14,t.y-110,t.x,t.y-6,300,2.6);K.S("thunder",{rate:1.25,vol:.5,every:90});K.finish(t)}));K.quake(170);await K.w(420)}},
 ren:{
   // he runs the storm through all of them, stops with his back turned, and only then does the thunder arrive
   async special1(K){const{T}=K;K.P(12);await K.w(180);
@@ -87,6 +102,18 @@ corvin:{
     const O=[-1,0,1].map(i=>({x:v.x+i*15,y:v.y-96+Math.abs(i)*9,a:i,z:0,d:s}));for(const o of O)K.scythe(o,2150);await K.ease(k=>{for(const o of O){o.z=k*1.05;o.a+=.09*s}},300);K.P(22);K.S("swingbig",{rate:.7});
     const n=2;for(let p=0;p<n;p++){const A=O.map(o=>[o.x,o.y]);let hitAt=T.slice();const side=p?1:-1;await K.ease(k=>{O.forEach((o,i)=>{const t=T[i%T.length],ex=t.x+s*side*62,ey=t.y-24+(i-1)*5,b=1-k;o.x=A[i][0]*b*b+2*(cx+s*30)*b*k+ex*k*k;o.y=A[i][1]*b*b+2*(t.y-60*b)*b*k+ey*k*k;o.a-=.42*s});if(k>.55)for(const t of hitAt.splice(0)){K.hit(t,p,n+1);K.cut(t.x,t.y-23,p?-.5:.5,40,340)}},430);await K.w(60)}
     K.P(17);const A=O.map(o=>[o.x,o.y]);await K.ease(k=>{O.forEach((o,i)=>{o.x=A[i][0]+(cx-o.x)*0+(cx-A[i][0])*k;o.y=A[i][1]+(cy-92-A[i][1])*k;o.a-=.5*s;o.z=1.05+k*.5})},280);await K.fall(130);K.P(18);for(const o of O)o.z=0;WILD.reap(K,cx,cy-22,240,1100);K.flash(.35);K.S("great",{rate:.6});for(const t of T){K.moon(t.x,t.y-24,54,s,520);K.pillar(t.x,t.y,11,420);K.finish(t);K.souls(t.x,t.y-20,v,4)}K.quake(320);K.feathers(cx,cy,18,90);await K.w(200);K.P(23);await K.w(360)}},
+sorrel:{
+  // she wakes the wind, turns it once around herself, and lets it walk through all of them; what is left of it goes home to her friends
+  async special(K){const{T,s}=K,v=K.v,X=v.hx??v.x,Y=K.mid()[1],L=T[T.length-1],[mx,mY]=K.mid(),my=T.reduce((a,t)=>a+t.y,0)/T.length;K.P(13);await K.to(mx+s*14,mY,300);K.P(33);K.S("wings",{rate:.8,vol:.6});K.dim(.34);const F={x:v.x+s*6,y:v.y-24,z:0,a:0,open:.1,back:1};K.fan(F,1750);K.ease(k=>{F.z=1.5*Math.min(1,k*2);F.open=k;F.y=Y-24-22*k},420);await K.w(430);
+    K.P(21);K.S("wings",{rate:1.1});await K.w(170);K.P(20);K.spin(2,420);K.petals(v.x,Y-20,"#ffb4c0",22);K.ease(k=>{F.a=-s*(k<.4?-.5*k/.4:-.5+1.7*(k-.4)/.6)},430);await K.w(300);K.P(6);K.S("gale",{rate:1.15});K.gust(v.x-s*20,L.x-s*70,my+6,74,900);await K.w(140);
+    for(const t of T){t.view.air=()=>t.h||0}const up=T.map((t,i)=>K.ease(k=>{t.h=K.roof(t,30+i%3*8)*Math.sin(Math.min(1,k*1.05)*1.57)},420));for(let i=0;i<3;i++){T.forEach((t,j)=>{if(i===0&&j<5)K.twister(t.x,t.y+3,58,820);K.cut(t.x,t.y-34,(i-1)*.7,30,220);K.hit(t,i,4)});K.S("swing",{rate:1.2+i*.15,every:0});await K.w(125)}await Promise.all(up);
+    K.P(8);await K.ease(k=>{F.open=1-k*.92;F.z=1.5-.6*k},150);F.z=0;K.S("swingbig",{rate:1.2});K.P(29);await K.ease(k=>T.forEach(t=>t.h*=1-k*k),130);for(const t of T){t.h=0;t.view.air=null;K.ring(t.x,t.y,34);K.petals(t.x,t.y-14,"#e8607c",T.length>4?9:16);K.finish(t)}await K.w(180);K.P(7);K.gust(L.x,X-0+s*110,Y+6,60,760);K.S("wings",{rate:1.3,vol:.5});await K.w(420)},
+  // one fan goes out and comes back like a swallow to its nest. She meets it half-way
+  async special1(K){const t=K.T[0],s=K.s,v=K.v,X=v.x,Y=v.y,H=26;K.P(5);await K.w(210);K.P(6);K.S("swing",{rate:1.3});const o={x:X-s*18,y:Y-H-4,z:.62,a:0,open:1,tail:1};let sp=1;o.f=t_=>{o.a=t_*.028*-s*sp};K.fan(o,2300);
+    const fly=(ax,ay,bx,by,bow,ms)=>K.ease(k=>{o.x=ax+(bx-ax)*k;o.y=ay+(by-ay)*k+Math.sin(k*3.1416)*bow},ms);await fly(o.x,o.y,t.x,t.y-H,-20,230);K.cut(t.x,t.y-H,.5,42,260);K.S("sword",{rate:1.3,every:0});K.hit(t,0,5);await fly(t.x,t.y-H,t.x-s*74,t.y-H-26,-6,170);K.P(1);
+    const go=K.to(t.x+s*44,t.y+1,300);K.dash(t.x+s*44,t.y+1,300,2);await fly(o.x,o.y,t.x,t.y-H-4,18,190);K.cut(t.x,t.y-H,-.6,42,260);K.S("sword",{rate:1.45,every:0});K.hit(t,1,5);const cx=t.x+s*52;await Promise.all([go,fly(t.x,t.y-H-4,cx,t.y-H-46,-26,200)]);sp=.4;K.P(16);K.S("wings",{rate:1.2});await K.rise(30,130);o.z=0;K.star(cx,t.y-H-46,13);
+    K.P(17);K.spin(1,240);for(let i=2;i<4;i++){K.cut(t.x+s*4,t.y-H-8,i%2?.5:-.5,40,240);K.S("swing",{rate:1.35,every:0});K.hit(t,i,5);await K.w(115)}await K.fall(110);K.P(21);K.dim(.42);K.look([t]);await K.w(230);
+    K.P(22);K.S("gale",{rate:1.4});K.S("swingbig",{rate:1.25});for(const d of[-1,1])K.cut(t.x,t.y-H,d*.55,64,420);K.gust(t.x+s*30,t.x-s*150,t.y+4,58,620);K.petals(t.x,t.y-18,"#ffb4c0",26);K.toss(t,26,360);K.finish(t);await K.w(320);K.P(7);await K.w(190)}},
 celeste:{
   // step, turn, step: a pin through each of them on the beat
   async special1(K){const{T,s}=K;K.P(33);await K.w(200);for(const[i,t]of T.entries()){const side=i%2?-1:1;K.P(20);K.spin(1,200);K.petals(K.v.x,K.v.y-10,"#ffd0e8",7);await K.to(t.x+s*44,t.y+side*7,200);const n=many(K);for(let j=0;j<n;j++){K.P(j%2?29:6);K.beam(K.v.x-s*8,K.v.y-24,t.x-s*32,t.y-24+j*4,6,240);K.S("lance",{rate:1.3+i*.1,every:0});if(n>1)K.hit(t,j,n+1);else K.touch(t);await K.w(115)}K.P(13);await K.to(t.x-s*30,t.y+1,110,.7)}

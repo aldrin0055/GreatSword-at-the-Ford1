@@ -1,7 +1,7 @@
 "use strict";
 /* Character page: everyone's portrait, stats, skills and habits, with a live preview of each move. */
 (()=>{const $=i=>document.getElementById(i);
-const WPN={sword:"Sword",lance:"Lance",axe:"Axe",bow:"Bow",fist:"Fists",gun:"Gun",tome:"Magic",staff:"Staff",claw:"Claws"},AREA={row:"A whole column",one:"One enemy",all:"Every enemy",lane:"A whole lane"},SHORT={press:"Press"};
+const WPN={sword:"Sword",lance:"Lance",axe:"Axe",bow:"Bow",fist:"Fists",gun:"Gun",tome:"Magic",staff:"Staff",fan:"Fans",claw:"Claws"},AREA={row:"A whole column",one:"One enemy",all:"Every enemy",lane:"A whole lane"},SHORT={press:"Press"};
 const cap=s=>s.replace(/^./,c=>c.toUpperCase());
 let P=[],at=0,mv="idle",t0=0,mood="calm",said=0;const act=Living.actor(),bust=()=>{const m=P[at].m,k=FACES.includes(m.name)?m.name:m.cls==="boss"?"Varg":FACES.includes(m.cls)?m.cls:"";return k&&img["c_"+k]?.naturalWidth?k:""},LINE="The road is open. Follow me, and keep your shield up!";
 // the roster as it stands now in your army, then one of each enemy
@@ -11,6 +11,7 @@ const row=(icon,n,tag,d,an)=>`<li><button data-an="${an||""}" ${an?`aria-label="
 function skills(m){const c=cls(m),t=TRG[m.cls],p=PAS[m.cls],o=[];
   for(const s of c.sk)o.push(row("special",artOf(m,s),"Skill, 2 action points",`${AREA[s.area]}, ${Math.round(s.pw*100)}% power${twist(s.f).map(t=>", "+t).join("")}.`,s.an));
   if(c.w==="staff")o.push(row("mend","Mending Light","Skill, 1 action point",`Heals a wounded ally for ${6+m.str+fx(m,"mend")} HP.`,"buff"),row("hymn","Blessing","Skill, 1 action point","Strengthens the whole squad when nobody is hurt.","buff"));
+  if(c.w==="fan")o.push(row("mend","Soft Wind","Skill, 1 action point",`Heals everyone in the squad for ${3+Math.ceil(m.str/3)+(fx(m,"mend")>>1)} HP.`,"buff"));
   if(c.cs)o.push(row("combo",c.cs[0],"Combo, on their last action","One enemy, 115% power.",c.cs[1]));
   if(c.pas)o.push(c.pas==="cover"?row("wall","Cover","Reaction, "+c.pp+(c.pp>1?" times":" time")+" a battle","Steps in front of a nearby ally and halves the blow.","guard"):row("counter","Riposte","Reaction, "+c.pp+(c.pp>1?" times":" time")+" a battle","Strikes back when hit up close.","counter"));
   if(t)o.push(row("trigger",t.n,"Automatic: "+WHEN[t.on].toLowerCase(),cap(t.d)+". Once a battle.",t.an||"buff"));
