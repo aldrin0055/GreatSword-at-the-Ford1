@@ -11,7 +11,8 @@ function draw(m){shown_=m;heard=performance.now();lost.hidden=true;v=m.v;
   // at most eight squad commands at a time; the others are one press away
   const A=stage.querySelector("#acts"),B=A&&!A.querySelector(".board")?[...A.querySelectorAll("button")]:[];if(B.length){const g=document.createElement("div");g.className="seg";const n=Math.ceil(B.length/7),many=B.length>8;if(!many||page>=n)page=0;const now=many?B.slice(page*7,page*7+7):B;g.append(...now);if(many){const x=document.createElement("button");x.className="pickb";x.id="more";x.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg><span>More</span>';g.append(x)}A.replaceChildren(g)}
   const sk=stage.querySelector('#skip');if(sk&&!/skip/i.test(sk.textContent))sk.append(' Skip');
-  for(const c of stage.querySelectorAll("canvas[data-pic]")){const u=m.pics[c.dataset.pic];if(!u){c.remove();continue}const i=new Image;i.onload=()=>c.getContext("2d").drawImage(i,0,0,c.width,c.height);i.src=u}}
+  for(const c of stage.querySelectorAll("canvas[data-pic]")){const u=m.pics[c.dataset.pic];if(!u){c.remove();continue}const i=new Image;i.onload=()=>c.getContext("2d").drawImage(i,0,0,c.width,c.height);i.src=u}tell()}
+const tell=()=>{if(shown_?.kind!=="cards")return;const r={};for(const b of stage.querySelectorAll("[data-dk]")){const q=b.getBoundingClientRect();r[b.dataset.dk]=[q.x,q.y,q.width,q.height]}C.postMessage({t:"at",v,r})};
 stage.addEventListener("click",e=>{if(e.target.closest("#more")){page++;draw(shown_);return}const b=e.target.closest("[data-dk]");if(!b)return;e.preventDefault();navigator.vibrate?.(12);C.postMessage({t:"tap",v,i:+b.dataset.dk})});
 full.onclick=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
 document.addEventListener("visibilitychange",()=>document.hidden?C.postMessage({t:"bye"}):hi());addEventListener("pagehide",()=>C.postMessage({t:"bye"}));setInterval(hi,900);hi();

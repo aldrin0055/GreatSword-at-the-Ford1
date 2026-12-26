@@ -4,7 +4,7 @@
 window.Pad_=(()=>{
 const KEY="ford-pad";let swap=false,on=false,timer=0,was=[],hold={},mode="",hud=false,cell=null,last=null,mark=null,scan=0,said=false;
 try{swap=localStorage.getItem(KEY)==="swap"}catch{}
-const $q=(s,r=document)=>r.querySelector(s),el=i=>document.getElementById(i),shown=e=>{if(e.disabled||e.closest("[hidden],[inert]"))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=="hidden"};
+const $q=(s,r=document)=>r.querySelector(s),el=i=>document.getElementById(i),shown=e=>{if(e.disabled||e.closest("[hidden],[inert]"))return false;if(window.Second_?.rect(e))return true;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=="hidden"};
 const PICK='button,select,input,textarea,summary,a[href],[tabindex="0"]:not(canvas)';
 let far=null,farT=-1e9;const pads=()=>{let L=[];try{L=[...navigator.getGamepads()].filter(p=>p&&p.connected)}catch{}if(far&&performance.now()-farT<600)L.push(far);return L};
 // the dialog on top of the others: the last one opened
@@ -16,12 +16,12 @@ const key=(k,t=document.body)=>t.dispatchEvent(new KeyboardEvent("keydown",{key:
 
 /* menus */
 const list=()=>[...root().querySelectorAll(PICK)].filter(shown);
-const box=e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,l:r.x,r:r.right,t:r.y,b:r.bottom}};
-const came=new WeakMap;function put(e){if(mark&&mark!==e)mark.classList.remove("padon");mark=e;if(!e)return;e.classList.add("padon");e.focus({preventScroll:true});e.scrollIntoView({block:"nearest",inline:"nearest"});last={b:box(e),d:root()};came.set(last.d,e)}
+const box=e=>{const r=window.Second_?.rect(e)||e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,l:r.x,r:r.right,t:r.y,b:r.bottom}};
+const came=new WeakMap;function put(e){if(mark&&mark!==e)mark.classList.remove("padon");mark=e;if(!e)return;e.classList.add("padon");e.focus({preventScroll:true});e.scrollIntoView({block:"nearest",inline:"nearest"});last={b:box(e),d:root(),s:root().dataset?.step};came.set(last.d,e)}
 // where the highlight is; a page that redrew itself gets it back on the nearest button
-function here(){const L=list();if(mark&&L.includes(mark))return mark;const a=document.activeElement,fresh=last?.d!==root(),old=fresh&&(root().id==="chars"?$q('#cwho [aria-pressed="true"],#cwho [aria-selected="true"]'):came.get(root()));if(old&&L.includes(old)){put(old);return old}if(fresh&&!L.some(e=>e.matches(".go"))&&a&&L.includes(a)){put(a);return a}
+function here(){const L=list();if(root().id==="spire"&&last&&root().dataset.step!==last.s){const f=L.find(e=>e.matches(".spcard"));if(f){put(f);return f}}if(mark&&L.includes(mark))return mark;const a=document.activeElement,fresh=last?.d!==root(),old=fresh&&(root().id==="chars"?$q('#cwho [aria-pressed="true"],#cwho [aria-selected="true"]'):came.get(root()));if(old&&L.includes(old)){put(old);return old}if(fresh&&!L.some(e=>e.matches(".go"))&&a&&L.includes(a)){put(a);return a}
   if(last?.d===root()&&L.length){const b=last.b,n=L.map(e=>{const c=box(e);return[Math.hypot(c.x-b.x,c.y-b.y),e]}).sort((p,q)=>p[0]-q[0])[0][1];put(n);return n}
-  const n=L.findLast(e=>e.matches(".go"))||L.find(e=>e.matches('[aria-pressed="true"]'))||L[0];if(n)put(n);return n}
+  const n=L.findLast(e=>e.matches(".go"))||L.find(e=>e.matches(".spcard"))||L.find(e=>e.matches('[aria-pressed="true"]'))||L[0];if(n)put(n);return n}
 function step(dx,dy){const c=here();if(!c)return;
   if(dx&&c.matches('input[type="range"]')){c.value=+c.value+dx*(+c.step||1);for(const t of["input","change"])c.dispatchEvent(new Event(t,{bubbles:true}));return}
   if(dx&&c.matches("select")){const i=c.selectedIndex+dx;if(i>=0&&i<c.options.length){c.selectedIndex=i;for(const t of["input","change"])c.dispatchEvent(new Event(t,{bubbles:true}))}return}
