@@ -41,6 +41,8 @@ kesh:["Stripes",async K=>{const t=K.T[0];K.dim(.68);K.P(12);K.eyes(t.x-K.s*4,t.y
 // close enough to feel the wyvern breathe in
 vesna:["Furnace Kiss",async K=>{const t=K.T[0];K.el("fire");K.P(21);K.dim(.5);await K.w(210);K.P(22);K.breath(()=>[K.v.x-K.s*26,K.v.y-38],t,560);await K.w(110);K.hit(t,0,3);await K.w(110);K.hit(t,1,3);await K.w(120);K.fireline(t.x,t.y,t.x-K.s*110,t.y,760);K.quake(200);K.finish(t);await K.w(440)}],
 // wings open, and one feather longer than a lance
+// he hands the letter over, politely. Only the seal is heavy
+casimir:["Delivered",async K=>{const t=K.T[0],s=K.s,v=K.v;await K.to(t.x+s*36,t.y+1,190);K.P(33);await K.w(170);K.P(7);K.S("tap",{rate:.7});K.dim(.55);K.seal({x:t.x,y:t.y-H,z:1.6},1000,520);await K.w(180);K.P(14);K.S("wings",{rate:1.4,vol:.5});await K.to(t.x+s*84,t.y+1,200);K.P(24);await K.w(150);await K.w(30);K.S("swingbig",{rate:.8});K.S("heavy",{rate:.95});for(const d of[-1,1])K.cut(t.x,t.y-H,d*.7,66,400);K.petals(t.x,t.y-H,"#fff6e6",24);K.quake(140);K.finish(t);await K.w(400);K.P(23);await K.w(240)}],
 // he lets them hit the door. The door does not mind. Then it opens, very fast, outwards
 brannic:["Lights Out",async K=>{const t=K.T[0],s=K.s,v=K.v;await K.to(t.x+s*34,t.y+1,170);K.P(9);K.S("block",{rate:.8});K.spark(v.x-s*16,v.y-28,14);K.dim(.5);await K.w(230);K.P(21);K.S("tap",{rate:.7});await K.w(220);K.P(17);K.S("swingbig",{rate:.8});await K.w(110);K.P(18);for(const d of[-1,1])K.thump(t.x+d*7,t.y-30,d*.9,1.1,380);K.S("heavy",{rate:.75});K.crack(t.x,t.y,50);K.quake(180);for(const d of[-1,1])K.rock(t.x+d*17,t.y+3,1.2);K.finish(t);await K.w(400);K.P(34);await K.w(280)}],
 // she throws the baton over her shoulder. What comes down again is not a baton
