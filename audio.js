@@ -1,0 +1,57 @@
+"use strict";
+/* Music, effects and voices. Files load only when sound is on. snd(name) plays an effect; the music follows what is on screen. */
+const LOOPS_={title: 65.1522, map: 75.4393, camp: 61.7231, boss: 89.1429, battle: 76.8192};
+const Sound_=(()=>{
+const NAMES="axe block bow buff chest claw coins crit dodge equip fall fire fist gallop great gun heal horn howl lance level magic march roar slime sword tap wings swing swingbig heavy thunder flame ice holy shade gale quake stars force charge ko".split(" ");
+const LOUD={tap:.35,march:.4,horn:.4,gallop:.55,wings:.6,howl:.7,roar:.7,crit:1,buff:.55,heal:.7,level:.7,block:.75,dodge:.6,swing:.5,swingbig:.6,charge:.6,heavy:.85,thunder:.95,flame:.85,ice:.9,holy:.8,shade:.85,gale:.8,quake:.95,stars:.85,force:.85,ko:1};
+// how much of each sound rings on in the open air, and which ones push the music down for a moment
+const AIR={crit:.4,heavy:.25,thunder:.5,holy:.5,ice:.4,stars:.45,shade:.35,ko:.6,horn:.5,howl:.6,roar:.4,sword:.2,great:.25,magic:.35,gun:.4,block:.3},DIP=/^(crit|thunder|quake|ko|holy|stars|flame|shade)$/;
+const vol={music:.6,fx:.8,voice:1};let G=null,warm=false,fail=0;const buf={},wait_={},last={},spot={};let cur=null,duck=1;
+function on(){if(!sound||document.hidden)return false;try{ac??=new AudioContext;if(!G){G={};const c=ac.createDynamicsCompressor();c.threshold.value=-8;c.ratio.value=6;c.connect(ac.destination);for(const k in vol){G[k]=ac.createGain();G[k].gain.value=vol[k]**1.6;G[k].connect(c)}const n=ac.sampleRate*1.3|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let v=0;for(let i=0;i<n;i++){const u=i/n;v+=((Math.random()*2-1)-v)*(.55-.42*u);d[i]=v*Math.exp(-u*5.5)*Math.min(1,i/500)}}const h=ac.createConvolver();h.buffer=b;G.air=h;h.connect(G.fx)}return true}catch{return false}}
+// a file that fails to load is tried again a little later, never in a tight loop
+function get(n){if(buf[n]||wait_[n])return wait_[n]||Promise.resolve(buf[n]);return wait_[n]=(n.startsWith("v/")?spoken(n):fetch(`snd/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})).then(b=>ac.decodeAudioData(b)).then(b=>{buf[n]=b;delete wait_[n];return b}).catch(()=>{fail++;setTimeout(()=>delete wait_[n],8000);return null})}
+// voices travel in packs: one per speaker, and story lines twenty at a time
+const packs=new Map;
+function spoken(n){const k=n.slice(2),f=k.startsWith("s_")?"s"+Voices_.pack(k.slice(2)):k.slice(0,-2);if(!packs.has(f)){packs.set(f,fetch(`snd/v/${f}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{packs.delete(f);throw e}));if(packs.size>12)packs.delete(packs.keys().next().value)}return packs.get(f).then(p=>Uint8Array.from(atob(p[k]),c=>c.charCodeAt(0)).buffer)}
+function warmup(){if(warm)return;warm=true;NAMES.forEach(get)}
+function play(n,o={}){if(!on()||ac.state!=="running"||quick)return;warmup();const t=performance.now();if(t-(last[n]||-1e4)<(o.every??75))return;last[n]=t;const b=buf[n];if(!b)return;
+  const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=(o.rate||1)*(n==="horn"||n==="level"||n==="heal"?1:.94+Math.random()*.12);g.gain.value=(LOUD[n]??.85)*(o.vol??1);s.connect(g);
+  if(o.x!==undefined&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-.6,Math.min(.6,o.x));g.connect(p).connect(G.fx)}else g.connect(G.fx);if(AIR[n]){const w=ac.createGain();w.gain.value=AIR[n];g.connect(w).connect(G.air)}s.start();if(DIP.test(n)&&cur){const m=G.music.gain,t0=ac.currentTime,L=vol.music**1.6*duck;m.cancelScheduledValues(t0);m.setTargetAtTime(L*.45,t0,.03);m.setTargetAtTime(L,t0+.35,.3)}}
+let talk=null;
+function hush(){if(talk){try{talk.stop()}catch{}talk=null}}
+function voice(n){hush();if(!on()||!n)return;const mine=talk={stop(){}};get(n).then(b=>{if(talk!==mine||!b||!on())return;const s=ac.createBufferSource();s.buffer=b;s.connect(G.voice);s.start();s.onended=()=>{if(talk===s)talk=null;if(n.startsWith("v/s_"))delete buf[n]};talk=s})}
+// battle cries: loaded for the fighters on the field only, and let go when others take their place
+let bank=[],shout=null;
+function fetch_(L){for(const n of bank)if(!L.includes(n))delete buf[n];bank=L;if(on()&&vol.voice>0&&!quick)L.forEach(get)}
+function cry(n,o={}){if(!on()||ac.state!=="running"||quick||vol.voice<.01)return 0;const b=buf[n];if(!b){get(n);return 0}if(shout){try{shout.stop(ac.currentTime+.05)}catch{}}
+  const s=ac.createBufferSource(),g=ac.createGain(),w=ac.createGain();s.buffer=b;s.playbackRate.value=o.rate||1;g.gain.value=.95;w.gain.value=.16;s.connect(g);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-.4,Math.min(.4,o.x||0));g.connect(p).connect(G.voice);p.connect(w)}else{g.connect(G.voice);g.connect(w)}w.connect(G.air);s.start();s.onended=()=>{if(shout===s)shout=null};shout=s;cries++;
+  if(cur){const m=G.music.gain,t0=ac.currentTime,L=vol.music**1.6*duck;m.cancelScheduledValues(t0);m.setTargetAtTime(L*.5,t0,.04);m.setTargetAtTime(L,t0+b.duration,.3)}return b.duration/(o.rate||1)}
+let cries=0;
+/* one piece at a time. Each remembers its place, so the map theme carries on after a fight */
+function want(){if(!on())return null;if(window.Cuts_?.on)return Cuts_.music;if(window.Home_?.on)return"title";if(window.Tower_?.on&&!fight)return"camp";if(over)return $("overt").textContent==="Victory"?"victory":"defeat";if($("camp")?.open)return"camp";if(fight||Stage.on)return[fight?.e,fight?.a,fight?.d].some(q=>q?.id==="boss"||q?.foe&&miniOf(q)||q?.m?.[0]?.cls==="boss")?"boss":"battle";return window.THEATRE?null:"map"}
+function halt(c,fade){const t=ac.currentTime;if(LOOPS_[c.n])spot[c.n]=c.from+(t-c.t0);c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+fade);c.s?.stop(t+fade+.05)}
+function tune(){const n=want();if(!G)return;if(n&&ac.state!=="running")return;
+  const d=talk?.buffer?.4:$("story")?.open?.65:1;if(d!==duck){duck=d;G.music.gain.setTargetAtTime(vol.music**1.6*d,ac.currentTime,.25)}
+  if(cur?.n===n)return;if(cur){halt(cur,.7);const old=cur.n;cur=null;for(const k in LOOPS_)if(k!==old&&k!==n&&k!=="map"&&k!=="battle")delete buf[k]}if(!n||vol.music<.01)return;
+  const c=cur={n,s:null,g:ac.createGain(),t0:ac.currentTime,from:0};c.g.gain.value=0;c.g.connect(G.music);
+  get(n).then(b=>{if(cur!==c)return;if(!b){cur=null;return}const s=c.s=ac.createBufferSource(),L=LOOPS_[n],t=ac.currentTime;s.buffer=b;if(L){s.loop=true;s.loopStart=.25;s.loopEnd=.25+L;c.from=n==="map"||n==="camp"?(spot[n]||0)%L:0}s.connect(c.g);c.t0=t;c.g.gain.setValueAtTime(0,t);c.g.gain.linearRampToValueAtTime(1,t+(n==="battle"||n==="boss"||!L?.15:1.2));s.start(t,(L?.5:0)+c.from)})}
+setInterval(tune,200);
+function wake(){if(on()){if(ac.state!=="running")ac.resume().catch(()=>{});warmup()}}
+addEventListener("pointerdown",wake,true);addEventListener("keydown",wake,true);
+document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(sound)ac.resume().catch(()=>{})});
+document.addEventListener("click",e=>{if(e.target.closest?.("button"))play("tap")},true);
+/* the sliders */
+const box=$("vols");
+function paint(){box?.querySelectorAll("input").forEach(i=>{i.value=Math.round(vol[i.dataset.v]*100);i.nextElementSibling.textContent=i.value+"%"})}
+box?.addEventListener("input",e=>{const k=e.target.dataset.v;vol[k]=e.target.value/100;e.target.nextElementSibling.textContent=e.target.value+"%";if(on())G[k].gain.setTargetAtTime(vol[k]**1.6*(k==="music"?duck:1),ac.currentTime,.03)});
+box?.addEventListener("change",e=>{window.Saves_?.prefs({vol:{...vol}});if(e.target.dataset.v==="fx")play("sword");if(e.target.dataset.v==="voice")voice("v/Mira_o")});
+paint();$("sound").setAttribute("aria-pressed",sound);
+return{lull(ms){if(!cur||!on())return;const m=G.music.gain,t0=ac.currentTime,L=vol.music**1.6*duck;m.cancelScheduledValues(t0);m.setTargetAtTime(L*.12,t0,.05);m.setTargetAtTime(L,t0+Math.max(.15,ms/1000)+.12,.35)},play,voice,ahead(n){if(on()&&vol.voice>.01)get(n)},cry,fetch:fetch_,hush,wake,flip(){if(sound)wake();else{hush();if(cur){halt(cur,.2);cur=null}}},set(v){for(const k in vol)if(typeof v?.[k]==="number"&&v[k]>=0&&v[k]<=1)vol[k]=v[k];paint();if(G)for(const k in vol)G[k].gain.value=vol[k]**1.6},get state(){return{ctx:ac?.state,cur:cur?.n,playing:!!cur?.s,loaded:Object.keys(buf),cries,fail,vol:{...vol}}},get air(){return G?.fx}}})();
+window.Sound__=Sound_;
+function snd(n,o){Sound_.play(n,o)}
+/* what each fighter's blow sounds like */
+const BLOW={ren:"great",boss:"great",orcbrute:"axe",wolf:"claw",frostwolf:"claw",emberwolf:"claw",timberwolf:"claw",rafe:"claw",greatlion:"claw",sabertooth:"claw",armadillo:"great",mossgrave:"great",crocodile:"great",chimera:"claw",owlhart:"lance",stingbear:"claw",dragon:"great",slime:"slime",minotaur:"axe",warden:"great",bellgolem:"great",mirespider:"claw",gloombat:"claw",thornstalker:"lance",hilda:"great",garrick:"great",hunter:"fist",archer:"fist",sylv:"fist",juno:"fist"},ARM={sword:"sword",axe:"axe",lance:"lance",bow:"bow",gun:"gun",fist:"fist",claw:"claw",tome:"magic",staff:"magic"};
+const panOf=v=>(v.x/Scenery.W-.5)*2;
+function blowOf(v){if(!v?.m)return"bow";if(/^special/.test(v.an)&&(v.m.cls==="emberwolf"||v.m.cls==="vesna"))return"fire";return BLOW[v.m.cls]||ARM[cls(v.m).w]||"sword"}
+function cryOf(v){const k=v.m.cls;snd(/wolf|runa|rafe/.test(k)?"howl":/^orc|minotaur|warden|kesh/.test(k)?"roar":"buff",{x:panOf(v)})}
+function rideOf(v){const c=cls(v.m);if(c.fly)snd("wings",{x:panOf(v)});else if(/alden|minotaur|warden/.test(v.m.cls))snd("gallop",{x:panOf(v)})}

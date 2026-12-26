@@ -1,1 +1,17 @@
-# GreatSword-at-the-Ford1
+# Greatsword at the ford
+
+An original turn-based tactics game for the browser. Lead Ren's squads across a living map, set up formations on a 3 by 9 grid, and watch the battles play out. Also has an endless tower, clashes, team combos, gear and a cutscene maker.
+
+## Play
+
+Turn on GitHub Pages (Settings, Pages, Deploy from a branch, `main`, `/ (root)`), then open the address it gives you.
+
+- **Android:** open it in Chrome, tap the three dots, then **Add to Home screen** (or **Install app**).
+- **iPhone:** open it in Safari, tap **Share**, then **Add to Home Screen**.
+- **Computer:** `python3 -m http.server` in this folder, then open http://localhost:8000. Opening `index.html` directly does not work.
+
+Progress is saved on the device you play on. If the phone gets warm, turn on **Menu, Cool phone**.
+
+## Credits
+
+Japanese voices made with VOICEVOX. The full list of voices is in the game under Menu, Voice credits.
