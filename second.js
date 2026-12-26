@@ -7,8 +7,9 @@ const shown=e=>{if(e.closest("[hidden]"))return false;const r=e.getBoundingClien
 let stack=[];const top_=()=>{const L=[...document.querySelectorAll("dialog[open]")];stack=stack.filter(d=>L.includes(d));for(const d of L)if(!stack.includes(d))stack.push(d);return stack.at(-1)||null};
 // a copy of one piece of the page, with its buttons numbered and its small pictures as files
 function copy(e,out){const c=e.cloneNode(true),a=[e,...e.querySelectorAll("*")],b=[c,...c.querySelectorAll("*")];a.forEach((x,i)=>{const y=b[i];if(x.matches(SEL)){y.dataset.dk=out.live.length;out.live.push(x)}if(x.tagName==="CANVAS"){y.dataset.pic=out.cv.length;out.cv.push(x)}y.removeAttribute("autofocus")});return c.outerHTML}
-function look(){const d=top_(),out={live:[],cv:[],parts:{},title:"",kind:"play",cls:el("stage").className};
+function look(){document.body.classList.remove("deckcards");const d=top_(),out={live:[],cv:[],parts:{},title:"",kind:"play",cls:el("stage").className};
   if(d||!el("over").hidden){const r=d||el("over");out.kind=d?d.id:"over";out.title=[...(r.querySelector("h1:not(.sr),h2")||r).childNodes].slice(0,3).map(n=>n.textContent.trim()).filter(Boolean).join(" ").slice(0,60);
+    const cards=r.id==="spire"?[...el("spopts").querySelectorAll(".spcard")]:[];if(cards.length&&cards.length<5){out.kind="cards";out.title=el("spsay").querySelector("h3")?.textContent||out.title;out.note=el("spsay").querySelector("p")?.textContent||"";out.parts.list=cards.map(b=>copy(b,out)).join("")+[...el("spmore").querySelectorAll("button")].filter(b=>!b.closest(".charms")).slice(0,3).map(b=>copy(b,out)).join("");document.body.classList.add("deckcards");return out}
     const all=[...r.querySelectorAll("button")].filter(b=>shown(b)&&!b.closest(".slot")),text=b=>b.textContent.trim(),brief=all.filter(b=>text(b).length<=18&&!b.querySelector("canvas"));
     // a page with a lot on it stays on the upper screen; only its main buttons come down here
     const few=all.length<=9&&brief.length===all.length,way=b=>b.matches(".go")||/^(close|back|skip|leave|done)\b/i.test(text(b)||b.getAttribute("aria-label")||b.title)||/close/.test(b.id+(b.dataset.ic||"")),
@@ -18,8 +19,8 @@ function look(){const d=top_(),out={live:[],cv:[],parts:{},title:"",kind:"play",
     const g=el("coach");if(g&&!g.hidden)out.parts.coach=copy(g,out);out.title=/busy/.test(out.cls)?"":el("log")?.textContent||""}
   return out}
 function send(force){const o=look(),s=JSON.stringify([o.parts,o.title,o.kind,o.cls]);if(s!==sent||force){sent=s;kept.set(++ver,o.live);kept.delete(ver-4);late=performance.now()+700;return post(o)}if(late&&performance.now()>late){late=0;post(o)}}
-function post(o){const pics=o.cv.map(c=>{try{return c.width*c.height>9e4?"":c.toDataURL("image/webp",.85)}catch{return""}});C.postMessage({t:"view",v:ver,parts:o.parts,title:o.title,kind:o.kind,cls:o.cls,rest:!!o.rest,pics})}
-function set(v){if(on===v)return;on=v;document.body.classList.toggle("decked",v);clearInterval(tick);if(v){sent="";tick=setInterval(()=>{if(performance.now()-heard>3500)return set(false);if(!document.hidden)send()},120)}}
+function post(o){const pics=o.cv.map(c=>{try{return c.width*c.height>9e4?"":c.toDataURL("image/webp",.85)}catch{return""}});C.postMessage({t:"view",v:ver,parts:o.parts,title:o.title,kind:o.kind,cls:o.cls,rest:!!o.rest,note:o.note||"",pics})}
+function set(v){if(on===v)return;on=v;document.body.classList.toggle("decked",v);if(!v)document.body.classList.remove("deckcards");clearInterval(tick);if(v){sent="";tick=setInterval(()=>{if(performance.now()-heard>3500)return set(false);if(!document.hidden)send()},120)}}
 let tick=0;
 C.onmessage=({data:m})=>{if(document.hidden&&m.t!=="bye")return;
   if(m.t==="hi"){heard=performance.now();if(!on){set(true);send(true)}else if(m.v!==ver)send(true);C.postMessage({t:"yo"})}

@@ -5,7 +5,7 @@ document.documentElement.style.setProperty("--planks",`url("${new URL("../img/ui
 const hi=()=>{if(!document.hidden)C.postMessage({t:"hi",v});lost.hidden=performance.now()-heard<3200;full.hidden=!!document.fullscreenElement||matchMedia("(display-mode:fullscreen)").matches};
 C.onmessage=({data:m})=>{if(m.t==="yo"){heard=performance.now();lost.hidden=true;return}if(m.t==="view")draw(m)};let page=0,shown_=null;
 function draw(m){shown_=m;heard=performance.now();lost.hidden=true;v=m.v;
-  const at=m.kind===kind?stage.scrollTop:0,said=document.createElement("div");said.id="say";if(m.kind==="play")said.textContent=m.title;else{const h=document.createElement("h2");h.textContent=m.title;said.append(h)}kind=m.kind;
+  const at=m.kind===kind?stage.scrollTop:0,said=document.createElement("div");said.id="say";if(m.kind==="play")said.textContent=m.title;else{const h=document.createElement("h2");h.textContent=m.title;said.append(h);if(m.note&&m.note.length<70){const n=document.createElement("p");n.textContent=m.note;said.append(n)}}kind=m.kind;
   stage.className=m.cls;stage.innerHTML=m.parts.list!==undefined?`<div id="list" data-kind="${m.kind}">${m.parts.list}</div>`:["clock","coach","acts","team","fbar"].map(k=>m.parts[k]||"").join("");stage.prepend(said);stage.scrollTop=at;
   if(m.rest){const p=document.createElement("p");p.id="rest";p.textContent="The rest is on the upper screen.";stage.append(p)}
   // at most eight squad commands at a time; the others are one press away

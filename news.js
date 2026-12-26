@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"1.4",d:"26 December 2026",t:"A better look at the tower",l:["The tower hall now fills the top of the screen, with each door above its own card.","Your party waits in front of the doors and no longer hides them.","With two screens, the choices move to the lower one and the tower gets the whole upper screen."]},
 {v:"1.3",d:"26 December 2026",t:"Updates you can see",l:["A loading screen shows when an update is downloading, and what is in it.","This page lists what changed in each version.","The whole game can be saved on the device for playing without internet."]},
 {v:"1.2",d:"26 December 2026",t:"Two screens",l:["On the AYN Thor, the buttons can sit on the lower screen, leaving the upper one clear for battles."]},
 {v:"1.1",d:"26 December 2026",t:"Controllers",l:["The whole game can be played with buttons and sticks.","A and B can be swapped. See Menu, Controller."]},
