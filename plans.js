@@ -8,6 +8,7 @@ const WHENS={
   lo:{g:"Themselves",n:"I'm under half health",s:"HP under 50%",d:"Only once they are badly hurt.",f:(a,c)=>c.hp[a.id]<=a.max*.5},
   first:{g:"Themselves",n:"My first action",s:"First action",d:"Only the first time they act in a battle.",f:(a,c)=>c.ap[a.id]>=cls(a).ap+fx(a,"ap")},
   last:{g:"Themselves",n:"My last action",s:"Last action",d:"Only when this is the last action they have left.",f:(a,c)=>c.ap[a.id]===1},
+  lit:{g:"Themselves",n:"My aura is burning",s:"Aura burning",d:"Only once their aura is full and lit.",f:(a,c)=>!!c.lit?.[a.id]},
   // about the enemy
   many:{g:"Enemies",n:"3 or more standing",s:"3+ enemies",d:"Only while at least three enemies are standing.",f:(a,c)=>c.foes.length>2},
   few:{g:"Enemies",n:"1 or 2 standing",s:"1-2 enemies",d:"Only when one or two enemies are left.",f:(a,c)=>c.foes.length<3},
