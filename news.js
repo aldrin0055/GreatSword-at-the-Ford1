@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"3.8.4",d:"27 December 2026",t:"Gale dancer, painted",l:["Sorrel the Gale dancer is painted: 36 poses in violet, with silver bells and two steel-edged fans. Both of Sorrel's upgraded classes are now done.","Her fans, wind and petals are violet, so Red Typhoon is now called Violet Typhoon."]},
 {v:"3.8.3",d:"27 December 2026",t:"Blossom keeper, painted",l:["Sorrel the Blossom keeper is painted: 36 poses in green, with garlands and two blossom fans.","Her skills now use the same green fans and scatter white blossom instead of pink."]},
 {v:"3.8.2",d:"27 December 2026",t:"Pale lantern, painted",l:["Corvin the Pale lantern is painted: 36 poses with his wide hat, his grey-green coat and the lantern on his scythe. Both of Corvin's upgraded classes are now done.","Lights Down burns in the green of his lantern."]},
 {v:"3.8.1",d:"27 December 2026",t:"Night harvester, painted",l:["Corvin the Night harvester is painted: 36 poses with his feathered coat, his mask and his jagged violet scythe."]},
