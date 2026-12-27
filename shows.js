@@ -11,6 +11,19 @@ const rush=async(K,t,d,ms=170,pose=13)=>{K.P(pose);const x=t.x+K.s*d,n=5,X=K.v.x
 const appear=K=>{K.v.al=1};
 return{
 // Ren as Tempest blade: two light swords, so never one great blow but many, and the fire comes last
+ren_a1:{
+  // the marshal plants his sword, gives one order, and cuts the whole front row with a single turn; the ground finishes the sentence
+  async special1(K){const{T,s}=K,v=K.v,cx=T.reduce((a,t)=>a+t.x,0)/T.length,cy=T.reduce((a,t)=>a+t.y,0)/T.length,lo=Math.min(...T.map(t=>t.y))-10,hi=Math.max(...T.map(t=>t.y))+14;K.look([v,...T]);K.P(33);K.S("heavy",{rate:1.1});K.crack(v.x,v.y,20);await K.w(330);
+    K.P(12);K.dust();await K.w(110);const X=v.x,Y=v.y,x=cx+s*62;K.P(13);for(let q=1;q<5;q++)K.ghost(13,X+(x-X)*q/5,Y+(cy+1-Y)*q/5,{at:q*30,a:.4});K.S("dodge",{rate:.6});await K.to(x,cy+1,230,.9);K.P(8);K.gather(300);K.dim(.35);K.S("charge",{rate:.7});await K.w(330);
+    K.P(20);K.S("swingbig",{rate:.65});K.S("great");K.moon(cx+s*26,cy-22,86,s,460);K.quake(220);for(const[i,t]of T.entries()){K.hit(t,0,2);K.cut(t.x,t.y-22,.12,54,420);K.push(t,16,260);await K.w(55)}await K.w(170);
+    K.P(5);await K.w(210);K.P(7);K.S("heavy",{rate:.6,every:0});K.quake(300);K.crack(cx+s*18,cy,44);K.fireline(cx+s*4,lo,cx-s*4,hi,760);await K.w(110);for(const[i,t]of T.entries()){K.spike(t.x,t.y,1.05,(i-(T.length-1)/2)*.12);K.finish(t);await K.w(75)}
+    await K.w(330);K.P(23);await K.w(300)}},
+mira_a0:{
+  // first light: she lifts the lance until it catches the sun, then the light and the lancer arrive together, one behind the other
+  async special1(K){const{T,s}=K,v=K.v,L=T[T.length-1],F=T[0];K.look([v,...T]);K.P(12);await K.w(140);K.P(8);K.S("holy",{rate:1.25});K.glowUp(700);K.pillar(v.x-s*22,v.y,7,620);await K.w(520);
+    K.P(21);const X=v.x,Y=F.y+1;await K.to(X+s*12,Y,130);K.gather(200);await K.w(170);K.P(22);K.S("lance",{rate:.6});K.S("force",{rate:1.2});const end=L.x-s*62;for(let i=0;i<3;i++)K.beam(X-s*30,Y-24+(i-1)*13,end,Y-24+(i-1)*13,i===1?9:4,420+i*50);for(const t of T)K.hit(t,0,3);await K.w(240);
+    K.P(13);K.S("dodge",{rate:1.2});for(let q=1;q<8;q++)K.ghost(13,X+(end-X)*q/8,Y,{at:q*22,a:.42});K.trail(X,Y-22,end,Y-22,8,420);const go=K.to(end,Y,210,1);let on=T.slice();while(on.length&&K.ok()){for(const t of on.slice())if((v.x-t.x)*s<10){on.splice(on.indexOf(t),1);K.hit(t,1,3);K.toss(t,26,460);K.motes(t.x,t.y-18,"light",10)}await K.tick()}await go;
+    K.P(15);K.dust();await K.w(170);K.face(X);K.P(23);await K.w(260);K.S("level",{rate:.9,vol:.6});await Promise.all(T.map(async(t,i)=>{await K.w(i*90);K.lances(t.x,t.y,5,.8);K.finish(t)}));await K.w(420)}},
 ren_a0:{
   // he moves through a row of poses while he travels, and leaves himself behind in the air as he goes
   async _go(K,x,y,ms,F,ease=1){const v=K.v;K.face(x);const m=K.to(x,y,ms,ease);for(const f of F){K.P(f);K.ghost(f,v.x,v.y,{a:.5,ms:300,lift:v.lift});await K.w(ms/F.length)}await m},
