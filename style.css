@@ -480,3 +480,6 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 #fbar.open{width:min(92%,calc(760*var(--u)));z-index:4}#fbar.open #blog{max-height:min(60dvh,calc(420*var(--u)));overflow:auto;background:#160c06ee}
 @media(max-width:700px){#fbar,#fbar.open{width:calc(100% - 16px)}#blog{max-height:74px}}
 #fbar:has(#fast){grid-template-columns:auto auto minmax(0,1fr) auto}
+
+#hstory{display:grid;grid-template-columns:1fr auto;align-items:center;gap:calc(8*var(--u));text-align:left;color:#d8c8ac;filter:saturate(.45) brightness(.86);cursor:default}#hstory b{display:flex;gap:calc(8*var(--u));align-items:center;font-weight:inherit}#hnews{white-space:nowrap}#hstory small{font-size:max(12px,calc(15*var(--u)));font-weight:700;color:#ffdc8c;white-space:nowrap}#home nav:has(#hstory) #hspire,#home nav:has(#hstory) #hstory{grid-column:1/-1}
+@media(hover:hover){#home nav #hstory:hover{translate:0;filter:saturate(.45) brightness(.86)}}
