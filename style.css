@@ -457,3 +457,8 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 /* the way out of a shop is always in sight */
 #spopts.shop .go_{grid-column:1/-1;position:sticky;bottom:0;z-index:2;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px calc(12*var(--u));padding:calc(7*var(--u)) calc(14*var(--u));min-height:max(40px,calc(52*var(--u)));border-color:var(--gold)}#spopts.shop .go_ .spic{width:calc(34*var(--u));height:calc(34*var(--u))}#spopts.shop .go_ em{display:none}
 @media(min-width:900px) and (min-height:481px){#spopts.shop{grid-template-columns:repeat(auto-fit,minmax(calc(150*var(--u)),1fr))}#spopts.shop .spcard:not(.go_){padding:calc(7*var(--u)) calc(8*var(--u))}}
+
+#spteam button{position:relative}#spteam .pips{position:absolute;top:calc(4*var(--u));left:calc(4*var(--u));display:flex;gap:2px;pointer-events:none}#spteam .pips i{width:max(7px,calc(8*var(--u)));height:max(7px,calc(8*var(--u)));rotate:45deg;background:#ffd35a;border:1.5px solid #3a1c08}
+.spmast{display:flex;flex-wrap:wrap;gap:3px calc(10*var(--u));margin:0;font:700 max(12.5px,calc(14*var(--u)))/1.2 var(--ui);color:var(--hi)}.spmast span{display:inline-flex;gap:3px;align-items:center}.spmast svg{width:1em;height:1em;flex:none}
+@media(max-width:700px),(max-height:480px){.spmast{order:9;width:100%}}
+@media(min-width:701px) and (min-height:481px) and (max-height:620px){#spire:not([data-step=doors]):not([data-step=lobby]) #spview{height:clamp(70px,19dvh,120px)}}
