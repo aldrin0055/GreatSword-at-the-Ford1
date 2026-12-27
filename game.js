@@ -217,7 +217,7 @@ const BK="ford-squads-3"; let held2=null;
 const army=()=>S.units.filter(u=>!u.foe&&!u.into), everyone=()=>[...army().flatMap(q=>q.m),...S.bench], home=m=>army().find(q=>q.m.includes(m)), boss_=m=>army().some(q=>q.m[0]===m);
 const layout=()=>Object.fromEntries(everyone().map(m=>[m.name,home(m)?[home(m).id,m.slot+100]:null]));
 // cool phone: half as many pictures and a slightly lighter one, for a long evening
-{const b=$("cool");if(b){const put=()=>b.setAttribute("aria-pressed",Pulse.cool),set=v=>{Pulse.cool=v;put();if(Stage.on)Stage.fit()};put();b.onclick=()=>{set(!Pulse.cool);window.Saves_?.prefs({cool:Pulse.cool})};window.Cool_=set}}
+{const b=$("cool");if(b){const put=()=>b.setAttribute("aria-pressed",Pulse.cool),set=v=>{Pulse.cool=v;put();if(Stage.on)Stage.fit()};put();b.onclick=()=>{set(!Pulse.cool);window.Saves_?.prefs({cool:Pulse.cool})};window.Cool_=set}const q=$("meterb");if(q)q.onclick=()=>{Pulse.meter(!Pulse.metered);q.setAttribute("aria-pressed",Pulse.metered)}}
 // gentle effects: no flashes, shaking or zooming, for eyes that would rather not
 {const GK="ford-gentle",b=$("gentle");if(b){let g=false;try{g=localStorage.getItem(GK)==="1"}catch{}const put=()=>{b.setAttribute("aria-pressed",g);Stage.calm=g};put();b.onclick=()=>{g=!g;try{localStorage.setItem(GK,g?"1":"0")}catch{}window.Saves_?.prefs({gentle:g});put()};b.load=v=>{g=!!v;put()}}}
 function recall(st){let l;try{l=JSON.parse(renamed(localStorage.getItem(BK)))}catch{}if(!l)return st;for(const k in l)if(l[k])l[k][1]=l[k][1]>=100?l[k][1]-100:six(l[k][1]);

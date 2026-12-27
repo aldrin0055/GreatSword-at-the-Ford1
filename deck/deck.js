@@ -14,6 +14,8 @@ function draw(m){shown_=m;heard=performance.now();lost.hidden=true;v=m.v;
   for(const c of stage.querySelectorAll("canvas[data-pic]")){const u=m.pics[c.dataset.pic];if(!u){c.remove();continue}const i=new Image;i.onload=()=>c.getContext("2d").drawImage(i,0,0,c.width,c.height);i.src=u}const lg=stage.querySelector("#blog");if(lg){lg.scrollTop=reading?readAt:1e6;lg.onscroll=()=>{reading=lg.scrollHeight-lg.scrollTop-lg.clientHeight>40;readAt=lg.scrollTop}}tell()}
 /* the log follows the fight, unless somebody has scrolled up to read */let reading=false,readAt=0;
 const tell=()=>{if(shown_?.kind!=="cards")return;const r={};for(const b of stage.querySelectorAll("[data-dk]")){const q=b.getBoundingClientRect();r[b.dataset.dk]=[q.x,q.y,q.width,q.height]}C.postMessage({t:"at",v,r})};
+// opened by the app: the first press also hides the address bar
+if(/[?&]auto/.test(location.search))addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})},true);
 stage.addEventListener("click",e=>{if(e.target.closest("#more")){page++;draw(shown_);return}const b=e.target.closest("[data-dk]");if(!b)return;e.preventDefault();navigator.vibrate?.(12);C.postMessage({t:"tap",v,i:+b.dataset.dk})});
 full.onclick=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
 document.addEventListener("visibilitychange",()=>gone()?C.postMessage({t:"bye"}):hi());addEventListener("pagehide",()=>C.postMessage({t:"bye"}));setInterval(hi,900);hi();
