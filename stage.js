@@ -81,19 +81,31 @@ function body(v,i,now){const ev_=evade(v),[ox,oy]=calm?[0,0]:ev_?[ev_[0],ev_[1]]
    circling the body, now behind it, now in front. It leans back when they run and flares up when they strike */
 const TONGUE=[[-19,0,.62,.9],[18,.37,.7,1.05],[-11,.62,.95,.8],[12,.15,.9,.94],[-25,.8,.42,1.2],[25,.5,.46,1.12],[1,.27,1.06,.86]];
 const tongue=(x,y,h,w,ln,s,cs,A)=>{for(const[q,c,o]of[[1,cs[2],.75],[.66,cs[1],.9],[.32,cs[0],.95]]){const H=h*(q*.86+.14),W=w*q,b=ln*q+Math.sin(s)*W*.7,m=Math.sin(s+1.4)*W*.55;g.globalAlpha=A*o;g.fillStyle=c;g.beginPath();g.moveTo(x-W,y);g.quadraticCurveTo(x-W*1.15+m,y-H*.5,x+b,y-H);g.quadraticCurveTo(x+W*.75+m,y-H*.46,x+W,y);g.quadraticCurveTo(x,y+W*.55,x-W,y);g.fill()}};
-const aura_=(v,X,Y,front)=>{const el=own_el(v.m)||"force",c=HUE[el]||HUE.force,age=clk-v.glow,big=(MOUNT.test(v.m.cls)||cls(v.m).big?1.45:1)*v.big,u=calm?1:Math.min(1,age/420),A=g.globalAlpha,low=/^(death|down)/.test(v.an)?.5:1,t=clk+v.idle*613;
+/* An aura is painted once and played back. One sheet per element: 24 pictures of the fire behind a fighter, 24 of the small flames before their feet,
+   a glow for the ground, a ring, and the sparks in three colours and eight turns. A lit fighter then costs a handful of copies instead of thirty curves */
+const AF=24,AW=88,AH=104,AB=94,FH=34,AS=1.5,sheets=new Map;
+const sheet_=el=>{let q=sheets.get(el);if(!q){const c=document.createElement("canvas");c.width=6*AW*AS;c.height=(4*AH+4*FH+40)*AS;sheets.set(el,q={c,done:new Uint8Array(AF),x:c.getContext("2d")});const was=g;g=q.x;try{const C_=HUE[el]||HUE.force,y0=4*AH+4*FH;g.setTransform(AS,0,0,AS,0,0);
+    g.fillStyle=C_[2];g.beginPath();g.ellipse(30,y0+10,27,8,0,0,7);g.fill();g.strokeStyle=C_[1];g.lineWidth=1.8;g.beginPath();g.ellipse(90,y0+10,27,7.4,0,0,7);g.stroke();
+    for(let k=0;k<3;k++)for(let n=0;n<8;n++)mote(el,130+n*16+8,y0+k*13+7,3.1,n/8*(el==="leaf"||el==="ice"?3.1416:6.2832),k)}finally{g=was}}return q};
+const bake=(el,n)=>{const q=sheet_(el);if(q.done[n])return q;q.done[n]=1;const was=g,c=HUE[el]||HUE.force,T=n/AF;g=q.x;try{g.save();g.setTransform(AS,0,0,AS,0,0);const x0=n%6*AW,y0=(n/6|0)*AH,X=x0+AW/2,Y=y0+AB;
+    g.beginPath();g.rect(x0,y0,AW,AH);g.clip();g.globalAlpha=.66;Brush.put(g,Brush.get(el,"aura",(n/1.5|0)%8),X,Y-36,.92,.9);
+    TONGUE.forEach(([dx,ph,h],i)=>{const w=i%2?2:1,q=(T*w+ph)%1,g_=q<.3?q/.3:1,o=q>.6?(1-q)/.4:1,up=q>.55?(q-.55)*46:0;tongue(X+dx*(1-q*.3),Y+2-up,50*h*g_*o+6,(6.4*(1-q*.45)+1.4)*Math.max(.35,o),0,T*6.2832*w+i*2,c,Math.min(1,q*7)*Math.min(1,o*1.6))});g.restore();
+    g.save();g.setTransform(AS,0,0,AS,0,0);const fy=4*AH+(n/6|0)*FH;g.beginPath();g.rect(x0,fy,AW,FH);g.clip();for(const i of[0,1]){const d=i?1:-1,q=(T*2+i*.5)%1,o=Math.sin(q*3.14);tongue(X+d*(15+q*4),fy+FH-6,20*o+3,4.4*o+.6,0,T*6.2832*2+i*3,c,.8*o)}g.restore()}finally{g=was;g.globalAlpha=g.globalAlpha}return q};
+// the sheets are painted a little at a time while the squads stand ready, so no aura makes the fight stumble when it lights
+const ahead_=()=>{for(const el of Props.auras||[]){const q=sheet_(el),n=q.done.indexOf(0);if(n>=0){bake(el,n);return}}},forget_=()=>{for(const k of[...sheets.keys()])if(!(Props.auras||[]).includes(k))sheets.delete(k)};
+const part=(c,x,y,w,h,X,Y,W,H)=>g.drawImage(c,x*AS,y*AS,w*AS,h*AS,X,Y,W,H);
+const aura_=(v,X,Y,front)=>{const el=own_el(v.m)||"force",age=clk-v.glow,big=(MOUNT.test(v.m.cls)||cls(v.m).big?1.45:1)*v.big,u=calm?1:Math.min(1,age/420),A=g.globalAlpha,low=/^(death|down)/.test(v.an)?.5:1,t=clk+v.idle*613;
   if(calm){if(!front){g.globalAlpha=A*.7;Brush.put(g,Brush.get(el,"aura",0),X,Y-39*big*low,big*.94,big*.92*low)}g.globalAlpha=A;return}
   if(!front){const d=clk-(v.ac||0);if(d>0){const go=d<120?(X-(v.ax??X))/d:0,f=/^(attack|combo|special|crit|counter|air|@)/.test(v.an)?1.34:1;v.al_=(v.al_||0)+(Math.max(-1,Math.min(1,-go*3.4))-(v.al_||0))*Math.min(1,d/130);v.af=(v.af||1)+(f-(v.af||1))*Math.min(1,d/150);v.ax=X;v.ac=clk}}
-  const ln=(v.al_||0)*20,fl=(v.af||1)*(1+.07*Math.sin(t*.0043)+.05*Math.sin(t*.0117)),z=big*(u<1?.25+1.25*u-.5*u*u*u:1),k_=many_?.6:1;
-  if(!front){const b=.5+.5*Math.sin(t*.006);g.globalAlpha=A*(.3+.16*b);g.fillStyle=c[2];g.beginPath();g.ellipse(X,v.y+1,(24+b*3)*z,(6.2+b*.8)*z,0,0,7);g.fill();
+  const ln=(v.al_||0)*20,fl=(v.af||1)*(1+.07*Math.sin(t*.0043)+.05*Math.sin(t*.0117)),z=big*(u<1?.25+1.25*u-.5*u*u*u:1),n=(t/56|0)%AF,m=v.idle%2?-1:1,S_=bake(el,n).c,x0=n%6*AW,G0=4*AH+4*FH,hy=z*low*fl;
+  if(!front){const b=.5+.5*Math.sin(t*.006),w=(24+b*3)*z/27;g.globalAlpha=A*(.3+.16*b);part(S_,0,G0,60,20,X-30*w,v.y+1-10*w*.8,60*w,20*w*.8);
     // a beat goes out over the ground
-    const p=age%1250/1250;g.globalAlpha=A*.7*(1-p)*(1-p);g.strokeStyle=c[1];g.lineWidth=2.4*(1-p)+.4;g.beginPath();g.ellipse(X,v.y+1,(16+30*p)*z,(4.2+7.6*p)*z,0,0,7);g.stroke();
-    // the core: two pictures melt into each other, so it never jumps
-    const F=t/84,n=F|0,f=F-n,m=v.idle%2?-1:1,sy=z*.9*low*fl;g.save();g.transform(1,0,-ln/70,1,ln*Y/70,0);for(const[q,a]of[[n,1-f],[n+1,f]]){g.globalAlpha=A*.62*a;Brush.put(g,Brush.get(el,"aura",q%8),X,Y-39*sy*1.02,z*.92*m*(1+.04*Math.sin(t*.0071)),sy)}g.restore();
-    for(let i=0;i<7*k_;i++){const[dx,ph,h,sp]=TONGUE[i],q=(t*.00105*sp+ph)%1,g_=q<.3?q/.3:1,o=q>.6?(1-q)/.4:1,up=q>.55?(q-.55)*46*z:0;tongue(X+dx*z*(1-q*.3)+ln*up*.02,Y+2-up,(50*h*g_*o+6)*z*low*fl,(6.4*(1-q*.45)+1.4)*z*Math.max(.35,o),ln*h,t*.006*sp+i*2,c,A*Math.min(1,q*7)*Math.min(1,o*1.6))}}
-  else for(const i of[0,1]){const d=i?1:-1,q=(t*.0013+i*.5)%1,o=Math.sin(q*3.14);tongue(X+d*(15+q*4)*z,Y+4,(20*o+3)*z*low*fl,4.4*z*o+.6,ln*.35,t*.008+i*3,c,A*.8*o)}
+    const p=age%1250/1250,q=(16+30*p)*z/27;g.globalAlpha=A*.7*(1-p)*(1-p);part(S_,60,G0,60,20,X-30*q,v.y+1-10*q,60*q,20*q);
+    // the fire leans back when they run and flares when they strike
+    g.globalAlpha=A;g.save();g.transform(m,0,-ln/70,hy,X+ln*0,Y);part(S_,x0,(n/6|0)*AH,AW,AH,-AW/2*z,-AB,AW*z,AH);g.restore()}
+  else{g.globalAlpha=A;part(S_,x0,4*AH+(n/6|0)*FH,AW,FH,X-AW/2*z,Y+4-(FH-6)*hy,AW*z,FH*hy)}
   // what it is made of goes round them in a rising spiral, out of sight behind and back again in front
-  const N=many_?5:10;for(let i=0;i<N;i++){const q=(t*.00042*(1+i%3*.22)+i/N)%1,a=t*.0034+i*2.4+q*5,s_=Math.sin(a);if(s_>0!==!!front)continue;const R=(25-9*q)*z,o=Math.min(1,q*6,(1-q)*3);g.globalAlpha=A*o;mote(el,X+Math.cos(a)*R+ln*q*.9,Y-(q*70*low-s_*5)*z*fl,(1.5+1.5*(1-q))*big*(front?1.15:.85),a,i)}
+  const N=many_?4:8;for(let i=0;i<N;i++){const q=(t*.00042*(1+i%3*.22)+i/N)%1,a=t*.0034+i*2.4+q*5,s_=Math.sin(a);if(s_>0!==!!front)continue;const R=(25-9*q)*z,o=Math.min(1,q*6,(1-q)*3),r_=(1.5+1.5*(1-q))*big*(front?1.15:.85)/3.1,k=((a*1.2732|0)%8+8)%8;g.globalAlpha=A*o;part(S_,130+k*16,G0+i%3*13,16,13,X+Math.cos(a)*R+ln*q*.9-8*r_,Y-(q*70*low-s_*5)*z*fl-7*r_,16*r_,13*r_)}
   g.globalAlpha=A};
 function body_(v,i,now,X,Y){if(!(v.glow&&v.to>0))return body0(v,i,now,X,Y);aura_(v,X,Y);body0(v,i,now,X,Y);if(!calm)aura_(v,X,Y,true)}
 // somebody's gauge is full: they catch fire and stay lit
@@ -119,7 +131,7 @@ function render(now){if(!on)return;const dt=Math.max(0,Math.min(60,now-last));la
   omens(t);
   for(const m of marks_)m.draw(Math.min(1,(clk-m.t)/200));g.globalAlpha=1;
   for(const f of fx)if(f.back){const k=(clk-f.t)/f.ms;if(k>=0&&k<1)f.draw(k)}g.globalAlpha=1;
-  const list=Object.values(V).filter(v=>v.al>0).sort((a,b)=>a.y-b.y);many_=list.length>8;newTurn();
+  const list=Object.values(V).filter(v=>v.al>0).sort((a,b)=>a.y-b.y);many_=list.length>8;ahead_();newTurn();
   for(const v of list){let a=anim(v.m,v.an),ms=clk-v.t;if(!LOOP[v.an]&&ms>=a.len&&v.an!=="death"){rest(v);a=anim(v.m,v.an);ms=0}
     const i=frame(a,Math.max(0,v.air&&v.up_===v.air?Math.min(ms,90):ms),LOOP[v.an]);v.i=i;v.hp+=(v.to-v.hp)*Math.min(1,dt/60);if(Math.abs(v.to-v.hp)<.2)v.hp=v.to;v.lag+=(v.hp-v.lag)*Math.min(1,dt/(v.lag>v.hp?420:60));v.lift+=((v.air?.()||0)-v.lift)*Math.min(1,dt/45);
     v.tr.push([v.x,v.y,v.an,i]);if(v.tr.length>9)v.tr.shift();const quick=!calm&&v.x!==v.hx&&(v.an==="run"||v.an==="dash"||/spec|combo|air|crit|@/.test(v.an));
@@ -348,8 +360,12 @@ const slam=zoned(150,95,34,(v,lv,dir,by)=>{if(calm)return;const x=v.x,y=v.y,Y=y-
   if(lv>1)add(620+lv*70,k=>{for(let i=0;i<lv*5;i++){const t=rn_(i+S_),X=x+(dir*(.2+t)+(rn_(i+2)-.5)*.8)*(38+lv*18)*k,H=(26+rn_(i+5)*(20+lv*13)),Z=Math.min(y+3,y-H*4*k*(1-k*1.04)),q=(1.6+rn_(i+8)*2.6)*z;g.save();g.translate(X,Z);g.rotate(k*(i%2?11:-9)+i);g.globalAlpha=k>.8?(1-k)*5:1;poly("#4a3a30",[[-q,q*.2],[-q*.3,-q],[q,-q*.5],[q*.7,q*.8]]);poly("#a8937a",[[-q,q*.2],[-q*.3,-q],[q*.5,-q*.6],[0,0]]);g.restore()}g.globalAlpha=1},0,true)});
 // heels dragging through the dirt while someone is driven back
 const skid=v=>{let x0=v.x;const T=clk;(async()=>{while(on&&!hurry&&v.kb&&clk<T+420){dust(v.x+nudge_(v),v.y,-v.s);await wait(55)}})()},nudge_=v=>{const b=v.kb;if(!b)return 0;const k=Math.min(1,(clk-b.t)/b.ms);return b.d*(k<.22?1-(1-k/.22)**2:1-((k-.22)/.78)**2)};
+/* life taken from several people at once: a stream from each of them, all together, then one word and one number */
+let sips=null;const sip=(a,y,n)=>{if(!sips||sips.a!==a){const S_=sips={a,n:0,from:[]};add(170,()=>{},0);wait(110).then(()=>{if(sips===S_)sips=null;if(!on||hurry||!V[a.m.id])return;const L=S_.from.map(v=>[v.x,v.y-22*v.big]),ms=calm?1:460;
+    if(!calm)add(ms,k=>{for(const[x,y]of L)for(let i=0;i<6;i++){const u=Math.min(1,Math.max(0,k*1.45-i*.075));if(!u||u===1)continue;const X=x+(a.x-x)*u*u,Y=y+(a.y-24*a.big-y)*u-Math.sin(u*3.1416)*(16+i%3*7),q=3.4-i*.35;g.globalAlpha=.9-i*.1;g.fillStyle=i%2?"#8affc0":"#ff9ab0";g.fillRect(X-q/2,Y-q/2,q,q)}g.globalAlpha=1});
+    wait(ms*.72).then(()=>{if(!on||!V[a.m.id])return;pop(a,"+"+S_.n,"#8affc0");tell(a,"mend",/^(shaman|corvin)$/.test(a.m.cls)?PAS[a.m.cls].n:"Drain","heal",1300);snd("heal",{vol:.4,rate:1.3})})})}sips.n+=n;sips.from.push(y)};
 function connect(v,t,n,final,heavy,by){
-  if(final){(t.why||[]).slice(0,2).forEach((p,i)=>{const u=V[p.m.id];if(u)tell(u,KIND[u.m.cls]||"dice",p.n,"cue",1300)});if(t.suck&&V[t.by.id])V[t.by.id].to+=t.suck}
+  if(final){(t.why||[]).slice(0,2).forEach((p,i)=>{const u=V[p.m.id];if(u&&t.suck>0&&p.m===t.by&&p.n===PAS[p.m.cls]?.n)return;if(u&&!(u.said_===p.n&&clk-u.said_t<500)&&(u.said_=p.n,u.said_t=clk,true))tell(u,KIND[u.m.cls]||"dice",p.n,"cue",1300)});if(t.suck&&V[t.by.id]){V[t.by.id].to+=t.suck;if(t.suck>0)sip(V[t.by.id],v,t.suck)}}
   if(!t.hit){if(!v.ev&&(final||v.an!=="dodge")){if(v.air){play(v,"dodge");v.kb={t:clk,ms:360,d:v.s*13,hop:0}}else dodge(v);if(final)pop(v,"Miss","#fff");snd("dodge",{x:panOf(v)})}return}
   if(t.wl)shieldfx(v,420);if(t.cov||t.wl){if(v.an!=="guard")play(v,"guard")}else play(v,final&&t.left>0&&(t.crit||t.dmg>=v.m.max*.45)?"down":"hurt");
   if(n){tally=tally&&tally.q===by.q&&clk-tally.t<1300?tally:{q:by.q,n:0,d:0};tally.n++;tally.d+=n;tally.t=clk}
@@ -689,7 +705,7 @@ return{seenAt(v){const[x,y]=P(v.x,v.y-v.lift-24);return[x/CW,(y-vy)/vh_]},get he
   at,fit(){const A=innerWidth/innerHeight;CW=A>1.22?Math.round(960*Math.min(2.1,A)):1000;CH=Math.round(CW/A);RB=Math.max(.7,Math.min(1.6,innerWidth*devicePixelRatio/CW,Math.sqrt((Pulse.cool?1.5e6:2.1e6)/CW/CH)));R=RB*ease_.q;const c=$("fight");c.width=Math.round(CW*R);c.height=Math.round(CH*R);const z=Math.max((CH-112)/(WH+TOP+BOT),CW/WW,Math.min((CH-112)/(VH_*1.17),CW/384));document.documentElement.style.setProperty("--head",Math.round(150*innerHeight/CH)+"px");const slim=slim_(),half=CW/z/2;COL=slim?49:60;lanes(z);SL=slim?11:27;GAP=Math.round(slim?half-150:Math.max(40,Math.min(130,half-COL*2-SL*1.2-34)));bz=z;
     // the ground plan changed (first fight, turned phone, resized window): everyone moves with their own tile
     for(const v of Object.values(V)){const[x,y]=at(v.q.foe,v.m.slot);v.x+=x-v.hx;v.y+=y-v.hy;v.hx=x;v.hy=y}snap=4},toWorld(x,y){return[view[0]+x*CW/view[2],view[1]+(y*CH-vy)/view[2]]},
-  open(a,d,change){open_=false;Props.cast=[...a.m,...d.m];Props.auras=[...new Set(Props.cast.filter(m=>!KING[m.name]).map(m=>own_el(m)||"force"))];for(const m of Props.cast)if(m.cls==="zeph")for(const n of["fire","ice","bolt","leaf","star"])Arcane.reel(n);Brush.warm(Props.cast.flatMap(m=>[own_el(m)||"force",...({isla:["petal"],mira:["red"],rafe:["red"],kesh:["fire"],zeph:["fire","ice","bolt","leaf","star"],mage:["fire","ice","bolt"],chimera:["leaf"],stingbear:["fire"]}[m.cls]||[])]));if([...a.m,...d.m].some(m=>m.cls==="corvin"))setTimeout(()=>window.Gloom_?.art(),700);if(fought){round_++;STAND.clear();fought=false}Arcane.on.clear();orbs_.clear();this.fit();setup(a,d);prep={r:null,change};grid=1;const rd_=Promise.all([Puppet.ready(Object.values(V).map(v=>paints_(v.m))),set.ready?.()]);begin(rd_);const tk=token;for(const v of Object.values(V))v.x=v.x<C?-400:WW+400;rd_.then(()=>{if(!on||token!==tk||!prep)return;for(const v of Object.values(V))v.x=v.hx+v.s*150;for(const v of Object.values(V)){const lead=v.q.m[0]===v.m;(lead?(v.x=v.hx,play(v,"enter"),w(anim(v.m,"enter").len-60)):go(v,v.hx,v.hy,520,"run")).then(()=>{if(prep&&v.x===v.hx)rest(v)})}})},
+  open(a,d,change){open_=false;Props.cast=[...a.m,...d.m];Props.auras=[...new Set(Props.cast.filter(m=>!KING[m.name]).map(m=>own_el(m)||"force"))];for(const m of Props.cast)if(m.cls==="zeph")for(const n of["fire","ice","bolt","leaf","star"])Arcane.reel(n);forget_();Brush.warm(Props.cast.flatMap(m=>[own_el(m)||"force",...({isla:["petal"],mira:["red"],rafe:["red"],kesh:["fire"],zeph:["fire","ice","bolt","leaf","star"],mage:["fire","ice","bolt"],chimera:["leaf"],stingbear:["fire"]}[m.cls]||[])]));if([...a.m,...d.m].some(m=>m.cls==="corvin"))setTimeout(()=>window.Gloom_?.art(),700);if(fought){round_++;STAND.clear();fought=false}Arcane.on.clear();orbs_.clear();this.fit();setup(a,d);prep={r:null,change};grid=1;const rd_=Promise.all([Puppet.ready(Object.values(V).map(v=>paints_(v.m))),set.ready?.()]);begin(rd_);const tk=token;for(const v of Object.values(V))v.x=v.x<C?-400:WW+400;rd_.then(()=>{if(!on||token!==tk||!prep)return;for(const v of Object.values(V))v.x=v.hx+v.s*150;for(const v of Object.values(V)){const lead=v.q.m[0]===v.m;(lead?(v.x=v.hx,play(v,"enter"),w(anim(v.m,"enter").len-60)):go(v,v.hx,v.hy,520,"run")).then(()=>{if(prep&&v.x===v.hx)rest(v)})}})},
   forecast(r){if(prep)prep.r=r},
   // the squad's places changed: walk everyone to their new tile
   reform(){for(const v of Object.values(V)){const[x,y]=at(v.q.foe,v.m.slot);if(x!==v.hx||y!==v.hy){v.hx=x;v.hy=y;go(v,x,y,260,"run").then(()=>rest(v))}}},

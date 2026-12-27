@@ -479,3 +479,4 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 #blog b.me{color:#8ed6ff}#blog b.foe{color:#ff9a8a}#blog u{text-decoration:none;color:#ffe2a0;font-weight:700}#blog em{font-style:normal;font-weight:700;color:#ffb0a0}#blog i{font-style:normal;font-weight:700;color:#8affc0}#blog strong{color:#fff}#blog small{font-size:.92em;color:#c0aa88}#blog span::before{content:" · "}#blog .why::before{content:" · "}
 #fbar.open{width:min(92%,calc(760*var(--u)));z-index:4}#fbar.open #blog{max-height:min(60dvh,calc(420*var(--u)));overflow:auto;background:#160c06ee}
 @media(max-width:700px){#fbar,#fbar.open{width:calc(100% - 16px)}#blog{max-height:74px}}
+#fbar:has(#fast){grid-template-columns:auto auto minmax(0,1fr) auto}
