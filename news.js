@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"3.9.7",d:"27 December 2026",t:"Heroes stand taller",l:["Every hero was measured beside the enemies, and nineteen of the smaller ones are now bigger: Tao, Cade, Alden, Doran, Isla, Juno, Odalys, Casimir, Zeph and others.","Their upgraded classes grew with them. Orcs, lords and great beasts are still bigger."]},
 {v:"3.9.6",d:"27 December 2026",t:"Bigger Tempest and Brannic",l:["Ren the Tempest blade stands a little bigger.","Brannic is bigger and broader, in all three of his classes."]},
 {v:"3.9.5",d:"27 December 2026",t:"Elowen on foot, painted",l:["Elowen the White squire is painted: 36 poses on foot with her long sword, before the pegasus."]},
 {v:"3.9.4",d:"27 December 2026",t:"Vesna on foot, painted",l:["Vesna the Red lancer is painted: 36 poses on foot with her long spear, before the wyvern."]},
