@@ -11,10 +11,12 @@ const own=m=>NAMED.includes(m.name),who=m=>own(m)?m.name:TRADE[m.cls],seed=s=>[.
 // which of the two cries belongs to the skill called special1
 const FIRST=/^(ren|mira|sylv|celeste)$/,skill=(m,an)=>(an==="special1")===FIRST.test(m.cls)?"a":"b";
 const key=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(Math.imul(h,33)^t.charCodeAt(i))>>>0;return h.toString(16)};
+// lines for squad skills and skills that move people (d), and for a fallen enemy (k)
+const MORE=new Set("Casimir Pell Brannic Garrick Cade Tobin Bram Alden Hilda Varg Rhian Elia Nessa Sorrel Ysra Odalys shaman orchex".split(" ")),more=m=>MORE.has(who(m)),WORDS=/^(ysra|odalys)$/;
 let busy=0,rank_=0,said={},hurt=new Set;
-return{own,skill,pack:k=>LIST_.indexOf(k)/20|0,story(t){const k=key(t);return STORY.has(k)?"v/s_"+k:null},
-  ready(L){hurt=new Set;busy=rank_=0;Sound_.fetch([...new Set(L.map(who).filter(Boolean))].flatMap(n=>["a","b","c","h","w","o"].map(k=>`v/${n}_${k}`)))},
+return{own,skill,more,words:m=>WORDS.test(m.cls),pack:k=>LIST_.indexOf(k)/20|0,story(t){const k=key(t);return STORY.has(k)?"v/s_"+k:null},
+  ready(L){hurt=new Set;busy=rank_=0;Sound_.fetch([...new Set(L.map(who).filter(Boolean))].flatMap(n=>[..."abchwo",...(MORE.has(n)?"dk":"")].map(k=>`v/${n}_${k}`)))},
   /* one voice at a time. A greater moment may cut in on a lesser one */
-  cry(m,k,o={}){const n=who(m);if(!n)return;const t=performance.now(),r={o:1,h:1,c:2,a:3,b:3,w:3}[k];if(t<busy&&r<=rank_||t-(said[n+k]||-1e5)<6500)return;if(k==="h"){if(hurt.has(m.id))return;hurt.add(m.id)}
+  cry(m,k,o={}){const n=who(m);if(!n)return;const t=performance.now(),r={o:1,h:1,k:1,c:2,a:3,b:3,d:3,w:3}[k];if(t<busy&&r<=rank_||t-(said[n+k]||-1e5)<6500)return;if(k==="h"){if(hurt.has(m.id))return;hurt.add(m.id)}
     const len=Sound_.cry(`v/${n}_${k}`,{x:o.x,rate:own(m)?1:(.95+(Math.abs(seed(m.id+m.name))%11)/100)*(typeof KING==="object"&&KING[m.name]?.mini?.82:1)});if(len){said[n+k]=t;busy=t+len*1000+120;rank_=r}}}})();
 window.Voices_=Voices_;

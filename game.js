@@ -162,7 +162,7 @@ function top_(t){mc.save();mc.scale(HU,HU);const W=VW*3/HU,H=VH*3/HU,slim=W<760,
 function banner_(W,H){if(banner){const a=(performance.now()-banner.t)/1200;if(a<1&&!over){const o=Math.min(1,a*6,(1-a)*4),Y=H*.42;mc.globalAlpha=o;mc.fillStyle=banner.s[0]==="E"?"rgba(120,20,32,.86)":"rgba(24,64,132,.86)";mc.fillRect(0,Y-52,W,104);mc.fillStyle="#e8c878";mc.fillRect(0,Y-55,W,3);mc.fillRect(0,Y+52,W,3);txt(banner.s,W/2+(1-Math.min(1,a*5))*-260,Y,92,"#fff4d0");mc.globalAlpha=1}else banner=null}}
 
 /* side panel */
-const FACES=["Ren","Mira","Doran","Sylv","Cade","Isla","Fenn","Rhian","Varg","Tobin","Elia","Bram","Oswin","Nessa","Pell","Hob","Wren","Tao","Corvin","Celeste","Juno","Hilda","Zeph","ren2","Rafe","Alden","Runa","Kesh","Sorrel","Ysra","Brannic","Vesna","Elowen","brigand","soldier","shaman"];
+const FACES=["Ren","Mira","Doran","Sylv","Cade","Isla","Fenn","Rhian","Varg","Tobin","Elia","Bram","Oswin","Nessa","Pell","Hob","Wren","Tao","Corvin","Celeste","Juno","Hilda","Zeph","ren2","Rafe","Alden","Runa","Kesh","Sorrel","Ysra","Brannic","Vesna","Elowen","Odalys","brigand","soldier","shaman"];
 // whose painted portrait someone uses. Ren has a second one for the Tempest blade
 const bustOf=m=>m.cls==="ren"&&m.adv===0&&FACES.includes("ren2")?"ren2":FACES.includes(m.name)?m.name:FACES.includes(m.cls)?m.cls:"",faceOf=(m,k="p_")=>m.q?null:img[k+bustOf(m)]||img[k+m.name]||img[k+m.cls];
 function face(c,m){const g=c.getContext("2d"),n=c.width,p=faceOf(m);g.clearRect(0,0,n,n);if(p?.naturalWidth&&n>100){c.classList.add("ill");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(p,p.width*.12,p.height*.04,p.width*.76,p.height*.76,0,0,n,n)}else mug(g,m,0,0,n,false)}
