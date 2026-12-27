@@ -1,7 +1,7 @@
 "use strict";
 /* Character page: everyone's portrait, stats, skills and habits, with a live preview of each move. */
 (()=>{const $=i=>document.getElementById(i);
-const WPN={sword:"Sword",lance:"Lance",axe:"Axe",bow:"Bow",fist:"Fists",gun:"Gun",tome:"Magic",staff:"Staff",fan:"Fans",claw:"Claws"},AREA={row:"A whole column",one:"One enemy",all:"Every enemy",lane:"A whole lane"},SHORT={press:"Press"};
+const WPN={sword:"Sword",lance:"Lance",axe:"Axe",bow:"Bow",fist:"Fists",gun:"Gun",tome:"Magic",staff:"Staff",fan:"Fans",claw:"Claws"},AREA={row:"A whole column",one:"One enemy",all:"Every enemy",lane:"A whole lane",pals:"Your whole squad",foes:"All enemies, without a blow"},SHORT={press:"Press"};
 const cap=s=>s.replace(/^./,c=>c.toUpperCase());
 let P=[],at=0,mv="idle",t0=0,mood="calm",said=0;const act=Living.actor(),bust=()=>{const m=P[at].m,k=bustOf(m)||(m.cls==="boss"?"Varg":"");return k&&img["c_"+k]?.naturalWidth?k:""},LINE="The road is open. Follow me, and keep your shield up!";
 // the roster as it stands now in your army, then one of each enemy
@@ -9,7 +9,7 @@ function people(){const keep=ids,F=fresh(),R=[...raiders(1).m,...raiders(2).m,..
 const teams=m=>{const w=cls(m).w,far=TYPE[w].far,L=w==="staff"?["hymn","mercy"]:["pincer","relay",...(far?["cross","barrage"]:["launch","vault","breaker","cross","enchant"]),...(w==="tome"?["hymn","enchant"]:[]),...(!far&&(cls(m).pas||m.cls==="doran")?["counter"]:[]),...(MOUNT.test(m.cls)?["hunt",...(cls(m).fly?["drop","sky","gale"]:["trample","saddle"])]:far?["sky","trample"]:["drop","saddle","trample"])];return Object.keys(COMBOS).filter(k=>L.includes(k))};
 const row=(icon,n,tag,d,an)=>`<li><button data-an="${an||""}" ${an?`aria-label="Watch ${n}"`:"disabled"}>${ic(icon)}<span><b>${n}</b><small>${tag}</small></span>${an?ic("play"):""}</button><p>${d}</p></li>`;
 function skills(m){const c=cls(m),t=TRG[m.cls],p=PAS[m.cls],o=[];
-  for(const s of c.sk.map(s=>honed(m,s)))o.push(row("special",artOf(m,s)+(s.hn?" +"+s.hn:""),`Skill, ${s.ap} action point${s.ap>1?"s":""}`,`${AREA[s.area]}, ${Math.round(s.pw*100)}% power${twist(s.f).map(t=>", "+t).join("")}${thenTell(s)}.`,s.an));
+  for(const s of c.sk.map(s=>honed(m,s)))o.push(row("special",artOf(m,s)+(s.hn?" +"+s.hn:""),`Skill, ${s.ap} action point${s.ap>1?"s":""}`,`${AREA[s.area]}${s.pw?`, ${Math.round(s.pw*100)}% power`:""}${twist(s.f).map(t=>", "+t).join("")}${thenTell(s)}.`,s.an));
   if(c.w==="staff")o.push(row("mend","Mending Light","Skill, 1 action point",`Heals a wounded ally for ${6+m.str+fx(m,"mend")} HP.`,"buff"),row("hymn","Blessing","Skill, 1 action point","Strengthens the whole squad when nobody is hurt.","buff"));
   if(c.w==="fan")o.push(row("mend","Soft Wind","Skill, 1 action point",`Heals everyone in the squad for ${3+Math.ceil(m.str/3)+(fx(m,"mend")>>1)} HP.`,"buff"));
   if(c.cs)o.push(row("combo",c.cs[0],"Combo, on their last action","One enemy, 115% power.",c.cs[1]));
