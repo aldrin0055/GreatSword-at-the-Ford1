@@ -16,8 +16,8 @@ const valor=n=>S.valor=Math.max(0,Math.min(10,S.valor+n)), gate=k=>({x:World.PL[
 /* turns */
 let phase="own",walking=false,area=null,hov=-1,danger=false,banner=null,ended=null,quick=false;
 const at=u=>World.id(u.x,u.y), unitAt=(k,not)=>S.units.find(u=>u!==not&&hpOf(u)>0&&at(u)===k), dist=(a,b)=>World.apart(at(a),at(b));
-const RIDE=/^(alden|runa|kesh|vesna|elowen|garrick|wolf|frostwolf|emberwolf|timberwolf|greatlion|sabertooth|owlhart)$/, flies=u=>alive(u).some(m=>cls(m).fly), far_=u=>wpn(head(u)).far?2:1;
-const moveOf=u=>(u.m.every(m=>/^(slime|bellgolem|mossgrave|thornstalker)$/.test(m.cls))?2:3)+(alive(u).some(m=>RIDE.test(m.cls))?1:0)+(u.rush?2:0);
+const RIDE_=/^(wolf|frostwolf|emberwolf|timberwolf|greatlion|sabertooth|owlhart)$/, rides_=m=>RIDE_.test(m.cls)||riding(m), flies=u=>alive(u).some(m=>cls(m).fly), far_=u=>wpn(head(u)).far?2:1;
+const moveOf=u=>(u.m.every(m=>/^(slime|bellgolem|mossgrave|thornstalker)$/.test(m.cls))?2:3)+(alive(u).some(m=>rides_(m))?1:0)+(u.rush?2:0);
 const reachOf=(u,move=moveOf(u))=>World.reach(at(u),move,flies(u),k=>{const q=unitAt(k,u);return q&&q.foe!==u.foe});
 // where a squad may stop, and whom it could hit from there
 function plan(u){const o=u.moved?new Map([[at(u),{c:0,p:-1}]]):reachOf(u),stops=[...o.keys()].filter(k=>!unitAt(k,u)),r=far_(u),hits=new Map;for(const e of live(!u.foe)){const k=stops.filter(k=>World.apart(k,at(e))<=r).sort((a,b)=>{const v=q=>World.NAMES[World.T[q]].d*2+World.NAMES[World.T[q]].a/10+(World.apart(q,at(e))>1?1.5:0)-o.get(q).c*.1+(q===at(u)?.3:0);return v(b)-v(a)})[0];if(k!==undefined)hits.set(e.id,k)}return{o,stops,hits}}
@@ -25,7 +25,7 @@ const refresh=()=>{hint=null;armed_=-1;area=sel&&!sel.foe&&hpOf(sel)>0&&!sel.act
 const halt=u=>{u.path=[];u.moving=false};
 const put_=(u,k)=>{[u.x,u.y]=World.stand[k]};
 function walk(u,o,k){const L=World.trail(o,k).slice(1);if(!L.length)return Promise.resolve();if(quick){put_(u,k);return Promise.resolve()}walking=true;snd(u.m.some(m=>m.hp>0&&cls(m).big&&!cls(m).fly&&m.cls!=="wolf")?"gallop":"march",{vol:.8});refresh();u.path=L.map(q=>[...World.stand[q]]);return new Promise(r=>u.there=()=>{walking=false;put_(u,k);r()})}
-function step(u,dt){if(!u.path.length)return;u.moving=true;let d=(u.rush||alive(u).some(m=>RIDE.test(m.cls))?145:110)*pace*dt;while(d>0&&u.path.length){const[x,y]=u.path[0],q=Math.hypot(x-u.x,y-u.y);if(q<=d){u.x=x;u.y=y;u.path.shift();d-=q}else{if(Math.abs(x-u.x)>1)u.dx=Math.sign(x-u.x);u.x+=(x-u.x)/q*d;u.y+=(y-u.y)/q*d;d=0}}cam.tx=u.x;cam.ty=u.y;clampCam();if(!u.path.length){u.moving=false;const f=u.there;u.there=null;f?.()}}
+function step(u,dt){if(!u.path.length)return;u.moving=true;let d=(u.rush||alive(u).some(m=>rides_(m))?145:110)*pace*dt;while(d>0&&u.path.length){const[x,y]=u.path[0],q=Math.hypot(x-u.x,y-u.y);if(q<=d){u.x=x;u.y=y;u.path.shift();d-=q}else{if(Math.abs(x-u.x)>1)u.dx=Math.sign(x-u.x);u.x+=(x-u.x)/q*d;u.y+=(y-u.y)/q*d;d=0}}cam.tx=u.x;cam.ty=u.y;clampCam();if(!u.path.length){u.moving=false;const f=u.there;u.there=null;f?.()}}
 const spot=u=>Object.keys(World.PL).find(k=>World.PL[k].tile===at(u));
 async function go_(u,k){const g=gen,o=area?.o??reachOf(u);u.from=[u.x,u.y];await walk(u,o,k);if(g!==gen)return false;u.moved=true;S.begun=true;save();return true}
 function undo(u=sel){if(!u?.from||u.acted||walking||fight)return;[u.x,u.y]=u.from;u.from=null;u.moved=false;blip(300);cam.tx=u.x;cam.ty=u.y;clampCam();log(`${title(u)} goes back.`);save();refresh();panel()}

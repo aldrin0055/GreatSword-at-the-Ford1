@@ -102,6 +102,11 @@ const COMBOS={pincer:{n:["Trinity strike","Twin strike"],d:"Everyone strikes the
   hunt:{n:["The wild hunt"],d:"Two riders cross the enemy squad from opposite sides",w:"two riders or flyers"},
   gale:{n:["Storm of wings"],d:"Two flyers beat up a gale that batters the whole enemy squad, then dive",w:"two flyers"}};
 const MOUNT=/^(alden|runa|kesh|vesna|elowen|garrick)$/;
+/* Nobody is born in the saddle: these six begin on foot, and either upgrade of their class brings the mount */
+const FOOT={alden:["Lancer","A knight still waiting for a horse, with a long lance and a shield for his friends","Shield and Lance","horse"],runa:["Axe hunter","Hunts beside others, and listens for the wolves","Pack Tactics","great wolf"],kesh:["Sabre dancer","Strikes first and hard, then strikes back when hit","Twin Fangs","tiger"],
+  vesna:["Red lancer","Her spear reaches past the front line. She has seen something with wings","Spear Sweep","wyvern"],elowen:["White squire","Quick with a sword and hard to hit with magic","Feather Dance","pegasus"],garrick:["Oak guard","A broad axe that covers the people beside it","Hammer Fall","gryphon"]};
+for(const k in FOOT){const[c,about,cs,ride]=FOOT[k];FOOT[k]={...CLS[k],c,about,ride,art:k+"_f",big:0,fly:0,cs:[cs,CLS[k].cs[1]]}}
+const riding=m=>MOUNT.test(m.cls)&&!!(m.art||rankOf(m));
 /* one team order a battle, bought with valor in the formation screen */
 const ORDERS={wall:{n:"Shield wall",c:1,d:"The first blows on the squad do half damage"},circle:{n:"Healing circle",c:1,d:"Heals the whole squad when someone drops below half"},cry:{n:"War cry",c:1,d:"Everyone hits harder all battle"}};
 const reach_=m=>TYPE[cls(m).w].far||cls(m).fly;
@@ -273,7 +278,7 @@ function merge(keep,gone){for(const m of alive(gone)){const taken=new Set(keep.m
 function part(units,id){for(const q of units){if(q.foe)continue;const back=q.m.filter(m=>m.was&&(!id||m.was.u===id));if(!back.length)continue;q.m=q.m.filter(m=>!back.includes(m));for(const m of back){const u=units.find(u=>u.id===m.was.u);m.slot=m.was.s;delete m.was;u.m.push(m);delete u.into}}
   for(const q of units)if(!q.foe){const k={ren:"ren",mira:"mira",doran:"doran",sylv:"sylv"}[q.id];q.m.sort((a,b)=>(b.cls===k)-(a.cls===k));dress(q.m)}return units}
 const alive=q=>q.m.filter(m=>m.hp>0), hpOf=q=>q.m.reduce((s,m)=>s+m.hp,0), maxOf=q=>q.m.reduce((s,m)=>s+m.max,0), head=q=>q.m.find(m=>m.hp>0)||q.m[0];
-const live=f=>S.units.filter(u=>hpOf(u)>0&&u.foe===f), cls=m=>CLS[m.cls], wpn=m=>TYPE[cls(m).w], title=q=>q.foe?q.name:q.name+"'s squad", gap=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.2);
+const live=f=>S.units.filter(u=>hpOf(u)>0&&u.foe===f), cls=m=>FOOT[m.cls]&&!riding(m)?FOOT[m.cls]:CLS[m.cls], wpn=m=>TYPE[cls(m).w], title=q=>q.foe?q.name:q.name+"'s squad", gap=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.2);
 
 /* What to expect: the same fight rolled many times, as a range and a chance to win. The real one gets its own roll. */
 function odds(A,D){const N=24,R=Array.from({length:N},(_,i)=>sim(A,D,false,i+1)),out={hp:{},dealt:{},range:{},win:0},mean=L=>Math.round(L.reduce((a,b)=>a+b,0)/N);
@@ -344,7 +349,7 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
     if(help&&pair.length>1)P.push("hymn");if(tank&&brute)P.push("counter");if(melee.length>1)P.push("launch","breaker");if(far&&melee.length)P.push("cross");if(foes_.length>=g.length)P.push("relay");
     if(quick&&brute&&quick.spd>=brute.spd&&hits.length>1)P.push("feint");if(hits.filter(m=>wpn(m).far).length>1)P.push("barrage");if(staff&&hurt)P.push("mercy");if(melee.length>1&&quick!==strong)P.push("vault");if(wiz&&melee.length&&foes_.length>1)P.push("enchant");
     // riders have openings of their own, and look for them first
-    const rides=hits.filter(m=>MOUNT.test(m.cls)),wings=rides.filter(m=>cls(m).fly),hoof=rides.find(m=>!cls(m).fly),foot=melee.find(m=>!MOUNT.test(m.cls)),bolt=hits.find(m=>wpn(m).far&&!MOUNT.test(m.cls)),lanes=linesOf(foes_).map(L=>L.sort((x,y)=>colOf(x)-colOf(y))),R_=[];
+    const rides=hits.filter(riding),wings=rides.filter(m=>cls(m).fly),hoof=rides.find(m=>!cls(m).fly),foot=melee.find(m=>!riding(m)),bolt=hits.find(m=>wpn(m).far&&!riding(m)),lanes=linesOf(foes_).map(L=>L.sort((x,y)=>colOf(x)-colOf(y))),R_=[];
     if(wings[0]&&foot)R_.push("drop");if(hoof)R_.push("trample");if(hoof&&foot)R_.push("saddle");if(wings[0]&&bolt)R_.push("sky");if(rides.length>1)R_.push("hunt");if(wings.length>1)R_.push("gale");P.push(...R_,...R_);
     const other=P.filter(p=>p!==used["pl"+q.id]),pool=other.length?other:P,plan=pool[rnd()*pool.length|0],N_=COMBOS[plan].n,name=plan==="pincer"?N_[g.length>2?0:1]:N_[rnd()*N_.length|0];used["pl"+q.id]=plan;linked[q.id]=n+1;
     const steps=[],team=[],join=m=>{if(!team.includes(m)){team.push(m);ap[m.id]--}},join_1=m=>join(m),next=m=>hp[pick.id]>0&&open_(m,pick)?pick:up(o).filter(y=>open_(m,y)).sort((x,y)=>hp[x.id]-hp[y.id])[0];

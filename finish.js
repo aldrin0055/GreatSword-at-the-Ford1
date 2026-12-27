@@ -68,4 +68,4 @@ lance:["Run Through",async K=>{const t=K.T[0];await back(K,34,150);K.P(12);await
 axe:["Skull Crack",async K=>{const t=K.T[0];K.P(21);K.S("roar",{rate:1.2,vol:.6});await K.w(220);K.P(16);await K.rise(40,130);K.P(17);await K.fall(90);K.P(22);K.crack(t.x,t.y,40);K.ring(t.x,t.y,50);for(const d of[-18,18])K.rock(t.x+d,t.y+2,.9);K.quake(240);K.finish(t);await K.w(400)}],
 fist:["Haymaker",async K=>{const t=K.T[0];K.P(5);K.S("roar",{rate:1.1,vol:.5});await K.w(260);K.P(22);K.punch(t.x+K.s*6,t.y-H,2.2);K.ring(t.x,t.y-H,44,0,1);K.quake(230);K.finish(t);await K.w(390)}],
 claw:["Savage Rend",async K=>{const t=K.T[0];K.P(6);K.claws(t.x,t.y-H,.7,1.2);K.hit(t,0,3);await K.w(95);K.P(20);K.claws(t.x,t.y-H,-.7,1.3);K.hit(t,1,3);await K.w(120);K.P(5);await K.w(90);K.P(22);K.claws(t.x,t.y-H,.1,2.1);K.quake(170);K.finish(t);await K.w(390)}],
-of(m){return this[m.cls]||this[cls(m).w]||this.sword}}})();
+of(m){return(FOOT[m.cls]&&!riding(m)?null:this[m.cls])||this[cls(m).w]||this.sword}}})();
