@@ -23,7 +23,7 @@ function auto_(S){if(!S||!S.ready||!ready)return;if(!S.begun&&has("auto")&&R.aut
 function prefs(o){if(!ready)return;put("prefs",{...R.prefs,...o})}
 function prefs_(){const p=R.prefs;if(!p)return;if(p.squads)try{localStorage.setItem(BK,renamed(JSON.stringify(p.squads)))}catch{}
   if(p.scenes!==undefined){scenes=!!p.scenes;$("scenes").setAttribute("aria-pressed",scenes)}if(p.sound!==undefined){sound=!!p.sound;$("sound").setAttribute("aria-pressed",sound)}if(p.vol)Sound_.set(p.vol);if(p.cool!==undefined)window.Cool_?.(p.cool);if(p.gentle!==undefined)$("gentle")?.load?.(p.gentle);window.Guide_?.load(p.tips);
-  if(LEVELS[p.diff])diff_=p.diff;if([1,2,3].includes(p.speed)){Stage.speed=p.speed;$("fast").textContent=`${p.speed}×`;$("fast").setAttribute("aria-label",`Speed ${p.speed} times`)}}
+  if(LEVELS[p.diff])diff_=p.diff;if($("fast")&&[1,2,3].includes(p.speed)){Stage.speed=p.speed;$("fast").textContent=`${p.speed}×`;$("fast").setAttribute("aria-label",`Speed ${p.speed} times`)}}
 /* the player's own cutscenes */
 function films(s){if(ready)put("films",{s})}
 function spire(s){if(ready)put("spire",{s})}
