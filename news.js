@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"3.9.2",d:"27 December 2026",t:"Alden on foot, painted",l:["Alden the Lancer is painted: 36 poses on foot with his long lance and navy banner, before the horse."]},
 {v:"3.9.1",d:"27 December 2026",t:"Kesh on foot, painted",l:["Kesh the Sabre dancer is painted: 36 poses on foot, before the tiger."]},
 {v:"3.9",d:"27 December 2026",t:"First on foot, then in the saddle",l:["Alden, Runa, Kesh, Vesna, Elowen and Garrick now begin on foot, with their own look and their own skills.","Their class upgrade brings the mount: at the altar you see both riders waiting in the dark. Either choice puts them in the saddle, with everything riding gives.","On foot they do not fly or ride, so no rider team attacks yet. Riders in a game you already started stand on foot until they are upgraded.","From floor 10 of the tower, rival riders come mounted."]},
 {v:"3.8.4",d:"27 December 2026",t:"Gale dancer, painted",l:["Sorrel the Gale dancer is painted: 36 poses in violet, with silver bells and two steel-edged fans. Both of Sorrel's upgraded classes are now done.","Her fans, wind and petals are violet, so Red Typhoon is now called Violet Typhoon."]},
