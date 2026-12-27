@@ -14,7 +14,7 @@ const sheet=m=>m.art||grand(m)||cls(m).art, POSED={},anim=(m,an)=>{const a=an[0]
 /* people are sized by the head, not by height: from skull to chin everyone measures the same, hair, hats and horns left out.
    Orcs, brutes, lords and beasts are bigger on purpose. */
 const SIZE={casimir:1,brannic:1,odalys:0.93,ysra:0.97,sorrel:1,ren:0.96,cade:0.92,guard:0.92,rowan:1.045,cleric:1.045,fenn:0.92,mage:0.92,doran:1.045,isla:0.92,tao:0.87,juno:0.96,hilda:1.045,brigand:1.15,archer:1.095,soldier:1.15,shaman:1.095,boss:1.17,orc:1.22,orchex:1.15,skeleton:1.15,alden:1.04,runa:0.96,vesna:1.02,elowen:1.03,garrick:1.04,orcbrute:1.14,minotaur:1.3,mossgrave:1.28,crocodile:1.2,armadillo:0.88};
-SIZE.ren_a0=.79;const evenly=art=>SIZE[art]||(art==="kesh_f"?1.05:art==="alden_f"?1.07:art==="runa_f"?1.06:/_f$/.test(art)?1.12:SIZE[art.replace(/_a\d$/,"")])||1;
+SIZE.ren_a0=.79;const evenly=art=>SIZE[art]||(art==="kesh_f"?1.05:art==="alden_f"?1.07:art==="runa_f"?1.06:art==="vesna_f"?1.06:/_f$/.test(art)?1.12:SIZE[art.replace(/_a\d$/,"")])||1;
 const LOOP={idle:1,idle2:1,idle3:1,idle4:1,tired:1,walk:1,run:1};
 const frame=(a,ms,loop)=>{if(loop)ms=((ms%a.len)+a.len)%a.len;let i=a.at.length-1;while(i&&a.at[i]>ms)i--;a.i=i;a.u=Math.max(0,Math.min(.999,(ms-a.at[i])/a.ms[i]));return i};
 /* head and shoulders from the sprite, for anyone without a painted portrait: [top above the feet, width shown, how far the head sits forward] */

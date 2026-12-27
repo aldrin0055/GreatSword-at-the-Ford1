@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"3.9.4",d:"27 December 2026",t:"Vesna on foot, painted",l:["Vesna the Red lancer is painted: 36 poses on foot with her long spear, before the wyvern."]},
 {v:"3.9.3",d:"27 December 2026",t:"Runa on foot, painted",l:["Runa the Axe hunter is painted: 36 poses on foot with her great double axe, before the wolf."]},
 {v:"3.9.2",d:"27 December 2026",t:"Alden on foot, painted",l:["Alden the Lancer is painted: 36 poses on foot with his long lance and navy banner, before the horse."]},
 {v:"3.9.1",d:"27 December 2026",t:"Kesh on foot, painted",l:["Kesh the Sabre dancer is painted: 36 poses on foot, before the tiger."]},
