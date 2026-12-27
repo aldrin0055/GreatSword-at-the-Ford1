@@ -6,7 +6,7 @@ const Cuts=(()=>{
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),cl=(v,a,b)=>Math.min(b,Math.max(a,v)),calm=matchMedia("(prefers-reduced-motion: reduce)");
 const PLACE={Plain:"Meadow",Forest:"Forest",Hill:"Hills",Bridge:"River bridge",Fort:"Fort"},SEASON_={"":"Summer",autumn:"Autumn",snow:"Winter",marsh:"Marsh",ember:"Volcano"},TIME={day:"Day",dusk:"Sunset",night:"Night",dawn:"Dawn"},SKY_={none:"Clear",rain:"Rain",snow:"Snow",petals:"Petals",embers:"Embers",fog:"Fog"},
 MUSIC={none:"Silence",title:"Menu theme",map:"Map",camp:"Campfire",battle:"Battle",boss:"Boss",victory:"Victory",defeat:"Defeat"},
-MOOD={calm:"Calm",happy:"Happy",laugh:"Laughing",angry:"Angry",sad:"Sad",shock:"Surprised"},SHOT={1:"Everyone in view",1.5:"Closer",2.2:"Close-up"},
+MOOD={calm:"Calm",happy:"Happy",laugh:"Laughing",angry:"Angry",sad:"Sad",shock:"Surprised",hurt:"Hurt"},SHOT={1:"Everyone in view",1.5:"Closer",2.2:"Close-up"},
 FXS={flash:"White flash",shake:"Shake",thunder:"Lightning",out:"Fade to black",in:"Fade back in"},EMO={"!":"Surprise",'?':"Question","...":"Thinking","♥":"Heart","♪":"Song","#":"Anger","z":"Asleep"},
 SNDS={sword:"Sword",axe:"Axe",lance:"Lance",bow:"Bow",gun:"Gun",great:"Greatsword",block:"Block",dodge:"Dodge",crit:"Critical hit",magic:"Magic",fire:"Fire",heal:"Healing",buff:"Power up",horn:"Horn",howl:"Wolf howl",roar:"Roar",wings:"Wings",gallop:"Gallop",march:"Marching",fall:"Someone falls",coins:"Coins",chest:"Chest",level:"Level up"},
 AN={idle:"Stand",idle2:"Stand, second pose",idle3:"Stand, third pose",idle4:"Stand, fourth pose",tired:"Tired",victory:"Victory",enter:"Entrance",buff:"Power up",guard:"Guard",dodge:"Dodge",jump:"Jump",hurt:"Hurt",down:"Knocked down",death:"Fall",counter:"Counter",crit:"Critical",attack:"Attack",attack2:"Attack 2",attack3:"Attack 3",attack4:"Attack 4",combo:"Combo",combo2:"Combo 2",combo3:"Combo 3",air1:"Air combo",air2:"Air combo 2",special:"Special",special1:"Special 2"};
@@ -18,7 +18,7 @@ let folk=null;
 function people(){if(folk)return folk;const keep=ids,F=fresh(),A=[...raiders(1).m,...raiders(2).m,...ARMY.flatMap(f=>f()).filter(u=>u.foe).flatMap(u=>u.m)];ids=keep;folk=new Map;const add=(g,m,o={})=>{if(!folk.has(m.name))folk.set(m.name,{g,cls:m.cls,look:m.name,...o})};
   for(const m of[...F.units.filter(u=>!u.foe).flatMap(u=>u.m),...F.bench])add("Heroes",m);for(const k in Campaign.lords)add("Villains",Campaign.lords[k]);for(const m of[...F.units.filter(u=>u.foe).flatMap(u=>u.m),...A])add(m.cls==="boss"?"Villains":"Enemies and monsters",m);folk.set("Lycan",{g:"Enemies and monsters",cls:"rafe",look:"Rafe",art:"lycan"});return folk}
 const body=c=>{const p=people().get(c.who);const m={cls:p.cls,name:p.look,look:p.look,ms:[]};if(p.art)m.art=p.art;if(c.adv===0||c.adv===1)m.adv=c.adv;return m};
-const bust=c=>{const p=people().get(c.who),k=p.art?"":FACES.includes(c.who)?c.who:FACES.includes(p.cls)?p.cls:"";return k&&img["c_"+k]?.naturalWidth?k:""};
+const bust=c=>{const p=people().get(c.who),k=p.art?"":FACES.includes(c.who)?bustOf({...p,name:c.who}):FACES.includes(p.cls)?p.cls:"";return k&&img["c_"+k]?.naturalWidth?k:""};
 const called=c=>c.name||c.who;
 
 /* a scene from anywhere (an older save, a pasted code) is rebuilt from known parts only */
