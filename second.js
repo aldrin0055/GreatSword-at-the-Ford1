@@ -15,8 +15,10 @@ function look(){document.body.classList.remove("deckcards","decklobby");const d=
     if(r.id==="spire"){const st=r.dataset.step,cards=[...el("spopts").querySelectorAll("button")],h=el("spsay").querySelector("h3"),put=L=>L.map(b=>copy(b,out)).join("");
       out.kind="cards";out.cls+=" st-"+st+(cards.length>3?" many":"");out.title=h?.textContent||out.title;
       out.parts.list=(st==="over"?`<div class="twr end">${put([...el("spmore").querySelectorAll("[data-go]")])}</div>`:st==="lobby"?`<div class="twr">${put(cards)}</div><div class="hearth">${put([...r.querySelectorAll(".sphearth button")])}</div>`:`<div class="cards">${put(cards)}</div>`)+
-        `<div class="foot">${put([...[...el("spmore").querySelectorAll("button")].filter(b=>!b.closest(".charms,.sphearth")&&st!=="over"),...["spgear","spout"].map(el).filter(b=>b&&!b.hidden)])}</div>`;
+        `<div class="foot">${put([...[...el("spmore").querySelectorAll("button")].filter(b=>!b.closest(".charms,.sphearth")&&st!=="over"),...["spmapb","spgear","spout"].map(el).filter(b=>b&&!b.hidden)])}</div>`;
       document.body.classList.add(st==="lobby"||st==="over"?"decklobby":"deckcards");return out}
+    // the altar: both paths side by side, with the oath under them
+    if(r.id==="altar"){const S_=[...r.querySelectorAll("[data-side]")];if(S_.length){out.parts.list=`<div class="paths">${S_.map(b=>copy(b,out)).join("")}</div><div class="foot">${["algo","alx"].map(i=>copy(el(i),out)).join("")}</div>`;return out}}
     const all=[...r.querySelectorAll("button")].filter(b=>shown(b)&&!b.closest(".slot")),text=b=>b.textContent.trim(),brief=all.filter(b=>text(b).length<=18&&!b.querySelector("canvas"));
     // a page with a lot on it stays on the upper screen; only its main buttons come down here
     const few=all.length<=9&&brief.length===all.length,way=b=>b.matches(".go")||/^(close|back|skip|leave|done)\b/i.test(text(b)||b.getAttribute("aria-label")||b.title)||/close/.test(b.id+(b.dataset.ic||"")),
