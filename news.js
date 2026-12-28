@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"3.9.9",d:"28 December 2026",t:"Doran and Zeph, all classes painted",l:["Doran's Avalanche class has its own painted poses: a white fur cloak, frost-blue armour and an axe of ice.","His Old oak class wears bark armour, a leaf-green cloak and a double-bladed stone axe.","Zeph's Rune knight class has its own painted poses: sea-green plate armour, a long dark coat and a broad sword cut with glowing runes.","The Star weaver has been painted again, sharper and closer to the other heroes. His fire, ice and lightning follow both new swords."]},
 {v:"3.9.8",d:"28 December 2026",t:"Zeph, Star weaver",l:["Zeph's Star weaver class has its own painted poses: a midnight-blue robe, a star map inside the cape and a sword of golden light.","His fire, ice and lightning now run along the golden blade in every pose."]},
 {v:"3.9.7",d:"27 December 2026",t:"Heroes stand taller",l:["Every hero was measured beside the enemies, and nineteen of the smaller ones are now bigger: Tao, Cade, Alden, Doran, Isla, Juno, Odalys, Casimir, Zeph and others.","Their upgraded classes grew with them. Orcs, lords and great beasts are still bigger."]},
 {v:"3.9.6",d:"27 December 2026",t:"Bigger Tempest and Brannic",l:["Ren the Tempest blade stands a little bigger.","Brannic is bigger and broader, in all three of his classes."]},
