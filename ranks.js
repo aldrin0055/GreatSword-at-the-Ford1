@@ -70,6 +70,21 @@ const KING={
   "Mother Puddle":{mini:1,size:1.6,art:"slime",b:[36,6,5,3,5],weak:["tome"],wn:"magic",area:"front",big:"The Big Splash",an:"special",pw:1.15,say:["She has noticed the state of your boots."]},
   "Captain Rusk":{mini:1,size:1.1,art:"brigand",b:[30,8,6,6,5],weak:["lance"],wn:"lances",area:"lane",big:"Last Payday",an:"special",pw:1.25,say:["Right. That comes out of your wages."]},
   "Grandfather Knell":{mini:1,size:1.28,art:"bellgolem",b:[34,7,5,2,8],weak:["tome","axe"],wn:"magic and axes",area:"all",big:"Midnight, Twelve Times",an:"special",pw:.75,say:["Late. You are all so very late."]}};
+/* A leader does not only get angry: at 60% health, and the big ones again at 30%, they fight in another way until the next change.
+   While it lasts: guard = every weapon but the weak one does less, fury = hits harder but is easier to hurt, thorn, leech, dodge, weak = a new weak spot, area = a new place for the great blow.
+   At the moment of the change: chill and soft weaken the other side, rally strengthens their own, dim spoils the aim, quick is one more action; mend, scatter and pull happen only the first time. */
+const TURNS={
+  Varg:[["The Long Guard",{guard:3}],["No More Retreat",{fury:3,quick:1,area:"lane"}]],
+  Gorrak:[["The Drum",{rally:2}],["Falling Forest",{scatter:1,thorn:2,area:"front"}]],
+  Ysolde:[["Low Tide",{chill:2}],["High Tide",{pull:1,leech:3,area:"front"}]],
+  Orrun:[["Skin of Stone",{guard:4}],["Heart of Fire",{fury:3,soft:1,weak:["tome","axe","fist"],wn:"magic, axes and fists"}]],
+  Cindermaud:[["On the Wing",{dodge:18}]],"Madam Sleet":[["Deep Frost",{chill:1}]],"Old Noonday":[["High Sun",{fury:3}]],Patchwork:[["The Snake Takes Over",{quick:1,fury:1}]],
+  Bonepicker:[["Spare Ribs",{mend:.18}]],"Old Briar":[["All Thorns",{thorn:3}]],Rimejaw:[["The Hunt",{quick:1}]],"Nana Spindle":[["Come Closer",{pull:1}]],"The Lamplighter":[["Lamps Out",{dim:12}]],
+  "Mother Puddle":[["Pulling Together",{mend:.12,leech:2}]],"Captain Rusk":[["Double Pay",{rally:2}]],"Grandfather Knell":[["Cast Iron",{guard:3}]]};
+for(const n in TURNS)KING[n].turns=TURNS[n];
+// which of them somebody is in at this much health; how many a leader has is settled by the battle
+const turnAt=(m,hp=m.hp,most=2)=>{const T=KING[m.name]?.turns;if(!T)return 0;let n=0;while(n<Math.min(most,T.length)&&hp<=m.max*PHASES[n])n++;return n};
+const turnTell=(K,f)=>[f.guard&&`takes ${f.guard} less from everything but ${f.wn||K.wn}`,f.fury&&`hits ${f.fury} harder, but takes 2 more`,f.thorn&&`close attackers lose ${f.thorn} health`,f.leech&&`heals ${f.leech} with every hit`,f.dodge&&"is much harder to hit",f.quick&&"gets one more action",f.rally&&`their squad hits ${f.rally} harder`,f.chill&&`your squad hits ${f.chill} weaker`,f.soft&&`your squad loses ${f.soft} defence`,f.dim&&"your squad misses more often",f.mend&&"heals some of the damage",f.scatter&&"throws your formation about",f.pull&&"drags somebody from your back to the front",f.weak&&`weak to ${f.wn}`,f.area&&`the great blow now hits ${KAREA[f.area]}`].filter(Boolean).join("; ");
 const sizeOf=m=>KING[m.name]?.size||1,miniOf=q=>q.m.find(m=>KING[m.name]?.mini);
 Object.assign(DYE,{Cindermaud:{coat:[2,.62]},"Madam Sleet":{coat:[206,.42],trim:[192,.35],hair:[214,.45],wing:[196,.4],glow:[192,.8],eye:[190,.9],fx:[196,.85]},"Old Noonday":{coat:[37,.85],trim:[48,.5],hair:[36,.75]},Patchwork:{coat:[196,.3],trim:[180,.25],hair:[300,.35],hide:[36,.35],pant:[24,.65]},Bonepicker:{coat:[352,.5],trim:[44,.75],lining:[352,.4],hair:[44,.6]},"Old Briar":{coat:[22,.42],trim:[96,.5],hair:[96,.45],glow:[48,.95],core:[48,.9]},Rimejaw:{coat:[214,.5],trim:[190,.55],hair:[226,.6],eye:[44,.95]},"Nana Spindle":{coat:[326,.38],trim:[44,.75],glow:[150,.8],hair:[326,.4]},"The Lamplighter":{coat:[36,.55],lining:[28,.5],trim:[50,.8],glow:[196,.9]},"Mother Puddle":{coat:[292,.5],trim:[310,.6],core:[46,.9]},"Captain Rusk":{coat:[350,.55],trim:[46,.8],hair:[210,.12],pant:[222,.3]},"Grandfather Knell":{coat:[164,.32],gold:[44,.85],trim:[44,.7],glow:[44,.95]}});
 const KAREA={front:"your front column",back:"your back column",lane:"your fullest lane",all:"everyone"},KTIP={front:"Keep the hurt further back.",back:"Bring healers and archers forward.",lane:"Spread out over the lanes.",all:"Shield orders help."};

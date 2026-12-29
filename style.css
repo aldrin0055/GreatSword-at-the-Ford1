@@ -491,3 +491,5 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 .arre{display:flex;gap:calc(12*var(--u));align-items:center;background:#5a1c1866;border:1px solid #ff9a8055;border-radius:8px;padding:calc(8*var(--u)) calc(11*var(--u));margin-bottom:calc(10*var(--u))}.arre .arrp{width:calc(74*var(--u));min-width:56px}.arre p{margin:0;display:grid;gap:2px;font-size:max(13px,calc(15*var(--u)));line-height:1.3}.arre b{color:#ffc0ac;font-size:max(15px,calc(18*var(--u)))}.arre em{font-style:normal;color:#ffe08c}
 @media(max-width:560px){.arrs{grid-template-columns:1fr}.arrow_{gap:calc(6*var(--u)) calc(10*var(--u))}}
 @media(max-height:480px) and (min-width:560px){.arrow_{gap:calc(4*var(--u)) calc(8*var(--u))}#stage .arrb{min-height:34px;padding:1px 8px}.arrb>span{display:flex;gap:6px;align-items:baseline}#stage .arrb.foe>span{justify-content:flex-end}.arrb .arrp{width:32px;min-width:32px}}
+
+.go3 .fzone{flex:0 0 auto}@media(min-width:701px) and (min-height:481px){.go3{flex-wrap:wrap}.go3 .fzone{flex:1 0 100%;justify-content:center}}@media(max-height:480px){.go3 .fzone span{display:none}}

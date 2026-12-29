@@ -20,7 +20,7 @@ function start(e){const x=e.x&&N(e.x),aim=()=>{const L=uniq(flat(e).map(t=>t.cov
   else if(e.k==="form")s=e.lost?`${E(e.q.name)}: the <u>${E(e.n)}</u> is broken`:`${E(e.q.name)} ${e.was?"changes to":"stands in"} the <u>${E(e.n)}</u> <small>${E(ftell(e.fk).toLowerCase())}</small>`;
   else if(e.k==="clash")s=`${x} and ${N(e.y)} lock weapons`;
   else if(e.k==="aura")s=`${x} lights the aura ${n}`;
-  else if(e.k==="phase")s=`${x} gathers strength for ${n}. ${e.marks?.length?`Marked: ${list(uniq(e.marks.map(t=>t.y||t)).filter(m=>m?.name).map(N))}`:""}`;
+  else if(e.k==="phase")s=`${x} ${e.turn?`${e.again?"is still in":"changes"}${e.again?"":" to"} <u>${E(e.turn)}</u>${e.tell?` <small>${E(e.tell)}</small>`:""}. Next comes`:"gathers strength for"} ${n}. ${e.marks?.length?`Marked: ${list(uniq(e.marks.map(t=>t.y||t)).filter(m=>m?.name).map(N))}`:""}`;
   else if(e.k==="break")s=`${e.by?.name?N(e.by):"Your squad"} breaks ${x}: the big attack is stopped`;
   else if(e.k==="shift")s=`${x} transforms: ${n}`;
   else if(e.k==="team")s=`${E(e.q.name)}: <u>${E(e.n)}</u> for the whole squad`;
