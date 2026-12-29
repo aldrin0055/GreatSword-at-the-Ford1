@@ -16,7 +16,8 @@ const HEAD={riposte:"strikes back",crit:"attacks"};
 function start(e){const x=e.x&&N(e.x),aim=()=>{const L=uniq(flat(e).map(t=>t.cov||t.y));return L.length>3?`${L.length} enemies`:list(L.map(N))},n=e.n?`<u>${E(e.n)}</u>`:"";let s;
   if(e.k==="act")s=e.riposte?`${x} strikes back at ${aim()}`:e.cue?`${x}: ${n} on ${aim()} <small>${E(e.cue.toLowerCase())}</small>`:e.follow?`${x} goes on with ${n} on ${aim()}`:n?`${x} uses ${n} on ${aim()}`:`${x} attacks ${aim()}`;
   else if(e.k==="heal"||e.k==="buff")s=`${x}: ${n}${e.cue?` <small>${E(e.cue.toLowerCase())}</small>`:""}`;
-  else if(e.k==="link")s=`Team combo ${n}: ${list(e.team.map(N))}`;
+  else if(e.k==="link")s=`${e.form?"Formation attack":"Team combo"} ${n}: ${list(e.team.map(N))}`;
+  else if(e.k==="form")s=e.lost?`${E(e.q.name)}: the <u>${E(e.n)}</u> is broken`:`${E(e.q.name)} ${e.was?"changes to":"stands in"} the <u>${E(e.n)}</u> <small>${E(ftell(e.fk).toLowerCase())}</small>`;
   else if(e.k==="clash")s=`${x} and ${N(e.y)} lock weapons`;
   else if(e.k==="aura")s=`${x} lights the aura ${n}`;
   else if(e.k==="phase")s=`${x} gathers strength for ${n}. ${e.marks?.length?`Marked: ${list(uniq(e.marks.map(t=>t.y||t)).filter(m=>m?.name).map(N))}`:""}`;
@@ -25,11 +26,11 @@ function start(e){const x=e.x&&N(e.x),aim=()=>{const L=uniq(flat(e).map(t=>t.cov
   else if(e.k==="team")s=`${E(e.q.name)}: <u>${E(e.n)}</u> for the whole squad`;
   else if(e.k==="volley")s=`Archers of ${E(e.q.name)} shoot from afar`;
   else s=n||"";
-  const side=e.x?sides.get(e.x.id):e.q?.foe;return add(s,`${side?"foe":"me"} now ${/^(link|clash|phase|break|shift|aura)$/.test(e.k)?"big":""}`)}
+  const side=e.x?sides.get(e.x.id):e.q?.foe;return add(s,`${side?"foe":"me"} now ${/^(link|form|clash|phase|break|shift|aura)$/.test(e.k)?"big":""}`)}
 /* the second half, once it has happened */
-function end(e,li){if(!li)return;li.classList.remove("now");let L=[...landed(flat(e)),...healed(flat(e)),...healed(e.out||[])];if(e.k==="link")for(const p of e.steps||[])if(p.heal&&(p.y||p.to))L.push(`${N(p.y||p.to)} <i>+${p.heal}</i>`);if(e.k==="clash")L.unshift(`${N(e.win)} wins`);
+function end(e,li){if(!li)return;li.classList.remove("now");let L=[...landed(flat(e)),...healed(flat(e)),...healed(e.out||[])];if(e.k==="link")for(const p of e.steps||[])if(p.heal&&(p.y||p.to))L.push(`${N(p.y||p.to)} <i>+${p.heal}</i>`);if(e.mend)L.push(...healed(e.mend));if(e.shield)L.push("the next two blows on them are halved");if(e.k==="clash")L.unshift(`${N(e.win)} wins`);
   if(e.k==="buff"&&!L.length&&e.say)L=[e.say.toLowerCase()+(flat(e).length>1?" for everyone":flat(e)[0]&&flat(e)[0].y!==e.x?` for ${N(flat(e)[0].y)}`:"")];else if(e.k==="buff"&&!L.length)L=["attack up for everyone"];
-  if(e.k==="buff"&&e.foes&&e.say)L=[e.say.toLowerCase()+" for all enemies"];if(e.mv?.length)L.push(e.mvn==="back"?`${N(e.mv[0].y)} is thrown to the back`:e.mvn==="front"?`${N(e.mv[0].y)} is dragged to the front`:e.mvn?"their formation is scattered":"the squad changes places");L.push(...also(e.out));const w=whys(e);li.innerHTML+=(L.length?`<span>${uniq(L).join("; ")}</span>`:"")+(w.length?`<small class="why">${w.join(", ")}</small>`:"");if(!box.classList.contains("open")||ol.scrollHeight-ol.scrollTop-ol.clientHeight<140)ol.scrollTop=1e6}
+  if(e.k==="buff"&&e.foes&&e.say)L=[e.say.toLowerCase()+" for all enemies"];if(e.mv?.length)L.push(e.mvn==="back"?`${N(e.mv[0].y)} is thrown to the back`:e.mvn==="front"?`${N(e.mv[0].y)} is dragged to the front`:e.mvn?"their formation is scattered":e.form?`${N(e.mv[0].y)} is shoved to the back`:"the squad changes places");L.push(...also(e.out));const w=whys(e);li.innerHTML+=(L.length?`<span>${uniq(L).join("; ")}</span>`:"")+(w.length?`<small class="why">${w.join(", ")}</small>`:"");if(!box.classList.contains("open")||ol.scrollHeight-ol.scrollTop-ol.clientHeight<140)ol.scrollTop=1e6}
 return{begin(a,d){if(!ol)return;sides=new Map([...a.m,...d.m].map(m=>[m.id,!!(a.m.includes(m)?a:d).foe]));const foe=a.foe?a:d,key=foe.id+foe.name;if(key!==with_){with_=key;round=0;ol.replaceChildren()}round++;add(round>1?`Round ${round}`:`${E((a.foe?d:a).name)} against ${E(foe.name)}`,"head")},
   start,end,
   finish(mine,theirs){add(`${mine>theirs?"Your squad did better":mine<theirs?"The enemy did better":"An even round"}: ${mine} damage dealt, ${theirs} taken`,"head")}}})();

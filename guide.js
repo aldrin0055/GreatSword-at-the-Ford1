@@ -8,6 +8,7 @@ const TIPS=[
   ["move","Move a squad","Blue tiles are where the chosen squad can go. Tap one. Each squad moves once and attacks once per turn.","",()=>free()&&first()&&!S.begun],
   ["attack","Attack","Red tiles are enemies in reach, with your chance to win above them. Tap an enemy to attack.","",()=>free()&&first()&&S.begun&&!!game.area?.hits.size],
   ["fight","Before the fight","Press Best to set up your squad, or drag people yourself. Then press Fight.",'#acts [data-c="best"]',()=>game.fight&&!game.fight.busy&&!!Stage.prep],
+  ["array","Formations","Three or more people standing in a shape get a bonus and one great attack a battle. Tap here to choose one.",'#acts .arrb',()=>game.fight&&!game.fight.busy&&!!Stage.prep&&game.fight.h.m.filter(m=>m.hp>0).length>2],
   ["aura","Aura","The thin bar under a health bar is aura. It fills as people trade blows. When it is full they catch fire and stay stronger until the battle ends.","",()=>game.fight&&!game.fight.busy&&!!Stage.prep&&S.clashes>0],
   ["end","End your turn","Once your squads have acted, end the turn. The small number shows how many still can.","#play",()=>free()&&first()&&S.begun&&(S.clashes>0||game.ready().length<3)],
   ["tip","Not sure what to do?","The light bulb suggests a move for the chosen squad. Press it again to do it.","#tipb",()=>free()&&S.turn>=2],
