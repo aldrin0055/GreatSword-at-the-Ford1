@@ -507,3 +507,15 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 .arrw{display:block;font-weight:700;color:#bfe8a0}#arrays .arrw b,#arrays .note b{color:#a8ec80}.arres{display:grid;gap:0 calc(8*var(--u));grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .arrb.two .arrp+.arrp{margin-left:calc(-14*var(--u))}#stage .arrb.two b{font-size:.86em;line-height:1.1}
 .arrb.two:not(.foe) .arrp+.arrp .ln{stroke:#74d0ff;fill:#74d0ff2e}
+/* the battle log sits along the bottom, the people and their health along the top */
+#fbar{top:auto;bottom:0;left:0;right:0;translate:none;width:auto;height:var(--logh,46px);box-sizing:border-box;padding:3px max(6px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));align-items:stretch;background:#2a190ee6;border-top:2px solid var(--gold);gap:6px}
+#fbar #blog{max-height:none;height:100%;box-sizing:border-box;padding:0 6px;background:none;border-radius:0}#fbar button{align-self:center}#blog li.head{text-align:left}
+#fbar.open{width:auto;height:auto;min-height:var(--logh,46px);background:#1c1008f4}#fbar.open #blog{height:auto;max-height:min(60dvh,calc(440*var(--u)));background:none}#fbar:not(.open) #blog small{display:none}#fbar.open button{align-self:end}
+@media(max-width:700px){#fbar,#fbar.open{width:auto}#fbar:not(.open) #blog{max-height:none}}
+/* the picture fills the whole screen of a phone, and everything to read or press keeps clear of its camera and round corners */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--se:max(var(--sl),var(--sr))}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,label,select,input{touch-action:manipulation;-webkit-tap-highlight-color:#ffe08a40}
+html,body,#stage,dialog#home,dialog#cine:not(#home):not(#story){overflow:clip}#stage{padding:0 var(--sr) var(--sb) var(--sl)}#fbar:not(.open){height:calc(var(--logh,46px) + var(--sb))}
+#dock{left:var(--sl);right:var(--sr)}#info{margin-right:var(--sr)}#goal{margin-left:var(--sl)}#hmenu{margin-left:var(--sl)!important}
+@media(orientation:landscape){dialog:not(#home):not(#story):not(#cine){max-width:calc(100vw - 2*var(--se))!important;max-height:calc(100dvh - 8px - var(--sb))!important;margin-bottom:max(var(--sb),4px)}#home>:is(button,footer,p,small){margin-inline:var(--sl) var(--sr)}#story :is(.talk,.duet){padding-inline:max(16px,var(--se))}}
+@media(orientation:portrait){dialog:not(#home):not(#story):not(#cine){max-height:calc(100dvh - 8px - var(--sb))}}
