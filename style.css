@@ -350,7 +350,7 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 
 /* nine rows of places: low cells, and the fighter stands up out of theirs, as on the field */
 .form .slot,#build .form .slot{height:max(28px,calc(31*var(--u)));overflow:visible}.form{gap:max(3px,calc(3*var(--u)))!important}#build .form .slot canvas,.form .slot canvas{width:calc(60*var(--u));height:calc(50*var(--u));top:auto;bottom:calc(-1*var(--u));pointer-events:none}.form .slot{position:relative}.form .slot canvas{position:absolute;left:50%;translate:-50%}#build .form .slot span{line-height:1;bottom:-3px}
-.kingtip i{font-style:normal}@media(max-height:480px) and (min-width:560px){.prep #acts:has(.kingtip){display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:calc(4*var(--u)) calc(10*var(--u))}.prep #acts>.board{grid-column:1/-1}.prep .kingtip{order:9;margin:0;padding:calc(4*var(--u)) calc(8*var(--u));line-height:1.2}.prep .kingtip i{display:none}}
+.kingtip i{font-style:normal}
 
 /* the tower's strip: six who fight, three who wait */
 #spire #spteam{position:relative;grid-template-columns:repeat(6,minmax(0,1fr)) repeat(3,minmax(0,.86fr))}#spteam .res{border-style:dashed}#spteam .res small{display:none}#spteam .res canvas{width:calc(32*var(--u));height:calc(32*var(--u))}#spire #spteam button.res{grid-template-columns:calc(32*var(--u)) minmax(0,1fr);gap:calc(5*var(--u));padding-right:3px}#spteam .res b{font-size:max(12.5px,calc(13*var(--u)))}#spire #spteam button[aria-pressed=true]{background:#6b3d1c!important;box-shadow:0 0 0 2px var(--hi)}#spire #spteam button.can{box-shadow:0 0 0 2px #8ce4ff}
@@ -519,3 +519,6 @@ html,body,#stage,dialog#home,dialog#cine:not(#home):not(#story){overflow:clip}#s
 #dock{left:var(--sl);right:var(--sr)}#info{margin-right:var(--sr)}#goal{margin-left:var(--sl)}#hmenu{margin-left:var(--sl)!important}
 @media(orientation:landscape){dialog:not(#home):not(#story):not(#cine){max-width:calc(100vw - 2*var(--se))!important;max-height:calc(100dvh - 8px - var(--sb))!important;margin-bottom:max(var(--sb),4px)}#home>:is(button,footer,p,small){margin-inline:var(--sl) var(--sr)}#story :is(.talk,.duet){padding-inline:max(16px,var(--se))}}
 @media(orientation:portrait){dialog:not(#home):not(#story):not(#cine){max-height:calc(100dvh - 8px - var(--sb))}}
+
+.pickb .lv{position:absolute;top:calc(5*var(--u));right:calc(5*var(--u));display:grid;gap:calc(3*var(--u))}.pickb .lv u{display:block;width:max(6px,calc(8*var(--u)));height:max(6px,calc(8*var(--u)));transform:rotate(45deg);border-radius:1px;background:#1c0f07;box-shadow:0 0 0 1px #b98a4c}.pickb .lv u.on{background:#ffd860;box-shadow:0 0 0 1px #fff4c0,0 0 6px #ffb020}
+@media(max-height:480px) and (min-width:560px){.pickb .lv{top:4px;right:3px;gap:2px}.pickb .lv u{width:5px;height:5px}}
