@@ -502,3 +502,8 @@ body:has(#story.fire[open]) :is(#camp,#talks,#stage){visibility:hidden}#story.fi
 .gtwo{display:grid;gap:calc(5*var(--u))}.gtwo button{display:flex;align-items:center;justify-content:center;gap:5px}.gtwo .ic{width:calc(18*var(--u));height:calc(18*var(--u))}.hot .gi{animation:forged .5s cubic-bezier(.2,1.6,.4,1)}@keyframes forged{0%{transform:scale(1.35) rotate(-7deg);filter:brightness(2.200)}100%{transform:none;filter:none}}.spk{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffd060;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.hot .gi{animation:none}}
 @media(max-width:700px){#gforge .gsplit{grid-template-rows:minmax(0,.8fr) minmax(0,1.4fr)}#ganvil .gacts{position:sticky;bottom:calc(-12*var(--u));padding:6px 0;background:#2a190ef2}}
+
+/* two formations at once */
+.arrw{display:block;font-weight:700;color:#bfe8a0}#arrays .arrw b,#arrays .note b{color:#a8ec80}.arres{display:grid;gap:0 calc(8*var(--u));grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.arrb.two .arrp+.arrp{margin-left:calc(-14*var(--u))}#stage .arrb.two b{font-size:.86em;line-height:1.1}
+.arrb.two:not(.foe) .arrp+.arrp .ln{stroke:#74d0ff;fill:#74d0ff2e}
