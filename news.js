@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"5.1.3",d:"30 December 2026",t:"Healing and buffs you can read",l:["Healing: flowers grow and a green heart goes in","Attack up: a sword and fire at the feet","Defence up: a shield and blue crystals","Extra moves: wings and feathers","Enchanted weapon: a violet crystal","Weakened: a skull and dark smoke"]},
 {v:"5.1.2",d:"30 December 2026",t:"Heavier hits",l:["Blows land with a torn flash in the hero's own element","Blades, and blunt weapons like fists and axes, now hit differently","Big hits roll dust along the ground, throw stones and crack the earth","Thin white rings are gone from ordinary hits","Boulders look like real rock","Battle effects get ready faster"]},
 {v:"5.1.1",d:"30 December 2026",t:"Sharper sword slashes",l:["Sword swings have a bright edge, speed streaks and a tail that follows the blade","Each element shows in the cut: ice splinters, lightning forks, thorns and dark tatters","Cuts throw off slivers and end in a glint","Team crossing blows repainted"]},
 {v:"5.1.0",d:"30 December 2026",t:"Skill effects repainted",l:["Over 40 skill pictures repainted as pixel art to match the heroes: skulls, bones, crows, bells, ghosts, water, slime, trees, clocks, lanterns and more","Frost and venom breath are now real streams, with ice and drops flying in them","Red moon, dark pools, traps, knives, feathers and ice shards repainted for the heroes","Skills move and hit exactly as before"]},
