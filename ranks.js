@@ -43,7 +43,7 @@ const rankOf=m=>m.adv===0||m.adv===1?ADV[m.cls]?.[m.adv]||null:null, job=m=>rank
 const artOf=(m,k)=>k.n;
 const rankDue=m=>!!ADV[m.cls]&&(m.lv||1)>=RANK_AT&&!rankOf(m);
 // taking a path, or changing it before setting out: the old gains go before the new ones come
-const promote=(m,i)=>{const turn=(w,d)=>{for(const k in w.b){m[k]+=d*w.b[k];if(k==="max"&&m.hp>0)m.hp=Math.max(1,Math.min(m.max,m.hp+d*w.b[k]))}},was=rankOf(m);if(was)turn(was,-1);if(i===null||i===undefined){delete m.adv;return m}m.adv=i;m.ms??=[];turn(rankOf(m),1);return m};
+const promote=(m,i)=>{const turn=(w,d)=>{for(const k in w.b){m[k]+=d*w.b[k];if(k==="max"&&m.hp>0)m.hp=Math.max(1,Math.min(m.max,m.hp+d*w.b[k]))}},was=rankOf(m);if(was)turn(was,-1);if(i===null||i===undefined){delete m.adv;return rearm(m)}m.adv=i;m.ms??=[];turn(rankOf(m),1);return rearm(m)};
 // what it brings, in the same shape as a milestone, so battles, plans and the character page read it the same way
 const rankGifts=m=>{const w=rankOf(m);return w?(w.gifts??=[...(w.sk?[{n:w.sk.n,sk:w.sk,rank:1}]:[]),{n:w.f[0],f:w.f[1],rank:1}]):[]};
 const gains=w=>Object.entries(w.b).map(([k,v])=>`+${v} ${STATN[k]}`).join(", ");

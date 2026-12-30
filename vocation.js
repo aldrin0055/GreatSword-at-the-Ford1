@@ -61,6 +61,20 @@ rafe:[["crimson","Teeth, Then Regret","combo3",["Red Tide Rising","circle",R,1,{
 for(const c in KIT)KIT[c].forEach((k,i)=>{const w=ADV[c][i],b=CLS[c],[el,fin,move,...L]=k,sk=L.map(([n,scene,area,pw,f],j)=>{const o=b.sk[j]||{ap:2,an:"special"};
     if(!pw)return{...o,n,pw:0,area:area||o.area,f:{...f,once:1},show:"word"};return{...o,n,pw,area,f,show:scene===null?o.show:/^special/.test(scene)?undefined:"v"+j,...(/^special/.test(scene||"")?{an:scene}:{})}});
   w.el=el;w.kit={...b,sk,cs:fin?[fin,move]:b.cs}});
+/* a new class takes up a new weapon. w: its kind, when that changes, and with it what it beats; n: its name; f: what it does on top */
+const ARMS={ren:[{n:"Twin swords",f:{crit:6}},{n:"Wide greatsword",f:{pierce:1}}],mira:[{n:"Sun lance",f:{hit:8}},{n:"Banner lance",f:{ward:1}}],doran:[{n:"Ice axe",f:{pierce:1}},{n:"Branch axe",f:{hide:1}}],
+sylv:[{n:"Tall silver bow",f:{back:2}},{n:"Short teal bow",f:{hit:8}}],guard:[{n:"Sword and tower shield",f:{hide:1}},{w:"lance",n:"Spear and round shield",f:{first:2}}],isla:[{n:"Glass daggers",f:{crit:6}},{n:"Rose daggers",f:{hit:8}}],
+tao:[{n:"Bronze fists",f:{crit:6}},{n:"Open hands",f:{dodge:5}}],corvin:[{n:"Jagged scythe",f:{pierce:1}},{n:"Lantern scythe",f:{hit:8}}],celeste:[{n:"Star rapier",f:{first:2}},{n:"Rapier and dagger",f:{dodge:5}}],
+juno:[{n:"Long rifle",f:{back:2}},{n:"Four-barrel gun",f:{crit:6}}],hilda:[{w:"lance",n:"Sun spear and shield",f:{ward:1}},{n:"Two-handed hammer",f:{pierce:1}}],zeph:[{n:"Star sword",f:{crit:6}},{n:"Rune sword",f:{ward:1}}],
+hunter:[{n:"Heavy crossbow",f:{pierce:1}},{n:"Living bow",f:{dodge:5}}],ysra:[{n:"Katana and short sword",f:{crit:6}},{w:"lance",n:"Long glaive",f:{first:2}}],odalys:[{n:"Five hidden weapons",f:{crit:6}},{n:"Green baton",f:{ward:1}}],
+brannic:[{n:"Iron tonfa",f:{hide:1}},{w:"axe",n:"Iron club",f:{crit:6}}],casimir:[{n:"Banner glaive",f:{hit:8}},{w:"sword",n:"Black twin swords",f:{first:2}}],sorrel:[{n:"Blossom fans",f:{ward:1}},{n:"Steel fans",f:{pierce:1}}],
+cleric:[{n:"Star staff",f:{dodge:5}},{n:"Fire staff",f:{ward:1}}],mage:[{n:"Scorched book",f:{pierce:1}},{n:"Silver book and pen",f:{hit:8}}],alden:[{n:"Tournament lance",f:{pierce:1}},{w:"sword",n:"Broad sword and shield",f:{hide:1}}],
+runa:[{n:"Ice axe",f:{crit:6}},{n:"Two hand axes",f:{hit:8}}],kesh:[{n:"Golden sabre",f:{crit:6}},{n:"Twin dark blades",f:{first:2}}],vesna:[{n:"Barbed lance",f:{pierce:1}},{n:"Trident",f:{hit:8}}],
+elowen:[{w:"axe",n:"Morning star",f:{crit:6}},{n:"Thin curved sword",f:{dodge:5}}],garrick:[{n:"War hammer",f:{pierce:1}},{w:"lance",n:"Spear and round shield",f:{ward:1}}],rafe:[{n:"Great steel claws",f:{crit:6}},{n:"Silver claws",f:{dodge:5}}]};
+for(const c in ARMS)ARMS[c].forEach((a,i)=>{const w=ADV[c][i];w.arm=a;a.k=a.w||CLS[c].w;w.kit={...(w.kit||CLS[c]),w:a.k}});
+const KINDS={sword:"Sword",lance:"Lance",axe:"Axe"},
+  armTell=(w,c)=>`${w.arm.w?`${KINDS[w.arm.k]}, beats ${KIN_N[OVER[KIN[w.arm.k]]].toLowerCase()}. `:""}${tellsOf({f:w.arm.f})}`;
+
 /* ---- the scenes. Twelve ways to win an argument, each told in the element, with the weapon and at the pace of whoever is telling it */
 (()=>{
 const B=Brush,PI=Math.PI,sin=Math.sin,cos=Math.cos,min=Math.min,max=Math.max,rnd=(a,b)=>a+Math.random()*(b-a),H=24;

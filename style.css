@@ -524,7 +524,7 @@ html,body,#stage,dialog#home,dialog#cine:not(#home):not(#story){overflow:clip}#s
 @media(max-height:480px) and (min-width:560px){.pickb .lv{top:4px;right:3px;gap:2px}.pickb .lv u{width:5px;height:5px}}
 
 #alopts .alsk{display:block;line-height:1.3}#alopts .alsk svg{width:1em;height:1em;vertical-align:-.12em;margin-right:4px;color:var(--al)}#alopts .alsk i{font-style:normal;opacity:.8;white-space:nowrap}
-@media(max-height:480px){#alopts{grid-template-columns:1fr 1fr;grid-auto-rows:max-content}#alopts button{padding:6px 8px;height:100%}#alopts button>*{font-size:12px}#alopts button>span:nth-of-type(1):not(.alsk){display:none}}
+@media(max-height:480px){#alopts{grid-template-columns:1fr 1fr;grid-auto-rows:max-content}#alopts button{padding:6px 8px;height:100%}#alopts button>*{font-size:12px}#alopts button>span:nth-of-type(1):not(.alsk):not(.alarm){display:none}}
 
 /* skills told in chips, and the practice yard */
 .chips{display:flex;flex-wrap:wrap;gap:4px 5px;padding:calc(6*var(--u)) calc(6*var(--u)) 3px}.chips i{font-style:normal;display:inline-flex;align-items:center;gap:5px;background:#3a2415;border:1px solid #7a5630;border-radius:5px;padding:1px 7px;font-size:max(12.5px,calc(14*var(--u)));line-height:1.45;color:#f4e6cc}.chips .pw{color:#ffd860;font-weight:800}.chips .fx{border-color:#4f7a4a;background:#1d2f1c;color:#c8f0b8}.chips .gem{width:9px;height:9px;display:inline-block;transform:rotate(45deg);background:linear-gradient(135deg,#ffd870,#e08a20);border:1px solid #5a2c08;margin:0 1px}
@@ -539,3 +539,4 @@ dialog#yard,dialog#yard[open]{position:fixed;inset:0;width:100vw;height:100dvh;m
 .ytop{display:block}
 @media(max-width:700px){.ybar{flex-direction:column;align-items:stretch;gap:8px}.ybtn button{flex:1}.ybtn .go{flex:1.7}}
 @media(max-height:480px){.ybar{padding:5px 10px}.ytxt h2{font-size:16px;display:inline;margin-right:8px}.ytxt small{display:none}.ytxt p{display:inline-flex}.ytop{bottom:auto;top:44px}}
+#alopts .alarm{display:block;line-height:1.35}#alopts .alarm svg{width:1em;height:1em;vertical-align:-.12em;margin-right:4px;color:var(--al)}
