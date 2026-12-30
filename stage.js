@@ -122,9 +122,7 @@ const aura_=(v,X,Y,front,i,now)=>{ // front: 0 what drifts loose, behind everybo
     // standing still, the echo slips out to one side and then to the other
     if(!hit&&!FAST.test(v.an))for(const d of few?[1]:[1,-1]){const e=((t*.00042+(d>0?0:.5))%1);g.globalAlpha=A*.5*Math.sin(e*3.1416)*u;put(2,X+d*e*19*B,Y)}
     // the light comes loose and rises
-    for(let n=0,N=few?2:4;n<N;n++){const e=(t*.00062+n/N)%1;g.globalAlpha=A*.42*(1-e)*Math.min(1,e*6)*u;put(1,X+Math.sin(t*.003+n*2)*3.4*e*B,Y-e*(15+hit*10)*B,1+e*.1,1+e*.24)}
-    // small stones that have forgotten they are heavy
-    for(let n=0,N=few?2:4;n<N;n++){const e=(t*.00036+n/N)%1,x=X+(rn_(n+v.idle)*2-1)*26*B,y=v.y+2-e*40*B,r=(1.200+rn_(n+9)*1.500)*B;g.globalAlpha=A*Math.min(1,e*8,(1-e)*4)*u;g.save();g.translate(x,y);g.rotate(t*.002*(n%2?1:-1)+n);for(const[z,q]of[[1.350,"#241a18"],[1,"#7c6856"],[.55,c[1]]]){g.fillStyle=q;g.beginPath();for(let a=0;a<6;a++){const l=r*z*(.8+rn_(n*7+a)*.45);g.lineTo(Math.cos(a*1.047)*l-(z<1?r*.2:0),Math.sin(a*1.047)*l*.85-(z<1?r*.25:0))}g.fill()}g.restore()}}
+    for(let n=0,N=few?2:4;n<N;n++){const e=(t*.00062+n/N)%1;g.globalAlpha=A*.42*(1-e)*Math.min(1,e*6)*u;put(1,X+Math.sin(t*.003+n*2)*3.4*e*B,Y-e*(15+hit*10)*B,1+e*.1,1+e*.24)}}
   // lightning over the body, half of it behind; now and then one gets away
   const T=t/70|0,N=(few?1:front?3:2)+(few?0:hit);for(let n=0;n<N;n++){const e=t/390+n*.37+(front?.18:0),sd=(e|0)*31+n*17+(front?5:0),life=e%1;if(rn_(sd)<.2||life>.75)continue;const a=rn_(sd+1)*6.2832,out=!front&&!n,x=X+Math.cos(a)*(out?7:15)*B,y=Y-(25+Math.sin(a)*20)*B,x1=out?X+(rn_(sd+2)*2-1)*38*B:x+(rn_(sd+2)-.5)*30*B,y1=out?Y-(58+rn_(sd+3)*18)*B:y+(rn_(sd+3)-.5)*34*B;jag(zig(x,y,x1,y1,out?8:5,8*B,sd+T*7),c,(out?1.150:.85)*B,A*u*(1-life/.75))}
   g.globalAlpha=A};
