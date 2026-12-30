@@ -30,7 +30,7 @@ function moves(m){const c=cls(m),L=[],t=TRG[m.cls],K=KING[m.name],add=o=>L.push(
   return L.map((o,i)=>({...o,i}))}
 /* two squads for the yard */
 let no=0;const copy=(m,slot,o={})=>({...m,id:"y"+ ++no,slot,hp:m.max,au:0,plan:[],ms:(m.ms||[]).slice(),hone:(m.hone||[]).slice(),fx:{...m.fx},gear:{...m.gear},art:undefined,...o}),
-  extra=(c,n,slot,b)=>{const q=man(c,n,slot,b);q.id="y"+ ++no;q.lv=5;q.ms=[];return q};
+  extra=(c,n,slot,b)=>{const q=man(c,n,slot,b);q.id="y"+ ++no;q.slot=slot;q.lv=5;q.ms=[];return q};
 const squads=(m,v)=>{const a=copy(m,(ROWS>>1)-1),pal=(v.near?["doran","isla"]:["mira","guard","doran"]).filter(c=>c!==m.cls).slice(0,2),at={x:S.units?.[0]?.x||0,y:S.units?.[0]?.y||0},h=(ROWS>>1)-1;v.mod?.(a);a.hp=a.max;if(v.au)a.au=92;if(v.plan)a.plan=v.plan;
   const A={id:"yA",name:m.name,m:[a,...pal.map((c,i)=>extra(c,{mira:"Mira",guard:"Cade",doran:"Doran",isla:"Isla"}[c],v.near||v.grim?(i?h+1:h-1):ROWS+(i?h+3:h-3),[v.near?20:30,v.grim===2?1:4,4,2,v.near?1:6]))],tac:"press",pot:0,...at},
     F={id:"yD",foe:true,name:"Soldiers",m:[h,h-2,h+2,ROWS+h].map(s=>extra("soldier","Soldier",s,[90,6,6,Math.max(1,a.spd-2),4])),tac:"press",pot:0,...at};for(const q of F.m)q.foe=true;
