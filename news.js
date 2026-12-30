@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"5.1.1",d:"30 December 2026",t:"Sharper sword slashes",l:["Sword swings have a bright edge, speed streaks and a tail that follows the blade","Each element shows in the cut: ice splinters, lightning forks, thorns and dark tatters","Cuts throw off slivers and end in a glint","Team crossing blows repainted"]},
 {v:"5.1.0",d:"30 December 2026",t:"Skill effects repainted",l:["Over 40 skill pictures repainted as pixel art to match the heroes: skulls, bones, crows, bells, ghosts, water, slime, trees, clocks, lanterns and more","Frost and venom breath are now real streams, with ice and drops flying in them","Red moon, dark pools, traps, knives, feathers and ice shards repainted for the heroes","Skills move and hit exactly as before"]},
   {v:"5.0.2",d:"30 December 2026",t:"Real fire",l:["Every fire effect is repainted: bursts, pillars, burning ground, slashes, fireballs and dragon breath now look like flames.","Orrun's giant fists are now carved out of dark stone."]},
   {v:"5.0.1",d:"30 December 2026",t:"Mirror Petals",l:["Celeste's Mirror Petals is all new: a glass flower opens around the enemy, her reflections cross through it from petal to petal, and she lands with her back turned as it breaks."]},
