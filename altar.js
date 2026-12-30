@@ -42,7 +42,7 @@ const Altar=(()=>{const K=Scenery.kit,D=document.createElement("dialog");D.id="a
     for(let i=0;i<10;i++){const u=(t*.05+i*.1)%1;g.globalAlpha=Math.sin(u*3.14)*.5;K.oval(g,"#ffe2b0",(i*61+Math.sin(t*.4+i)*12)%W,200-u*190,.9,.9)}g.globalAlpha=1}
   // a soft shaft of light, no brighter than a window
   const B_=(x,i)=>{const q=g.createLinearGradient(x-44,0,x+44,0);q.addColorStop(0,rgba(i,60,0));q.addColorStop(.5,rgba(i,72,.8));q.addColorStop(1,rgba(i,60,0));g.fillStyle=q;g.fillRect(x-44,0,88,190)};
-  const gift=w=>`${w.sk?`<span><strong>${w.sk.n}</strong> ${mtell({sk:w.sk})}</span>`:""}<span><strong>${w.f[0]}</strong> ${mtell({f:w.f[1]})}</span>`;
+  const aim_={one:"One",row:"Column",lane:"Lane",all:"All",pals:"Squad",foes:"All foes"},line=k=>`<span class="alsk">${ic("special")}<strong>${k.n}</strong> <i>${aim_[k.area]}${k.pw?` ${Math.round(k.pw*100)}%`:""}</i></span>`,gift=w=>`${[...(w.kit?.sk||[]),...(w.sk?[w.sk]:[])].map(line).join("")}<span><strong>${w.f[0]}</strong> ${mtell({f:w.f[1]})}</span>`;
   function mark(){D.querySelectorAll("[data-side]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.side===sel));D.querySelector("#algo span").textContent=`Become ${/^[AEIOU]/.test(ADV[m.cls][sel].c)?"an":"a"} ${ADV[m.cls][sel].c}`}
   let done_=null,back_=null;
   function open(who,o={}){m=who;sel=o.sel??0;to=null;done_=o.pick;back_=o.back;born=performance.now();const L=ADV[m.cls];
