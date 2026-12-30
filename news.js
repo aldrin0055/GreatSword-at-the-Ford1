@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"5.11.3",d:"30 December 2026",t:"Cade, Bastion",l:["Cade has his own painting as a Bastion: silver and gold armour and a tower shield as tall as his chest","Sylv: her silver bow is cleaner"]},
 {v:"5.11.2",d:"30 December 2026",t:"A new Tao",l:["Tao has a whole new painting: purple training clothes, a blue headband and 36 new poses"]},
 {v:"5.11.1",d:"30 December 2026",t:"Sylv's two classes",l:["Sylv has her own paintings as a Moonshot, with a tall silver bow, and as a Rainbringer, with a short teal bow","Practice moves: every soldier now stands inside the picture"]},
 {v:"5.11.0",d:"30 December 2026",t:"New class, new weapon",l:["Every upgraded class now takes up its own weapon, with a small bonus of its own","Eight of them change to another kind of weapon, and so beat other enemies: Sentinel, Sun warden, Long watch, Bouncer, Night rider, Road warden, Morning star and Aerie guard","The weapon a hero wears is remade to fit the new class, with the same grade and upgrades","The altar and the character page show the new weapon","Ysra has been painted anew"]},
