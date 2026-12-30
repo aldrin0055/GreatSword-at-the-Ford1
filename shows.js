@@ -6,6 +6,20 @@
 const SHOWS=(()=>{
 const rnd=(a,b)=>a+Math.random()*(b-a),PI=Math.PI;
 /* pieces several scenes share */
+/* Celeste's looking-glass flower. Five tall petals stand behind somebody and two lie in front; each is one piece of glass.
+   grow and open from 0 to 1, lit[i]: when petal i last caught the light, crack from 0 to 1, burst() breaks it all */
+const PETAL_={},petalPic=n=>PETAL_[n]??=(()=>{const c=document.createElement("canvas");c.width=132;c.height=252;const g=c.getContext("2d"),shape=(m=0)=>{g.beginPath();g.moveTo(66,248-m);g.bezierCurveTo(26-m*-.6,206,8+m,150,14+m,96);g.bezierCurveTo(18+m,50,46,24+m,66,6+m*1.6);g.bezierCurveTo(86,24+m,114-m,50,118-m,96);g.bezierCurveTo(124-m,150,106-m*.6,206,66,248-m)};
+  shape();g.fillStyle="#3c1c50";g.fill();shape(5);g.fillStyle="#fff";g.fill();shape(9);g.fillStyle="#e87cb0";g.fill();shape(13);const G=g.createLinearGradient(10,20,120,240);for(const[k,q]of[[0,"#f4fbff"],[.3,"#b4d8f4"],[.52,"#8ca4e0"],[.74,"#c890d8"],[1,"#ff9cc8"]])G.addColorStop(k,q);g.fillStyle=G;g.fill();g.save();shape(13);g.clip();
+  g.fillStyle="rgba(255,255,255,.62)";for(const[x,w]of[[-24,26],[14,9],[74,15]]){g.beginPath();g.moveTo(x,252);g.lineTo(x+w,252);g.lineTo(x+w+96,0);g.lineTo(x+96,0);g.fill()}g.strokeStyle="rgba(120,60,140,.4)";g.lineWidth=2.5;g.beginPath();g.moveTo(66,240);g.quadraticCurveTo(60,150,66,40);g.stroke();
+  if(n){g.lineJoin="miter";const L=[[66,118,20,60],[66,118,112,82],[66,118,30,168],[66,118,98,186],[66,118,70,30],[44,88,14,104],[90,100,96,48],[48,142,62,210],[82,152,116,140]].slice(0,n*3);for(const[w,k]of[[6,"#6c3c88"],[2.6,"#fff"]]){g.strokeStyle=k;g.lineWidth=w;for(const[x,y,X,Y]of L){g.beginPath();g.moveTo(x,y);g.lineTo((x+X)/2+(Y-y)*.12,(y+Y)/2-(X-x)*.12);g.lineTo(X,Y);g.stroke()}}}g.restore();return c})();
+const glass=(K,t,ms)=>{for(const n of[0,1,2,3])petalPic(n);const F={grow:0,open:.1,crack:0,lit:{},done:0},X=t.x,Y=t.y+5,A=i=>Math.abs(i)<3?i*.5:Math.sign(i)*1.36,len=i=>[104,98,86,50][Math.abs(i)],root=i=>[X+i*7*F.open,Y+(Math.abs(i)>2?3:0)];
+  F.at=(i,d)=>{const a=A(i)*F.open,[x,y]=root(i);return[x+Math.sin(a)*d,y-Math.cos(a)*d]};
+  const draw=L=>(k,g,now)=>{if(F.done||F.grow<=.02)return;const out=Math.min(1,(1-k)*8);for(const i of L){const a=A(i)*F.open+Math.sin(now*.0021+i)*.014,[x,y]=root(i),h=len(i)*Math.min(1,F.grow*1.15-Math.abs(i)*.05),w=h*.5*(.6+.4*Math.min(1,F.open)),lit=Math.max(0,1-(now-(F.lit[i]??-1e9))/260),c=petalPic(Math.min(3,Math.ceil(F.crack*3-(Math.abs(i)%2)*.5)));if(h<4)continue;g.save();g.translate(x,y);g.rotate(a);g.imageSmoothingEnabled=true;g.globalAlpha=out*(Math.abs(i)>2?.9:.84);g.drawImage(c,-w/2,-h,w,h);
+    // the light walks over the glass
+    if(lit>0){g.globalCompositeOperation="lighter";g.globalAlpha=lit*.55*out;g.drawImage(c,-w/2,-h,w,h);g.globalCompositeOperation="source-over"}g.restore()}g.globalAlpha=1},B=[X-120,Y-124,X+120,Y+16];
+  K.fx(ms,draw([-2,2,-1,1,0]),B,0,false,true);K.fx(ms,draw([-3,3]),B,0,true);
+  F.burst=()=>{const D=[];for(const i of[-3,-2,-1,0,1,2,3])for(let j=0;j<7;j++){const[x,y]=F.at(i,len(i)*(.2+j*.12)),a=Math.atan2(y-(Y-34),x-X)+(Math.random()-.5)*.7;D.push([x,y,Math.cos(a)*(38+Math.random()*78),Math.sin(a)*(26+Math.random()*52)-26,4+Math.random()*6,Math.random()*6.3,(Math.random()-.5)*13,j%4])}const C=["#f4fbff","#a8d0f4","#ff9cc8","#d4a4e8"];
+    K.fx(1050,(k,g)=>{const e=1-(1-k)**2.4;for(const[x,y,dx,dy,r,a,sp,n]of D){const q=Math.abs(Math.cos(a+sp*k)),z=r*(1-k*.45);g.save();g.globalAlpha=k>.6?(1-k)/.4:1;g.translate(x+dx*e,y+dy*e+k*k*62);g.rotate(a+sp*k*.6);g.scale(.3+.7*q,1);g.beginPath();g.moveTo(0,-z*1.5);g.lineTo(z*.8,z*.3);g.lineTo(-z*.5,z);g.closePath();g.fillStyle="#54286c";g.lineWidth=2.4;g.strokeStyle="#54286c";g.stroke();g.fillStyle=q>.86?"#fff":C[n];g.fill();g.restore()}},[X-170,Y-170,X+170,Y+70],0,true)};return F};
 const many=K=>K.T.length>1?1:3;                       // several enemies: one clean blow each. One enemy: a flurry
 const rush=async(K,t,d,ms=170,pose=13)=>{K.P(pose);const x=t.x+K.s*d,n=5,X=K.v.x,Y=K.v.y;K.S("dodge",{rate:.8});for(let i=1;i<n;i++)K.ghost(pose,X+(x-X)*i/n,Y+(t.y+1-Y)*i/n,{at:ms*i/n*.8,a:.38});await K.to(x,t.y+1,ms,.7)};
 const appear=K=>{K.v.al=1};
@@ -189,10 +203,21 @@ celeste:{
   // step, turn, step: a pin through each of them on the beat
   async special1(K){const{T,s}=K;K.P(33);await K.w(200);for(const[i,t]of T.entries()){const side=i%2?-1:1;K.P(20);K.spin(1,200);K.petals(K.v.x,K.v.y-10,"#ffd0e8",7);await K.to(t.x+s*44,t.y+side*7,200);const n=many(K);for(let j=0;j<n;j++){K.P(j%2?29:6);K.beam(K.v.x-s*8,K.v.y-24,t.x-s*32,t.y-24+j*4,6,240);K.S("lance",{rate:1.3+i*.1,every:0});if(n>1)K.hit(t,j,n+1);else K.touch(t);await K.w(115)}K.P(13);await K.to(t.x-s*30,t.y+1,110,.7)}
     K.face(K.v.x-s*40);K.P(24);await K.w(260);K.P(34);K.dim(.5);for(const t of T){const L=[0,.63,1.26,1.88,2.51].map((a,i)=>[t.x+Math.cos(i*2.5)*5,t.y-24+Math.sin(i*2.5)*5,a+.3,58-i*3]);K.web(L,820,470)}K.S("charge",{rate:1.7,vol:.6});await K.w(440);for(const t of T){K.star(t.x,t.y-24,26);K.petals(t.x,t.y-18,"#ffd0e8",10)}K.S("holy",{rate:1.3});await K.w(60);for(const t of T)K.finish(t);await K.w(420)},
-  // the mirror has four of her in it, and every one of them is holding a sword
-  async special(K){const t=K.T[0],s=K.s;await K.run(t,60);K.P(24);K.S("ice",{rate:1.3,vol:.6});const Z=[[-58,-13],[58,-13],[-66,11],[66,11]];for(const[i,[x,y]]of Z.entries()){K.shard(t.x+x,t.y+y-24,i*70);K.ghost(5,t.x+x,t.y+y,{flip:x<0,a:.6,ms:900,at:i*70,hold:1})}await K.w(620);
-    for(let r=0;r<3;r++){for(const[x,y]of Z){K.ghost(r%2?29:6,t.x+x*.62,t.y+y*.6,{flip:x<0,a:.75,ms:250});K.beam(t.x+x,t.y+y-24,t.x-x*.5,t.y-y*.4-24,4,220)}K.S("lance",{rate:1.2+r*.15,every:0});K.hit(t,r,4);await K.w(165)}
-    K.P(13);K.trail(K.v.x,K.v.y-22,t.x-s*46,t.y-22,8,320);await K.to(t.x-s*46,t.y+1,130,.6);K.P(23);await K.w(280);K.petals(t.x,t.y-18,"#ff9ac4",30);K.finish(t);await K.w(400)}},
+  // a flower of looking-glass grows shut around somebody and opens. She steps into one petal, and every petal has her in it;
+  // they cross the middle one after another. She comes out of the top, lands with her back turned, and the flower breaks
+  async special(K){const t=K.T[0],{s,v}=K,all=(i,n)=>{for(const q of K.T)K.hit(q,i,n)},F=glass(K,t,7500);K.el("petal");
+    K.look([v,t]);K.dim(.46);K.P(33);K.S("magic",{rate:1.25});K.petals(v.x-s*18,v.y-16,"#ffd0e8",12);
+    await K.ease(k=>F.grow=1-(1-k)**3,430);K.P(5);await K.w(150);K.S("ice",{rate:1.15,vol:.7});K.look([t],1.24);K.P(8);
+    const swing=k=>{const c=2.1;return 1+(c+1)*(k-1)**3+c*(k-1)**2},open=K.ease(k=>F.open=.1+.9*swing(k),470);await K.w(90);K.petals(t.x,t.y-30,"#ffb4d4",26);K.star(t.x,t.y-96,18);await open;
+    for(const[n,i]of[1,-1,2,-2].entries()){const[x,y]=F.at(i,50);F.lit[i]=K.now_();K.ghost(i%2?8:19,x,y+25,{flip:x<t.x,a:.62,ms:760-n*70,hold:1,at:n*70,back:1})}K.S("stars",{rate:1.3,vol:.7});await K.w(330);
+    K.P(12);await K.w(110);K.P(13);K.S("dodge",{rate:1.3});const[ix,iy]=F.at(s,46);K.dash(ix,t.y,170,13);await K.to(ix,t.y,170,.7);v.al=0;F.lit[s]=K.now_();K.star(ix,iy,22);await K.w(190);
+    // through the middle, petal to petal
+    const W=[[2,-2,29],[-1,1,22],[-2,1,13],[2,-1,20],[0,3,17]];for(const[r,[a_,b_,n]]of W.entries()){const a=F.at(a_*s,58),b=b_===3?[t.x-s*30,t.y-4]:F.at(b_*s,58),f=b[0]>a[0],ms=r<2?170:125;F.lit[a_*s]=K.now_();for(let q=0;q<6;q++){const k=q/5;K.ghost(n,a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k+24,{flip:f,a:.3+.13*q,ms:190,at:k*ms*.7})}
+      K.S("lance",{rate:1.15+r*.1,every:0});await K.w(ms*.45);K.trail(a[0],a[1],b[0],b[1],7,250);K.beam(a[0],a[1],b[0],b[1],4,210);K.petals(t.x,t.y-26,"#ff9ac4",6);all(r,7);if(b_!==3)F.lit[b_*s]=K.now_();F.crack=(r+1)/W.length;K.S("block",{rate:1.8+r*.08,vol:.35,every:0});await K.w(ms*.8)}
+    // out of the top
+    await K.w(130);K.at(t.x+s*4,t.y+1);K.face(t.x-s*40);K.up(K.roof(v,104));v.al=1;K.P(28);K.S("wings",{rate:1.4,vol:.6});K.star(v.x,v.y-v.lift-40,24);K.look([t],1.16);await K.w(230);K.P(17);K.trail(v.x,v.y-120,t.x-s*30,t.y-8,10,330);const down=K.fall(190);await Promise.all([down,K.to(t.x-s*46,t.y+1,190,1)]);all(5,7);K.S("force",{rate:1.25});K.P(18);await K.w(260);
+    // one breath, and then all of it at once
+    K.P(24);await K.w(300);K.P(23);F.done=K.now_();K.S("crit",{rate:1.15});K.S("ice",{rate:.8});for(const[a,l]of[[-.62,62],[.55,58],[1.5,54]])K.cut(t.x,t.y-26,a,l,420);F.burst();K.petals(t.x,t.y-24,"#ff9ac4",34);K.petals(t.x,t.y-44,"#ffe4f0",22);K.star(t.x,t.y-26,34);for(const q of K.T)K.finish(q);await K.w(620)}},
 juno:{
   // she counts the angles, winks, and fires at a wall that isn't there
   async special(K){const{T,s}=K;K.P(23);await K.w(200);K.P(5);await K.w(180);K.P(6);K.S("gun");K.S("force",{rate:1.6,vol:.5});let x=K.v.x-s*22,y=K.v.y-25;const P=[];for(const[i,t]of T.entries()){P.push([t.x,t.y-24,t],[t.x-s*24+rnd(-8,8),i%2?t.y-4:t.y-92])}if(T.length<2){P.push([T[0].x,T[0].y-24,T[0]],[T[0].x+s*40,T[0].y-80],[T[0].x,T[0].y-24,T[0]])}
