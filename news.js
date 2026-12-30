@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"5.11.5",d:"30 December 2026",t:"Tao, Still river",l:["Tao has his own painting as a Still river: dark leather, a spiked shoulder plate and a curved blade on each arm","His weapon in this class is now called Arm blades"]},
 {v:"5.11.4",d:"30 December 2026",t:"Cade and Tao upgraded",l:["Cade has his own painting as a Sentinel: silver plate, a teal cape, a spear and a round shield","Tao has his own painting as a Thunder palm: an open yellow jacket and bronze rings on both arms","Every hero keeps the same portrait in every class","The shield knight look now belongs to Cade alone"]},
 {v:"5.11.3",d:"30 December 2026",t:"Cade, Bastion",l:["Cade has his own painting as a Bastion: silver and gold armour and a tower shield as tall as his chest","Sylv: her silver bow is cleaner"]},
 {v:"5.11.2",d:"30 December 2026",t:"A new Tao",l:["Tao has a whole new painting: purple training clothes, a blue headband and 36 new poses"]},
