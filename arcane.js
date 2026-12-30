@@ -57,6 +57,7 @@ const tip=(k,n)=>(BLADES[k]||BLADES[k.replace(/_a\d$/,"")])?.[n]||[-10,-30,-24,-
 // a sword made of nothing but its element
 function sword(g,el,x,y,a,z){const P=PAL[el],c=Math.cos(a),s=Math.sin(a),l=30*z;if(z<.05)return;steel(g,el,x-c*l*.2,y-s*l*.2,x+c*l*.8,y+s*l*.8);const hx=x-c*l*.24,hy=y-s*l*.24;g.lineCap="round";for(const[w,q]of[[4.4,P[2]],[2,P[0]]]){g.strokeStyle=q;g.lineWidth=w*z;g.beginPath();g.moveTo(hx-s*6*z,hy+c*6*z);g.lineTo(hx+s*6*z,hy-c*6*z);g.moveTo(hx,hy);g.lineTo(hx-c*9*z,hy-s*9*z);g.stroke()}}
 function ball(g,el,x,y,r){if(r<.4)return;const P=PAL[el]||PAL.star,t=now(),A=g.globalAlpha,R=r*(1+Math.sin(t*.011+x*.1)*.06);g.globalAlpha=A*.28;blob(g,P[2],x,y,R*1.9);g.globalAlpha=A*.5;blob(g,P[1],x,y,R*1.4);g.globalAlpha=A;
+  if(el==="fire"&&R>3&&window.Brush_){Brush_.fireball(g,x,y,R*1.15,1.5708,t);return}
   if(el==="fire")for(let i=0;i<5;i++)flame(g,x+(i-2)*R*.42,y-R*.2,R*(1.5+rn(i)*.6+Math.sin(t*.018+i*2)*.25),R*.34,i%2?P[2]:P[1]);
   if(el==="ice")for(let i=0;i<6;i++){const a=t*.0012+i*PI2/6,c=Math.cos(a),s=Math.sin(a);poly(g,i%2?P[1]:"#fff",[[x+c*R*1.9,y+s*R*1.9],[x-s*R*.42,y+c*R*.42],[x+s*R*.42,y-c*R*.42]])}
   if(R>8&&window.Brush_)Brush_.put(g,Brush_.get(el,"star_",0),x,y,R*1.05/36,R*1.05/36,Math.sin(t*.0012)*.4);else{blob(g,el==="shade"?"#2a1048":P[2],x,y,R*1.08);blob(g,P[1],x,y,R*.86);blob(g,P[0],x-R*.18,y-R*.22,R*.5);}
