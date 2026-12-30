@@ -34,10 +34,10 @@ const freeze=n=>{const k=(n+.5)/8,grow=[.42,.94,1.06,1,1,1,0,0][n],G=[],D=[];
   const g=pile(G),fr=frost([30,46,52,54,54,54,52,46][n],4,k),crack=n===5?near([[-9,46,2,20,.5,.4],[2,20,-7,-4,.4,.4],[2,20,17,2,.4,.2],[14,46,24,22,.5,.3],[-20,46,-30,26,.5,.3],[-7,-4,3,-24,.4,.2]]):null;
   return(x,y)=>{for(const d of D){const v=d(x,y);if(v>=0)return v}const v=g(x,y);if(v>=0)return n===0&&v?max(4,v):crack&&crack(x,y)>-.2?0:v;return fr(x,y)}};
 /* a swung blade of either: a razor edge with streaks behind it; from the edge fly forks, or crystals grow out along it */
-const blade=(el,n,grow)=>{const k=n/6,go=min(1,(n+1)/3),wear=max(0,(k-.3)/.7),tail=wear**1.25*.8,ice=el==="ice"||!!grow,G=[],S=[],at=q=>{const a=(tail+(1-tail)*q)*go*3.5-2.45;return[cos(a),sin(a),a]};
+const blade=(el,n,grow,tone=v=>v)=>{const k=n/6,go=min(1,(n+1)/3),wear=max(0,(k-.3)/.7),tail=wear**1.25*.8,ice=el==="ice"||!!grow,G=[],S=[],at=q=>{const a=(tail+(1-tail)*q)*go*3.5-2.45;return[cos(a),sin(a),a]};
   for(let i=0;i<(ice?11:7);i++){const q=(i+.5+hash(i,3)*.5)/(ice?11.5:7.5),[c,s,a]=at(q),e=sin(min(1,q*1.05)*PI)**.6*(1-wear*.6);if(grow)G.push(grow(c*61,s*61*.62,e,Math.atan2(s*.62+c*.7,c-s*1.15),i,n));else if(ice)G.push(gem(c*59,s*59*.62,(7+hash(i,5)*9)*e+.5,2.7*e+.4,Math.atan2(c-s*1.15,-(s*.62+c*.7)),i));else{const b=a+.95-hash(i,n)*.5,L=(13+hash(i,n+4)*13)*e,x=c*60,y=s*60*.62;lay(S,way(x,y,x+cos(b)*L,y+sin(b)*L*.7,L*.26,n*13+i,3),1.6*e,0,i)}}
   const f=ice?pile(G):near(S);return paint(el,140,92,(x,y)=>{const Y=y/.62,a=Math.atan2(Y,x),s=(a+2.45)/3.5,r=hyp(x,Y)/63,v=f(x,y),o=ice?v:lit(v);if(o>=0&&r>.9)return o;if(s<0||s>1||s>go)return-1;const q=(s/go-tail)/(1-tail);if(q<0||r>1)return-1;
-    const th=.56*min(1,q**.95*1.3)*min(1,(1-q)*5.5)**.6*(1-wear*.55)+.02,d=(1-r)/th;if(d>1)return-1;const st=vn(r*34+3,a*1.1+n*.23)*.72+vn(r*71,a*2.3)*.28,hold=-.04+d*.5+(1-q)*.22+wear*.3;if(d>.17&&st<hold)return st>hold-.06?(d<.6?1:0):-1;if(d<.1)return 5;if(d<.19)return 4;const z=st*1.1+(q-.55)*.5-d*.62;return z>.62?4:z>.24?3:z>-.04?2:1})};
+    const th=.56*min(1,q**.95*1.3)*min(1,(1-q)*5.5)**.6*(1-wear*.55)+.02,d=(1-r)/th;if(d>1)return-1;const st=vn(r*34+3,a*1.1+n*.23)*.72+vn(r*71,a*2.3)*.28,hold=-.04+d*.5+(1-q)*.22+wear*.3;if(d>.17&&st<hold)return st>hold-.06?(d<.6?1:0):-1;if(d<.1)return 5;if(d<.19)return tone(4);const z=st*1.1+(q-.55)*.5-d*.62;return tone(z>.62?4:z>.24?3:z>-.04?2:1)})};
 /* ---- each picture they have of their own; everything else stays as it was */
 const own={bolt:{
   burst:[8,n=>paint("bolt",130,130,strike(n))],
@@ -85,4 +85,4 @@ const dress=Relief.dress;Relief.dress=(K,el_)=>{dress(K,el_);const box=(x,y,r)=>
 /* falling snow: painted flakes when near, a speck of light when far. X,Y where it is, z how near, r its own turn */
 const snow=(g,X,Y,z,r=0)=>{if(z<.62){g.fillStyle="#dcecfa";g.fillRect(X,Y,1.5,1.5);return}const i=z>1.05?(r*7|0)%3:3;B.put(g,B.get("ice","flake",i),X,Y,.5+z*.42,undefined,i<3?r:0)};
 B.extra.push(E=>E.includes("ice")?[["ice","dart",0],["ice","lance",0],...[0,1,2,3].map(n=>["ice","flake",n])]:[]);
-window.Storm={arc,snow,blade,pile}})();
+window.Storm={arc,snow,blade,pile,near}})();

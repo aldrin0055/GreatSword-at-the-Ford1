@@ -9,7 +9,9 @@ const leaf=(X,Y,z,a,f,i=0)=>{const c=cos(a),s=sin(a),w=z*(.44+hash(i,3)*.12)*f,b
   if(d<.7)return v<0&&u>-.3?3:0;if(abs(v)<.42&&u<.72&&f>.35)return 1;if(z>8&&abs(((u*3.4+abs(v)/z*2.4)%1+1)%1-.5)<.1)return v<0?3:2;return v<0?(d<W*.42&&u>-.2?5:4):d<W*.4?2:3}}};
 const petal=(X,Y,z,a,f,i=0)=>{const c=cos(a),s=sin(a),w=z*(.62+hash(i,3)*.12)*f,R=z+2;return{x0:X-R,x1:X+R,y0:Y-R,y1:Y+R,f:(x,y)=>{const dx=x-X,dy=y-Y,u=(dx*c+dy*s)/z,v=dy*c-dx*s;if(u<-1||u>1)return-1;const q=(u+1)/2,W=w*(q<.68?sin(q/.68*PI/2)**1.25:Math.sqrt(max(0,1-((q-.68)/.32)**2))),n=(1-abs(v)/(w*.34+.01))*.3;if(u>1-n)return-1;const d=W-abs(v);if(d<0)return-1;if(d<.6||u>.97-n)return v<0?2:1;
   const t=.3+q*.5-(v/w)*.24+(d<W*.3?.06:0);return q<.2?1:t>.86?5:t>.6?4:t>.38?3:2}}};
-const bit=(el,...a)=>(green(el)?leaf:petal)(...a);
+// whatever a whirlwind of something else carries: a small cut splinter
+const grain=(X,Y,z,a,f,i=0)=>{const c=cos(a),s=sin(a),w=z*.55*max(.4,f),R=z+1;return{x0:X-R,x1:X+R,y0:Y-R,y1:Y+R,f:(x,y)=>{const dx=x-X,dy=y-Y,v=(dy*c-dx*s)/w,m=1-abs((dx*c+dy*s)/z)-abs(v);return m<0?-1:m*w<.5?1:v<0?4:3}}};
+const bit=(el,...a)=>(green(el)?leaf:WIND.test(el)?petal:grain)(...a);
 /* the funnel. k: how grown (0-1) o: how much is left (1-0). n of N runs once round */
 const funnel=(el,n,N,k,o,{H=94,foot=48,fly=12}={})=>{const ph=n/N,h=H*k,cx=Y=>sin(Y*.045+ph*6.283)*(2+Y*.05),R=Y=>(6+Y*.3+max(0,Y-60)*.14)*(.55+.45*k)*(1+(1-o)*.5),F=[],K_=[];
   // what it has picked up goes round with it, small and dim behind, large and bright in front
@@ -47,13 +49,15 @@ const own=el=>({
 function bloom_(el,n){const k=(n+.5)/8,e=1-(1-k)**2.4,L=[],C=[];for(let j=0;j<3;j++)for(let i=0;i<6+j*2;i++){const N=6+j*2,go=max(0,k-.28)/.72,a=i/N*6.283+j*.5+k*.5+go*(1.5-j*.2),r=[6,13,21][j]*min(1,.45+e*.8)+go*(16+hash(i,j)*30),z=([8,11,13][j]*min(1,.5+e))*(1-go*.5);if(go>.75&&hash(i,j+7)<(go-.75)*2.4)continue;L.push([j,petal(cos(a)*r,14+sin(a)*r*.82-go*8+go*go*16,z,a+go*(1.3+hash(i,j+3)*2),go>.05?.45+.5*abs(sin(go*6+i)):.85,i+j*9)]);if(go>.05&&j&&i%2)C.push([r*.82,a-.95,.9,2.6*(1-go)+.4])}
   const f=pile(L.sort((a,b)=>b[0]-a[0]).map(q=>q[1])),R=n<4?6.4-n*.9:0;return paint(el,130,130,(x,y)=>{const d=hyp(x,y-14);if(d<R)return d<R*.55?5:6;const q=f(x,y);if(q>=0)return q;let v=-1;for(const c of C)v=max(v,comma(x,(y-14)/.82,...c));return v<=0?-1:v<.5?3:4})}
 const S={};for(const el of["leaf","petal","gale","bloom","fern"])S[el]=own(el);
+// a whirlwind is a whirlwind, whatever it is made of
+MAKE.twist=[8,(el,n)=>own(el).twist[1](n)];
 for(const p of new Set(Object.values(S).flatMap(o=>Object.keys(o)))){const old=MAKE[p],c=old[0];MAKE[p]=[el=>S[el]?.[p]?S[el][p][0]:typeof c==="function"?c(el):c,(el,n)=>S[el]?.[p]?S[el][p][1](n):old[1](el,n)]}
 B.extra.push(E=>E.filter(e=>WIND.test(e)).flatMap(e=>[...[0,1,2,3,4,5,6,7].map(n=>[e,"twist",n]),[e,"petal",0],[e,"petal",1]]));
-const dress=Relief.dress;Relief.dress=(K,el_)=>{dress(K,el_);const e=()=>WIND.test(el_())?el_():"leaf";
+const dress=Relief.dress;Relief.dress=(K,el_)=>{dress(K,el_);const e=()=>PAL[el_()]?el_():"leaf";
   // leaves are things, not light: laid straight on the field, without the glow that belongs to magic and would bleach them
   const fx0=K.fx;K.fx=(ms,f,b,at,solid,...r)=>fx0(ms,f,b,at,solid||WIND.test(el_()),...r);
   // the aim: a taut line of light with a glint running along it to the mark, and a small star where it will land
   K.thread=(x0,y0,x1,y1,ms)=>{const el=el_(),p=PAL[el]||PAL.steel||PAL.force;fx0(ms,(k,g,t)=>{const u=min(1,k*3.2),o=min(1,(1-k)*7),X=x0+(x1-x0)*u,Y=y0+(y1-y0)*u,L=hyp(X-x0,Y-y0)||1,n=Math.ceil(L/2),nx=-(Y-y0)/L,ny=(X-x0)/L,run=(t*.0034)%1;for(let i=0;i<=n;i++){const q=i/n,w=sin(q*PI)*sin(t*.05+q*9)*(1-min(1,k*2.4))*2.2,near=max(0,1-abs(q-run)*7);g.globalAlpha=o*(.42+near*.58);g.fillStyle=p[near>.5?5:4];const z=near>.4?2:1.2;g.fillRect(x0+(X-x0)*q+nx*w-z/2,y0+(Y-y0)*q+ny*w-z/2,z,z)}if(u===1){g.globalAlpha=o;B.put(g,B.get(PAL[el]?el:"force","glint",[1,2,3,2][(t/85|0)%4]),x1,y1,.5+.1*sin(t*.02))}},[min(x0,x1)-24,min(y0,y1)-24,max(x0,x1)+24,max(y0,y1)+24],0,false)};
   // the whirlwind walks a little, leans, and throws leaves out at the top
-  K.twister=(x,y,h,ms)=>{const el=e(),z=h/96,D=Array.from({length:12},(_,i)=>[Math.random(),Math.random()*6.28,.6+Math.random()*.6,i&1]);K.S("gale",{rate:.7});K.fx(ms,(k,g,t)=>{const u=1-(1-min(1,k*4))**2,A=min(1,k*7,(1-k)*5),X=x+sin(t*.0042)*5;g.globalAlpha=A;B.put(g,B.get(el,"ring",1+(t/95|0)%3),X,y+2,.8*z);B.put(g,B.get(el,"twist",(t/52|0)%8),X,y-48*z*u+3,z*1.18,z*u);for(const[p,a,q,i]of D){const v=(t*.0011+p)%1,r=(10+v*46)*z;g.globalAlpha=A*min(1,v*5,(1-v)*4);B.put(g,B.get(el,"petal",i),X+cos(a+v*8)*r,y-h*(.1+v*.95)+sin(a+v*8)*r*.28,q,q*(.25+.75*abs(sin(t*.008+a))),a+t*.007)}},[x-h*.8-34,y-h*1.25-20,x+h*.8+34,y+34],0,true)}};
+  K.twister=(x,y,h,ms)=>{const el=e(),z=h/96,D=Array.from({length:12},(_,i)=>[Math.random(),Math.random()*6.28,.6+Math.random()*.6,i&1]);K.S("gale",{rate:.7});K.fx(ms,(k,g,t)=>{const u=1-(1-min(1,k*4))**2,A=min(1,k*7,(1-k)*5),X=x+sin(t*.0042)*5;g.globalAlpha=A;B.put(g,B.get(el,"ring",1+(t/95|0)%3),X,y+2,.8*z);B.put(g,B.get(el,"twist",(t/52|0)%8),X,y-48*z*u+3,z*1.18,z*u);for(const[p,a,q,i]of D){const v=(t*.0011+p)%1,r=(10+v*46)*z;g.globalAlpha=A*min(1,v*5,(1-v)*4);B.put(g,B.get(el,"petal",i),X+cos(a+v*8)*r,y-h*(.1+v*.95)+sin(a+v*8)*r*.28,q,q*(.25+.75*abs(sin(t*.008+a))),a+t*.007)}},[x-h*.8-34,y-h*1.25-20,x+h*.8+34,y+34],0,WIND.test(el))}};
 })();
