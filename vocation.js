@@ -35,7 +35,7 @@ ysra:[["ice","Snow Makes No Sound","combo",["Footprints, Then None","crossing",L
 odalys:[["steel","And Another Thing","combo3",["Grand Opening","calling",A,.80,{burn:1}],["Six Arguments","breaker",O,1.90,{stun:1}]],
         ["leaf","Sign Here for It","combo",["Issue of the Day","orbit",R,.95,{ward:1}],["Inventory","spiral",O,1.5,{haste:1}]]],
 brannic:[["quake","Bolt, Bar, Chain","combo",["Second Lock","surge",R,.9,{ward:2}],["Heavy Hinges","fall",O,1.55,{stun:1}],["Not Tonight",null,O,1.3,{push:1,chill:2}]],
-         ["bash","And Your Hat","combo2",["Who Is Next","circle",A,.68,{stun:1}],["The Alley Way","spiral",O,1.65,{burn:2}],["Mind the Step",null,O,1.5,{push:1,burn:1}]]],
+         ["bash","And Your Hat","combo2",["Pass It On","pound",A,.68,{stun:1}],["Strike a Light","flint",O,1.65,{burn:2}],["Mind the Step","step",O,1.5,{push:1,burn:1}]]],
 casimir:[["gilt","Hear Ye","combo2",["The Royal Road","surge",L,1.2,{burn:2}],["Red Wax, Gold Seal","sever",O,1.7,{stun:1}],["Summoned to Court",null,O,1.35,{pull:1,burn:1}]],
          ["shade","Left on the Doorstep","combo",["The Night Road","crossing",R,1,{chill:1}],["Black Seal","fall",O,1.6,{leech:5}],["Come Alone",null,O,1.3,{pull:1,chill:2}]]],
 sorrel:[["petal","Bow, and Blossom","combo2",["Hundred Blossoms","rain",A,.55,{breath:3}],["Heron's Return","orbit",R,.8,{haste:1,breath:2}]],
@@ -67,7 +67,7 @@ sylv:[{n:"Tall silver bow",f:{back:2}},{n:"Short teal bow",f:{hit:8}}],guard:[{n
 tao:[{n:"Bronze fists",f:{crit:6}},{n:"Arm blades",f:{dodge:5}}],corvin:[{n:"Jagged scythe",f:{pierce:1}},{n:"Lantern scythe",f:{hit:8}}],celeste:[{n:"Star rapier and shield",f:{first:2}},{n:"Rapier and dagger",f:{dodge:5}}],
 juno:[{n:"Long rifle",f:{back:2}},{n:"Pepper gun and sabre",f:{crit:6}}],hilda:[{w:"lance",n:"Sun spear and shield",f:{ward:1}},{n:"Two-handed hammer",f:{pierce:1}}],zeph:[{n:"Star sword",f:{crit:6}},{n:"Rune sword",f:{ward:1}}],
 hunter:[{n:"Crossbow and falcon",f:{pierce:1}},{n:"Living bow",f:{dodge:5}}],ysra:[{n:"Katana and short sword",f:{crit:6}},{n:"Chained sickles",f:{first:2}}],odalys:[{n:"Five hidden weapons",f:{crit:6}},{n:"Green baton",f:{ward:1}}],
-brannic:[{n:"Iron tonfa",f:{hide:1}},{w:"axe",n:"Iron club",f:{crit:6}}],casimir:[{n:"Banner glaive",f:{hit:8}},{w:"sword",n:"Black twin swords",f:{first:2}}],sorrel:[{n:"Blossom fans",f:{ward:1}},{n:"Steel fans",f:{pierce:1}}],
+brannic:[{n:"Iron tonfa",f:{hide:1}},{n:"Stone gauntlets",f:{crit:6}}],casimir:[{n:"Banner glaive",f:{hit:8}},{w:"sword",n:"Black twin swords",f:{first:2}}],sorrel:[{n:"Blossom fans",f:{ward:1}},{n:"Steel fans",f:{pierce:1}}],
 cleric:[{n:"Star staff",f:{dodge:5}},{n:"Fire staff",f:{ward:1}}],mage:[{n:"Scorched book",f:{pierce:1}},{n:"Silver book and pen",f:{hit:8}}],alden:[{n:"Tournament lance",f:{pierce:1}},{w:"sword",n:"Broad sword and shield",f:{hide:1}}],
 runa:[{n:"Ice axe",f:{crit:6}},{n:"Two hand axes",f:{hit:8}}],kesh:[{n:"Golden sabre",f:{crit:6}},{n:"Twin dark blades",f:{first:2}}],vesna:[{n:"Barbed lance",f:{pierce:1}},{n:"Trident",f:{hit:8}}],
 elowen:[{w:"axe",n:"Morning star",f:{crit:6}},{n:"Thin curved sword",f:{dodge:5}}],garrick:[{n:"War hammer",f:{pierce:1}},{w:"lance",n:"Spear and round shield",f:{ward:1}}],rafe:[{n:"Great steel claws",f:{crit:6}},{n:"Silver claws",f:{dodge:5}}]};
