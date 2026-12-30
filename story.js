@@ -2,7 +2,7 @@
 /* The campaign: five chapters, the talk before and after each, and the campfire between them where levels are spent. */
 const Campaign=(()=>{
 const NAMES=["The ford","Emberwood","Frostgate","The drowned marsh","Cinderpeak"],BOSS=["Varg","Gorrak","Varg","Ysolde","Orrun"],LAST=NAMES.length-1;
-const STAT=[["max","Health",3],["str","Strength",1],["skl","Skill",1],["spd","Speed",1],["def","Defence",1]];
+const STAT=[["max","Health",4],["str","Strength",1],["skl","Skill",1],["spd","Speed",1],["def","Defence",1]];
 /* who speaks: a painted face where there is one, the sprite otherwise. "" is the narrator */
 const CAST_={Orrun:{cls:"warden",name:"Orrun"},Ysolde:{cls:"shaman",name:"Ysolde"},Gorrak:{cls:"orcbrute",name:"Gorrak"}};
 const INTRO=[[
@@ -140,7 +140,7 @@ function beat(){if(auto||over||fight||quiet()||phase!=="own")return;const seen=S
 
 /* the campfire */
 const camp=$("camp"),fg=$("cfire").getContext("2d");let P={},Q={},pick=null,set_=null,cr=0;
-const crew=()=>[...army().flatMap(q=>q.m),...S.bench],left=m=>(m.pts||0)-STAT.reduce((n,[k])=>n+(P[m.id]?.[k]||0),0),cap=(m,k)=>{const b=(m.base||[m.max,m.str,m.skl,m.spd,m.def])[STAT.findIndex(s=>s[0]===k)];return b+worn(m,k)+(rankOf(m)?.b[k]||0)+(k==="max"?21:7)},now_=(m,k)=>m[k]+(P[m.id]?.[k]||0)*STAT.find(s=>s[0]===k)[2];
+const crew=()=>[...army().flatMap(q=>q.m),...S.bench],left=m=>(m.pts||0)-STAT.reduce((n,[k])=>n+(P[m.id]?.[k]||0),0),cap=(m,k)=>{const b=k==="max"&&m.base?hale(m.base[0]):(m.base||[m.max,m.str,m.skl,m.spd,m.def])[STAT.findIndex(s=>s[0]===k)];return b+worn(m,k)+(rankOf(m)?.b[k]||0)+(k==="max"?28:7)},now_=(m,k)=>m[k]+(P[m.id]?.[k]||0)*STAT.find(s=>s[0]===k)[2];
 const waits=(m,k)=>Q[m.id]?.[k]===undefined,stars=m=>due(m).filter(k=>waits(m,k)).length+(rankDue(m)&&Q[m.id]?.adv===undefined?1:0);
 const ranks=m=>{const L=ADV[m.cls];if(!L)return"";const open_=rankDue(m),got=open_?Q[m.id]?.adv:m.adv,lock=(m.lv||1)<RANK_AT;return`<section class="mile rank${lock?" lock":""}"><h4>${ic("rank")}Class upgrade<small>${lock?"Locked until level "+RANK_AT:open_?got===undefined?"Two shapes at the altar":"Can change until you march":"Chosen"}</small></h4><div>${L.map((w,i)=>`<button data-rank="${i}" aria-pressed="${got===i}" ${open_?"":"disabled"}><canvas width="176" height="176" data-way="${i}" aria-hidden="true"></canvas><b>${w.c}</b><span>${w.about}.</span><span><strong>${gains(w)}</strong></span>${w.sk?`<span><strong>${w.sk.n}</strong>: ${mtell({sk:w.sk}).replace(/^./,c=>c.toLowerCase())}</span>`:""}<span><strong>${w.f[0]}</strong>: ${mtell({f:w.f[1]}).replace(/^./,c=>c.toLowerCase())}</span></button>`).join("")}</div></section>`};
 const miles=m=>AT.map((l,k)=>{const d=duo(m,k);if(!d)return"";const open_=due(m).includes(k),got=open_?Q[m.id]?.[k]:m.ms?.[k],lock=(m.lv||1)<l;return`<section class="mile${lock?" lock":""}"><h4>${ic("special")}Level ${l}<small>${lock?"Locked":open_?got===undefined?"Pick one":"Can change until you march":"Learned"}</small></h4><div>${d.map((o,i)=>`<button data-mile="${k}" data-i="${i}" aria-pressed="${got===i}" ${open_?"":"disabled"}><b>${ic(o.sk?"special":"passive")}${o.n}</b><span>${o.sk?"New skill":"Passive"}. ${mtell(o)}</span></button>`).join("")}</div></section>`}).join("");
