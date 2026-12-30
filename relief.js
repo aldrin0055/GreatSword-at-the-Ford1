@@ -132,7 +132,7 @@ const grace=(add,G,v,kind,tone,behind=add)=>{const[e0,sign]=GIFT[kind]||GIFT.cal
     behind(T,k=>{const g=G(),u=up(k),h=1.02*u*b;g.globalAlpha=o(k)*.92;put(g,get("rise",(k*22|0)%8),X,Y+5-46*h,1.04*b,h);g.globalAlpha=1});
     add(T,k=>{const g=G(),u=up(k),h=.62*u*b;g.globalAlpha=o(k)*.42;put(g,get("rise",((k*22|0)+4)%8),X,Y+6-46*h,-1.12*b,h);D.forEach(([x,w,z,q],i)=>{const u=(k*1.25-w)/(1-w);if(u<=0||u>=1)return;g.globalAlpha=min(1,u*6,(1-u)*3);const y=H()-u*(46+i%4*7)*b;i%3?put(g,B.get("life","stroke",1),X+x*b,y,.12,.26,-PI/2):put(g,get("cross"),X+x*1.1*b,y,.24*z+.08)});g.globalAlpha=1});
     // the sign of it stays over the head
-    add(T,k=>{const g=G(),p=k<.13?k/.13*1.25:k<.2?1.25-(k-.13)*3.57:1,y=H()-(62+sin(k*12)*1.4+(k>.78?(k-.78)*50:0))*b;if(k<.3)put(g,B.at("life","glint",k*3.2),X,y,1.15*b);g.globalAlpha=min(1,(1-k)*5);put(g,get("cross"),X,y,.82*p*b);g.globalAlpha=1},40,true);return}
+    add(T,k=>{const g=G(),p=k<.13?k/.13*1.25:k<.2?1.25-(k-.13)*3.57:1,y=H()-(62+sin(k*12)*1.4+(k>.78?(k-.78)*50:0))*b;if(k<.3)put(g,B.at("life","glint",k*3.2),X,y,.85*b);g.globalAlpha=min(1,(1-k)*5);put(g,get("cross"),X,y,.58*p*b);g.globalAlpha=1},40,true);return}
   if(kind==="guard")behind(980,k=>{const g=G();for(let i=0;i<5;i++){const u=cl(k*5-i*.28),o=cl((1-k)*4),x=(i-2)*10.5*b,z=(1.05-abs(i-2)*.16)*b;if(!u)continue;g.globalAlpha=o;put(g,B.get("ward","spike",0),X+x,Y+4-(20*z*u),(i&1?-.42:.42)*z,.62*z*u)}g.globalAlpha=1},0,true);
   else if(flame)for(const far of[1,0])(far?behind:add)(1000,k=>{const g=G(),t=k*16;for(let i=0;i<7;i++){const a=i*.9;if(sin(a)<.25!==!!far)continue;const z=(.3+i%3*.07)*b*sin(min(1,k*1.15)*PI)**.6;if(z>.02)put(g,B.get("fire","flame",(t+i*5|0)%12),X+cos(a)*20*b,Y+sin(a)*6*b+2-30*z,i&1?-z:z,z)}},0,true);
   else if(bad)behind(1150,k=>{const g=G(),o=min(1,k*6,(1-k)*4);g.globalAlpha=o*.9;put(g,get("hole",(k*14|0)%6,"shade"),X,Y+2,.44*b,.4*b);for(let i=0;i<6;i++){const u=(k*1.7+i*.17)%1;g.globalAlpha=o*(1-u);put(g,B.at("shade","puff",u*.9),X+cos(i*2.4)*17*b,H()-46*b*(1-u)+4,.4*b)}g.globalAlpha=1},0,true);
@@ -143,8 +143,8 @@ const grace=(add,G,v,kind,tone,behind=add)=>{const[e0,sign]=GIFT[kind]||GIFT.cal
     else if(bad)put(g,B.get("shade","chip",i%3),X+x*b,H()-62*b+u*54*b,.75*z,undefined,1.57);
     else if(flame){put(g,B.get("fire","glint",1+(k*14+i|0)%3),X+x*b+sin(u*9+q)*4,y,.26*z);if(i&1)put(g,B.get("light","stroke",1),X+x*1.1*b,y-8,.13,.22,-PI/2)}
     else put(g,B.get(e,i&1?"glint":"stroke",i&1?1+(k*12+i|0)%3:1),X+x*b,y,i&1?.32*z:.14,i&1?.32*z:.24,i&1?0:-PI/2)});g.globalAlpha=1});
-  // the sign: it hangs a moment over the head, drops, and goes in
-  if(sign)add(640,k=>{const g=G(),u=k<.5?0:((k-.5)/.5)**2,p=k<.2?(k/.2)*1.18:k<.3?1.18-(k-.2)*1.8:1,z=(sign==="skull"?.25:sign==="g_haste"?.62:.62)*p*(1-u*.6)*b,y=H()-(64-37*u)*b;g.globalAlpha=min(1,(1-k)*7);if(k<.34)put(g,B.at(e,"glint",k*2.6),X,y,1.25*b);put(g,sign==="skull"?get("skull",0):get(sign,0),X,y,z);g.globalAlpha=1},60);
+  // the sign: small, over the head, and it stays up there until it fades
+  if(sign)add(1050,k=>{const g=G(),p=k<.12?k/.12*1.2:k<.18?1.2-(k-.12)*3.34:1,z=(sign==="skull"?.18:.45)*p*b,y=H()-(63+sin(k*10)*1.2+(k>.8?(k-.8)*40:0))*b;if(k<.26)put(g,B.at(e,"glint",k*3.6),X,y,.85*b);g.globalAlpha=min(1,(1-k)*6);put(g,sign==="skull"?get("skull",0):get(sign,0),X,y,z);g.globalAlpha=1},60);
   if(sign)add(330,k=>{const g=G();put(g,B.at(e==="ward"||e==="violet"||bad?e:flame?"fire":e,"hit",k),X,H()-27*b,.52*b,.52*b,-PI/2)},640)};
 /* the pieces of a hero's scene that were still plain shapes */
 const dress=(K,el_)=>{streams();const fx=(...a)=>K.fx(...a),E=()=>{const e=el_();return PAL[e]?e:"force"};
