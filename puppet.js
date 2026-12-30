@@ -90,6 +90,8 @@ const SPARE_={o:"0",p:"1",q:"2",r:"3",s:"5",t:"6",u:"9",v:"a",w:"i",x:"n",y:"n",
 const away=new Set,flown=()=>Object.values(R).find(r=>r.free);
 // the falcon alone: 45 gliding, 46 wings raised, 47 perched. d: 1 as painted, looking left
 const bird=(g,n,x,y,z=1,a=0,d=1)=>{const r=flown();if(!r)return;const b=r.sheet[n],k=z/r.k;g.save();g.translate(x,y);g.scale(d,1);g.rotate(a);g.scale(k,k);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(r.pic,b[0],b[1],b[2],b[3],-b[2]/2,-b[3]/2,b[2],b[3]);g.restore()};
+// one loose picture out of a painted set, drawn around its middle
+const piece=(g,art,n,x,y,z=1,a=0,d=1)=>{const r=R[art],b=r?.sheet?.[n];if(!b)return;const k=z/r.k;g.save();g.translate(x,y);g.scale(d,1);g.rotate(a);g.scale(k,k);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.drawImage(r.pic,b[0],b[1],b[2],b[3],-b[2]/2,-b[3]/2,b[2],b[3]);g.restore()};
 function posed(g,k,an,i,u,t,white,ask){const r=R[k],key=k.split("|")[0],Q=r.sq[key]||Object.values(r.sq)[0],one_=an[0]==="@",q=one_?have(r,an[2])+have(r,an[1]).repeat(5):Q[an]||Q.idle,N=q.length,F=r.pose[an]||r.pose.idle,loop=/^(idle|walk|run|tired)/.test(an),j=Math.min(i,F.length-1),A=F[j],B=F[j+1<F.length?j+1:loop?0:j],I=Math.min(i,N-1),n=parseInt(q[I],36),mv=(a,b)=>(a+(b-a)*(u||0))/10,e=r.fx;
   if(r.bst&&A[17]===0)return;const low=r.bst?P=>P[2]:P=>Math.min(P[9],P[16])-19,down=n===11,step=an==="run"||an==="walk",still=/^(idle|tired|guard)/.test(an);
   let x=step||still||down||one_?0:cl(mv(A[0],B[0])-r.pose.idle[0][0]/10,-26,26),y=step||still||down||one_?0:cl(mv(low(A),low(B)),0,70);if(y<1.2)y=0;if(ask)return[x,y];if(r.fly&&!/^(11|12|15|18|23)$/.test(n))y+=8+(still||step?Math.sin(t*2.3+beatOf(k)*6)*2:0);
@@ -229,4 +231,4 @@ function rider_(g,k,an,i,u,t,o={}){const r=R[k],F=r.pose[an]||r.pose.idle,loop=/
 // everything a fight needs, effects included: resolves when all of it is here, or after ms
 const ready=(L,ms=6000)=>new Promise(r=>{const t=performance.now(),f=()=>{let ok=true;for(const[k,n,D]of L){const I=has(k,n,D);if(!I||!spark(R[I]))ok=false}ok||performance.now()-t>ms?r(ok):setTimeout(f,50)};f()});
 const where=(k,an,i,u)=>R[k]?.sheet?posed(null,k,an,i,u,0,true,true)||[0,0]:[0,0];
-return{away,bird,flown,arm,where,ready,get weight(){return sizes()},add,has,draw,show,R,wait,tone,paint}})();
+return{piece,away,bird,flown,arm,where,ready,get weight(){return sizes()},add,has,draw,show,R,wait,tone,paint}})();
