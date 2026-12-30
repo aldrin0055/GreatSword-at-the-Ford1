@@ -142,7 +142,7 @@ const F={
  async orbit(K,el){const{T,s,v}=K,q=SHOT[el]||"dart",e=own(el),n=max(5,min(8,T.length+3)),L=[],c={r:0,a:0,on:1};open(K,el,[v,...T],.46);K.P(33);say(K,el,{rate:.8});for(let i=0;i<n;i++){const o=thing(K,e,q,{x:v.x,y:v.y-30,z:0,a:0,n:i%12},2600);o.f=t=>{if(!o.out){const w=t*.0052+i*2*PI/n;o.x=v.x+cos(w)*c.r;o.y=v.y-30+sin(w)*c.r*.42;o.z=(q==="crag"?.34:.62)*(c.r/46)*(1+sin(w)*.18);o.a=q==="flame"?0:w+PI/2;if(q==="flame")o.n=((t/60|0)+i*2)%12}};L.push(o)}
    await K.ease(k=>{c.r=46*k},380);K.gather(300);K.P(8);await K.w(330);K.P(22);K.S("force",{rate:1.1});K.look(T);await Promise.all(L.map(async(o,i)=>{await K.w(i*62);const t=T[i%T.length],x=o.x,y=o.y,h=(i%2?1:-1)*(22+i*5);o.out=1;o.tail=2;K.S("magic",{rate:1.1+i*.06,vol:.5,every:40});await K.ease(k=>{const X=x+(t.x-x)*k,Y=y+(t.y-H-y)*k+sin(k*PI)*h;if(q!=="flame")o.a=Math.atan2(Y-o.y,X-o.x);o.x=X;o.y=Y},230);o.z=0;K.spark(t.x,t.y-H,10);const m=Math.floor(n/T.length)+1;K.hit(t,min(m-1,Math.floor(i/T.length)),m+1)}));
    await K.w(170);K.P(7);await over(K,el,1.1);await K.w(420)}};
-for(const c in KIT)KIT[c].forEach((k,i)=>{const o=SHOWS[c+"_a"+i]??={};k.slice(3).forEach((l,j)=>{if(F[l[1]])o["v"+j]=K=>F[l[1]](K,k[0])})});
+for(const c in KIT)KIT[c].forEach((k,i)=>{const o=SHOWS[c+"_a"+i]??={};k.slice(3).forEach((l,j)=>{if(F[l[1]]&&!o["v"+j])o["v"+j]=K=>F[l[1]](K,k[0])})});
 // the pictures these scenes throw are painted before the fight
 B.extra.push(()=>Props.cast.flatMap(m=>{const k=KIT[m.cls]?.[m.adv];if(!k||!k.slice(3).some(l=>/calling|volley|mark|rain|orbit/.test(l[1])))return[];const q=SHOT[k[0]]||"dart";return Array.from({length:q==="flame"?12:q==="glass"?3:1},(_,n)=>[own(k[0]),q,n])}));
 window.KITSCENES=F})();
