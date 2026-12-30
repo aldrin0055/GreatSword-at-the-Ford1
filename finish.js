@@ -8,6 +8,9 @@ const step=async(K,t,d,ms,n=13)=>{K.P(n);K.S("dodge",{rate:.9});K.dash(t.x+K.s*d
 const violet=async K=>{const t=K.T[0],s=K.s,v=K.v;await back(K,16,120);K.P(21);K.dim(.6);K.kindle(v.x-26,v.y+3,v.x+26,v.y+3,900,1.4);K.S("flame",{rate:1.1});await K.w(330);const x0=v.x;K.P(22);K.dash(t.x-s*44,v.y,95,22);await K.to(t.x-s*44,v.y,95);for(const d of[-1,1])K.cut(t.x,t.y-H,d*.6,60,420);K.kindle(x0,v.y+2,t.x-s*30,v.y+2,900,1.3);K.S("fire",{rate:.7});K.pyre(t.x,t.y+3,128,900);K.quake(180);K.finish(t);K.P(7);await K.w(420)};
 // Iron marshal: one step, one heavy blow from above, and the ground burns as far as they fly
 const ember=async K=>{const t=K.T[0],s=K.s,v=K.v;await back(K,20,130);K.P(8);K.dim(.55);K.kindle(v.x-24,v.y+3,v.x+24,v.y+3,900,1.3);K.S("flame",{rate:.8});K.gather(300);await K.w(330);await step(K,t,34,95);K.P(22);K.S("great",{rate:.75});K.cut(t.x,t.y-H,1.15,72,420);K.crack(t.x,t.y,44);K.kindle(t.x-s*8,t.y+3,t.x-s*130,t.y+3,950,1.2);K.S("fire",{rate:.6});K.pyre(t.x,t.y+3,120,900);K.quake(170);K.finish(t);K.P(7);await K.w(420)};
+// Iron mantis: he folds, they swing at nothing, and he is standing behind them with both arms open
+const mantis=async K=>{const t=K.T[0],s=K.s,v=K.v;K.el("steel");K.P(9);K.S("block",{rate:1.5});K.dim(.55);await K.w(230);for(let i=0;i<4;i++){K.P([6,29,8,6][i]);K.cut(t.x,t.y-H,[.5,-.5,1.1,-.1][i],44,260);K.S("sword",{rate:1.1+i*.1,every:0});await K.w(28);K.hit(t,i,5);await K.w(48)}
+  K.P(13);K.dash(t.x-s*42,v.y,90,13);await K.to(t.x-s*42,v.y,90,.8);K.P(18);await K.w(240);K.P(22);K.S("great",{rate:1});for(const d of[-1,1])K.cut(t.x,t.y-H,d*.75,64,420);K.star(t.x,t.y-H,30);K.quake(200);K.finish(t);await K.w(400)};
 return{
 // the storm runs down his blade three times, then he lets go of all of it at once
 ren:["Storm Breaker",async K=>{if(K.v.m.adv===0)return violet(K);if(K.v.m.adv===1)return ember(K);const t=K.T[0];await back(K,16,120);K.P(21);K.dim(.6);K.S("charge",{rate:1.4});for(let i=0;i<3;i++){const[x,y]=K.tip();K.bolt(x+(i-1)*36,y-170,x,y,230,2.4+i*.6);K.S("thunder",{rate:1.5,vol:.35,every:0});await K.w(105)}
@@ -23,7 +26,7 @@ guard:["Slam the Gate",async K=>{const t=K.T[0];for(let i=0;i<2;i++){K.P(9);K.v.
 isla:["Nine Petals",async K=>{const t=K.T[0],y=K.v.y,x=K.v.x;K.v.al=0;K.smoke(x,y);K.S("dodge",{rate:1.3});for(let i=0;i<4;i++){const d=i%2?1:-1;K.ghost(i%2?20:6,t.x+d*26,y,{flip:d<0,at:i*62,ms:240,a:.8});}
   for(let i=0;i<3;i++){await K.w(75);K.cut(t.x,t.y-H,[.5,-.6,1.2][i],38,330);K.hit(t,i,4)}K.at(t.x+K.s*30,y);K.v.al=1;K.P(20);K.cut(t.x,t.y-H,.05,60,420);K.petals(t.x,t.y-H,"#ff9ac0",20);K.finish(t);await K.w(420)}],
 // the open hand, as big as a door
-tao:["Last Echo",async K=>{const t=K.T[0],s=K.s;K.el("ink");for(let i=0;i<3;i++){K.P([6,29,20][i]);K.knock(t.x+s*3,t.y-15-i*9,[0,-.6,.7][i],.6+i*.08);K.S("fist",{rate:.95+i*.12,every:0});await K.w(34);K.hit(t,i,4);await K.w(62)}
+tao:["Last Echo",async K=>{if(K.v.m.adv===1)return mantis(K);const t=K.T[0],s=K.s;K.el("ink");for(let i=0;i<3;i++){K.P([6,29,20][i]);K.knock(t.x+s*3,t.y-15-i*9,[0,-.6,.7][i],.6+i*.08);K.S("fist",{rate:.95+i*.12,every:0});await K.w(34);K.hit(t,i,4);await K.w(62)}
   K.P(21);K.dim(.55);K.gather(230);await K.w(230);K.P(22);K.answer(t.x,t.y,1,22);K.S("bell",{rate:1.2,vol:.4});await K.w(170);K.S("force",{rate:.7});K.quake(200);K.answer(t.x,t.y,4,22);K.finish(t);await K.w(480)}],
 // he comes apart into feathers, the moon turns red, and he is already falling out of it
 corvin:["Midnight Reaping",async K=>{const t=K.T[0],y=K.v.y,x=K.v.x,X=t.x+K.s*34;K.el("shade");K.dim(.7);K.redmoon(t.x+K.s*30,t.y-104,27,1150);K.pool(t.x,t.y+1,40,1000);K.S("bell",{rate:.6,vol:.5});K.P(12);K.feathers(x,y,12,34);await K.w(130);
