@@ -10,6 +10,7 @@ const TIPS=[
   ["fight","Before the fight","Press Best to set up your squad, or drag people yourself. Then press Fight.",'#acts [data-c="best"]',()=>game.fight&&!game.fight.busy&&!!Stage.prep],
   ["array","Formations","Three or more people standing in a shape get a bonus and one great attack a battle. With six people you can hold two shapes. Tap here to choose.",'#acts .arrb',()=>game.fight&&!game.fight.busy&&!!Stage.prep&&game.fight.h.m.filter(m=>m.hp>0).length>2],
   ["aura","Aura","The thin bar under a health bar is aura. It fills as people trade blows. When it is full it lights up, and everyone has their own gift: some heal, some get an action back, some hit harder. Look on their page to see it.","",()=>game.fight&&!game.fight.busy&&!!Stage.prep&&S.clashes>0],
+  ["guard","Guard","The pale bar above a health bar is guard. Hits wear it down, twice as fast with a weapon that beats theirs. Break it and they take more damage, and your squad may pounce with a team combo.","",()=>game.fight&&!game.fight.busy&&!!Stage.prep&&S.clashes>1],
   ["end","End your turn","Once your squads have acted, end the turn. The small number shows how many still can.","#play",()=>free()&&first()&&S.begun&&(S.clashes>0||game.ready().length<3)],
   ["tip","Not sure what to do?","The light bulb suggests a move for the chosen squad. Press it again to do it.","#tipb",()=>free()&&S.turn>=2],
   ["valor","Valor skills","These help a squad right away and cost valor. Press one to read what it does, and again to use it.",'#acts [data-v="0"]',()=>free()&&S.turn>=3&&S.valor>=2]];

@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"5.2.0",d:"30 December 2026",t:"Guard, and faster team attacks",l:["Guard: hits wear down the pale bar above a health bar. Break it and they take more damage and lose an action","Your squad often answers a broken guard with a team attack","Every weapon now has a strong and a weak side. See it on a hero's page","New plan target: Guard broken","Team attacks flow: the next hero is on the way while the first still strikes"]},
 {v:"5.1.5",d:"30 December 2026",t:"Smaller buff signs",l:["Buff signs are smaller and stay above the head until they fade"]},
 {v:"5.1.4",d:"30 December 2026",t:"New healing look",l:["Healing is now a rising green light with a green cross over the head","Extra moves show a winged boot","Buff signs hang above the head, so faces stay clear"]},
 {v:"5.1.3",d:"30 December 2026",t:"Healing and buffs you can read",l:["Healing: flowers grow and a green heart goes in","Attack up: a sword and fire at the feet","Defence up: a shield and blue crystals","Extra moves: wings and feathers","Enchanted weapon: a violet crystal","Weakened: a skull and dark smoke"]},

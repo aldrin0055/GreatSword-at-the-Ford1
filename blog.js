@@ -7,8 +7,8 @@ const who=(m,foe)=>`<b class="${foe?"foe":"me"}">${E(m.name)}</b>`,list=L=>L.len
 const add=(html,cls="")=>{if(!ol)return null;const li=document.createElement("li");li.className=cls;li.innerHTML=html;ol.append(li);while(ol.children.length>60)ol.firstChild.remove();if(!box.classList.contains("open")||ol.scrollHeight-ol.scrollTop-ol.clientHeight<90)ol.scrollTop=1e6;return li};
 const uniq=L=>[...new Set(L)],flat=e=>(e.tg||[]).flat().filter(t=>t?.y);
 // what became of everyone who was struck, blows on the same person added up
-const landed=L=>{const M=new Map;for(const t of L){if(t.hit===undefined&&!t.dmg)continue;const o=M.get(t.y)||{dmg:0,crit:false,hit:false,n:0};o.dmg+=t.dmg||0;o.crit||=t.crit;o.hit||=t.hit;o.left=t.left;o.cov=t.cov;o.wl||=t.wl;o.n++;M.set(t.y,o)}
-  return[...M].map(([y,o])=>!o.hit?`${N(y)} dodges`:`${N(y)} ${o.cov?`takes it for ${N(o.cov)}, `:""}<em>−${o.dmg}</em>${o.crit?" critical":""}${o.wl?", shield halves it":""}${o.left<=0?`, <strong>${E(y.name)} falls</strong>`:""}`)};
+const landed=L=>{const M=new Map;for(const t of L){if(t.hit===undefined&&!t.dmg)continue;const o=M.get(t.y)||{dmg:0,crit:false,hit:false,n:0};o.dmg+=t.dmg||0;o.crit||=t.crit;o.hit||=t.hit;o.left=t.left;o.cov=t.cov;o.wl||=t.wl;o.gb||=t.gb;o.n++;M.set(t.y,o)}
+  return[...M].map(([y,o])=>!o.hit?`${N(y)} dodges`:`${N(y)} ${o.cov?`takes it for ${N(o.cov)}, `:""}<em>−${o.dmg}</em>${o.crit?" critical":""}${o.wl?", shield halves it":""}${o.gb&&o.left>0?", guard broken":""}${o.left<=0?`, <strong>${E(y.name)} falls</strong>`:""}`)};
 const healed=L=>L.filter(t=>t.heal).map(t=>`${N(t.y)} <i>+${t.heal}</i>`),also=L=>uniq((L||[]).filter(o=>!o.heal&&o.say).map(o=>`${N(o.y)}: ${E(o.say.toLowerCase())}`)),
   whys=e=>uniq(flat(e).flatMap(t=>(t.why||[]).map(w=>`${E(w.n)} (${E(w.m.name)})`)));
 const HEAD={riposte:"strikes back",crit:"attacks"};
