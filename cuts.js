@@ -16,7 +16,7 @@ for(const[k,d]of Object.entries({walk_:"M4 12h14M13 6l6 6-6 6",turn_:"M8 5L3 10l
 /* who can act: your heroes, the villains, and one of every enemy */
 let folk=null;
 function people(){if(folk)return folk;const keep=ids,F=fresh(),A=[...raiders(1).m,...raiders(2).m,...ARMY.flatMap(f=>f()).filter(u=>u.foe).flatMap(u=>u.m)];ids=keep;folk=new Map;const add=(g,m,o={})=>{if(!folk.has(m.name))folk.set(m.name,{g,cls:m.cls,look:m.name,...o})};
-  for(const m of[...F.units.filter(u=>!u.foe).flatMap(u=>u.m),...F.bench])add("Heroes",m);for(const k in Campaign.lords)add("Villains",Campaign.lords[k]);for(const m of[...F.units.filter(u=>u.foe).flatMap(u=>u.m),...A])add(m.cls==="boss"?"Villains":"Enemies and monsters",m);folk.set("Lycan",{g:"Enemies and monsters",cls:"rafe",look:"Rafe",art:"lycan"});return folk}
+  for(const m of[...F.units.filter(u=>!u.foe).flatMap(u=>u.m),...F.bench])add("Heroes",m);for(const k in Campaign.lords)add("Villains",Campaign.lords[k]);for(const m of[...F.units.filter(u=>u.foe).flatMap(u=>u.m),...A])add(m.cls==="boss"?"Villains":"Enemies and monsters",m);folk.set("Lycan",{g:"Enemies and monsters",cls:"rafe",look:"Remus",art:"lycan"});return folk}
 const body=c=>{const p=people().get(c.who);const m={cls:p.cls,name:p.look,look:p.look,ms:[]};if(p.art)m.art=p.art;if(c.adv===0||c.adv===1)m.adv=c.adv;return m};
 const bust=c=>{const p=people().get(c.who),k=p.art?"":FACES.includes(c.who)?bustOf({...p,name:c.who}):FACES.includes(p.cls)?p.cls:"";return k&&img["c_"+k]?.naturalWidth?k:""};
 const called=c=>c.name||c.who;

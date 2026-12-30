@@ -283,7 +283,7 @@ const HUE={gale:["#fdf4ff","#d8a4f4","#7c3cb4"],bloom:["#fffdf0","#ffe6b0","#7cb
 /* the element each advanced path fights with, where it is not the one its class began with */
 const PATH_EL={ren:["violet","crimson"],doran:["ice","leaf"],sylv:["steel","ice"],guard:["light","steel"],isla:["ice","petal"],tao:["bolt","steel"],corvin:["shade","lamp"],sorrel:["bloom","gale"],celeste:["star","petal"],juno:["gilt","fire"],hilda:["light","bash"],hunter:["gilt","leaf"],mage:["fire","ice"],casimir:["wax","shade"],cleric:["star","light"],rafe:["crimson","steel"]};
 const fanEl=v=>/^(bloom|gale)$/.test(own_el(v?.m))?own_el(v.m):"petal";
-const own_el=m=>m?.name==="Madam Sleet"?"ice":(m&&!m.art&&rankOf(m)&&PATH_EL[m.cls]?.[m.adv])||ELEM[m?.cls],elOf=v=>Arcane.on.get(v?.m)||own_el(v?.m),hue=by=>HUE[elOf(by)]||HUE.force;
+const own_el=m=>m?.name==="Madam Sleet"?"ice":(m&&(!m.art||m.art==="lycan")&&rankOf(m)&&PATH_EL[m.cls]?.[m.adv])||ELEM[m?.cls],elOf=v=>Arcane.on.get(v?.m)||own_el(v?.m),hue=by=>HUE[elOf(by)]||HUE.force;
 const star4=(x,y,a,b,r=0)=>{g.save();g.translate(x,y);g.rotate(r);g.beginPath();for(let i=0;i<8;i++){const q=i%2?b*.28:i%4?a*.62:a,t=i*.7854;g.lineTo(Math.cos(t)*q,Math.sin(t)*q)}g.fill();g.restore()};
 const BLUNT=/^(fist|axe|tome|staff)$/,spark=zoned(105,95,45,(v,big,c,by)=>{if(calm)return;const x=v.x,y=v.y-v.lift-22,d=v.s,e=c?"ward":elOf(by)||"force",B_=Brush,p=!c&&by?.m&&BLUNT.test(cls(by.m).w)?"thud":"hit",z=big?1.12:.66,A=(Math.random()-.5)*.7,f=Math.random()<.5?-1:1,D=Array.from({length:big?11:5},(_,i)=>[(Math.random()-.5)*2.3,(big?54:32)*(.4+Math.random()*.8),14+Math.random()*24,i%3,.45+Math.random()*.5]);
   add(big?340:230,k=>B_.put(g,B_.at(e,p,k),x-d*3,y,d*z,f*z,d*A*(p==="hit"?1:.4)));
@@ -753,7 +753,7 @@ async function act_(e){if(!V[e.x.id])return;const v=V[e.x.id],s=v.s;v.ap=e.ap;if
 // what a skill leaves behind, told by the ones it happened to
 async function after(e){if(!e.out?.length)return;const seen=new Set;for(const o of e.out){const v=V[o.y.id];if(!v||v.to<=0||seen.has(o.y.id+o.say))continue;seen.add(o.y.id+o.say);if(o.ap!==undefined)v.ap=o.ap;if(o.heal){v.to=o.left;pop(v,"+"+o.heal,"#8affc0");calm||Props.mend(add,()=>g,v,"leaf");continue}if(o.say==="One more!")v.ap=Math.max(v.ap,(e.ap??0)+0);tell(v,o.ic,o.say,o.tone,1400);if(o.shield)for(const u of Object.values(V))if(u.q===v.q&&u.al>0)shieldfx(u,620)}await w(120)}
 /* the scene for this blow: a boss's own great blow first, then the one its kind shares */
-const sceneOf=(e,v)=>e.big&&BIG[v.m.name]||(rankOf(v.m)&&!v.m.art&&SHOWS[v.m.cls+"_a"+v.m.adv]?.[e.show||e.an])||(FOOT[v.m.cls]&&!riding(v.m)?SHOWS[v.m.cls+"_f"]?.[e.show||e.an]||SHOWS[v.m.cls+"_f"]?.[e.an]:SHOWS[v.m.cls]?.[e.show||e.an]||(e.show==="own"?SHOWS[v.m.cls]?.[e.an]:null));
+const sceneOf=(e,v)=>e.big&&BIG[v.m.name]||(rankOf(v.m)&&(!v.m.art||v.ly)&&SHOWS[v.m.cls+"_a"+v.m.adv]?.[e.show||e.an])||(FOOT[v.m.cls]&&!riding(v.m)?SHOWS[v.m.cls+"_f"]?.[e.show||e.an]||SHOWS[v.m.cls+"_f"]?.[e.an]:SHOWS[v.m.cls]?.[e.show||e.an]||(e.show==="own"?SHOWS[v.m.cls]?.[e.an]:null));
 /* bodies without the 36 painted poses borrow their nearest swing, wound forward to the moment it lands */
 const LEND={0:"idle",24:"idle",23:"victory",9:"guard",10:"hurt",15:"idle",18:"idle",14:"idle",16:"jump",17:"air1",6:"attack",7:"combo",20:"attack2",22:"attack",29:"attack3",34:"buff",19:"buff",21:"buff",8:"buff",33:"buff",5:"buff",12:"buff"},lend=(v,n)=>{const S=CAST[sheet(v.m)].smooth,an=LEND[n]||"run",a=S[an]?an:"attack";v.an="";play(v,a);const A=anim(v.m,a);if(A.hits.length)v.t=clk-Math.max(0,A.at[A.hits[0]]-50)};
 /* the kit for the signature scenes in shows.js and monsters.js */
@@ -866,14 +866,34 @@ async function perform(e,v,list,special,fin){const s=v.s,k0=token,ok=()=>on&&!hu
   K.over=true;if(!fin)for(const t of T)if(t.t.left>0&&!t.h)t.view.air=null;v.al=1;v.air=null;dark=0;ban=null;home_();if(!ok()){if(on&&hurry&&token===k0)await Promise.all(done);return}
   if(T.some(t=>t.t.left<=0))for(const o of Object.values(V))if(o!==v&&o.q===v.q&&o.to>0&&o.x===o.hx&&/^idle|tired/.test(o.an))setTimeout(()=>{if(ok()&&o.x===o.hx&&o.to>0&&/^idle|tired/.test(o.an)){play(o,"victory");o.kb={t:clk,ms:300,d:0,hop:9}}},Math.random()*200);
   v.flip=!v.q.foe;await go(v,v.hx,v.hy,Math.max(300,Math.abs(v.x-v.hx)*2.4),"jump");rest(v);await Promise.all(done);for(const t of T)if(t.view.air)t.view.air=null}
-/* the curse takes hold: the view closes in, light gathers, and something else stands up */
-async function shift(e){const v=V[e.x.id],t=e.tg[0];look_(v);cam.tz=1.3;dark=.55;tell(v,"cry","The moon calls...","cue",1700);ban={s:e.n,foe:v.q.foe};play(v,"hurt");snd("howl");
-  for(let i=0;i<4;i++){add(620,k=>{g.globalAlpha=k;g.strokeStyle="#ffe890";g.lineWidth=2;g.beginPath();g.ellipse(v.x,v.y-24,46*(1-k)+3,52*(1-k)+4,0,0,7);g.stroke();g.globalAlpha=1});await w(170);if(!on)return}
-  v.m.art="lycan";v.fl=performance.now()+260;play(v,"buff");shake=performance.now()+320;snd("roar");if(!calm){add(420,k=>Brush.put(g,Brush.at("light","thud",k),v.x,v.y-24,1.5));add(560,k=>Brush.put(g,Brush.at("soil","kick",k),v.x,v.y-5,1.2,1),0,true)}v.to=t.left;if(t.heal)pop(v,"+"+t.heal,"#8affc0");await w(420);tell(v,"cry","Lycan!","power",1600);await w(620);dark=0;ban=null;home_();rest(v)}
+/* the curse takes hold, and every class of his lets it out in its own way: a moonbeam, a red fire, or a chain that breaks */
+const LY={force:["light","The moon calls...","Lycan!"],crimson:["crimson","The moon is red tonight...","Blood lycan!"],steel:["steel","The chain will not hold...","Chain broken!"]};
+async function shift(e){const v=V[e.x.id],t=e.tg[0],kind=LY[own_el(v.m)]?own_el(v.m):"force",[el,call,cry]=LY[kind],x=v.x,y=v.y,b=v.big,off=()=>!on||hurry||V[e.x.id]!==v,
+    K={v,s:v.s,fx(ms,f,box=null,at=0,dim=false,back=false){zone=box;add(ms,k=>{f(k,g,clk);g.globalAlpha=1},at,dim);zone=null;if(back)fx[fx.length-1].back=1},S:(n,o)=>snd(n,{x:panOf(v),...o})};
+  Brush.dress(K,()=>el,()=>v.s);Props.dress(K,()=>el);Relief.dress(K,()=>el);
+  wolfUp(v.m);look_(v);dark=.55;tell(v,"cry",call,"cue",1700);ban={s:e.n,foe:v.q.foe};play(v,"hurt");snd("howl",{rate:kind==="crimson"?.82:1});
+  if(!calm){if(kind==="steel"){for(const[i,[a,c]]of[[-66,6],[64,2],[-50,-84],[54,-80]].entries()){WILD.chain(K,x+a*b,y+c*b,x,y-24*b,980-i*110,0,["#2a3440","#e4eef4"]);snd("chain",{rate:1+i*.12,vol:.7});await w(110);if(off())break}}
+    else if(kind==="crimson"){K.kindle(x-34*b,y+4,x+34*b,y+4,1100,1.1);snd("flame",{rate:.7,vol:.8})}
+    else K.glowUp?.(1000)}
+  if(!off())await w(kind==="steel"?300:680);
+  if(!off()&&!calm){if(kind==="steel"){snd("taut",{rate:.8});await w(140);snd("chain",{rate:.55});snd("heavy",{rate:1.2});const L=Array.from({length:18},(_,i)=>({a:i*2.4,v:.7+i%5*.22,r:i}));add(760,k=>{for(const q of L){const d=k*92*q.v*b,X=x+Math.cos(q.a)*d,Y=y-26*b+Math.sin(q.a)*d*.55+k*k*58;shackle(X,Y,q.r+k*9,Math.min(1,(1-k)*3),1.2)}})}
+    else if(kind==="crimson"){snd("flame",{rate:.55});K.pyre(x,y+5,118*b,980)}else{snd("holy",{rate:.7});K.pillar(x,y+3,10*b,760)}
+    add(420,k=>Brush.put(g,Brush.at(el,"burst",k),x,y-26*b,1.15*b))}
+  for(let i=0;i<40&&!wolfUp(v.m)&&on;i++)await new Promise(r=>setTimeout(r,40));if(!on)return;
+  v.m.art="lycan";v.ly=kind;v.fl=performance.now()+120;play(v,"buff");shake=performance.now()+200;snd("roar",{rate:kind==="crimson"?.85:kind==="steel"?1.08:1});
+  if(!calm)add(560,k=>Brush.put(g,Brush.at("soil","kick",k),v.x,v.y-5,1.2,1),0,true);
+  v.to=t.left;if(t.heal)pop(v,"+"+t.heal,"#8affc0");await w(420);tell(v,"cry",cry,"power",1600);await w(620);dark=0;ban=null;home_();rest(v)}
+/* one broken link of a silver chain */
+const shackle=(x,y,a,o,z=1)=>{g.save();g.translate(x,y);g.rotate(a);g.globalAlpha=o;g.fillStyle="#26303c";g.fillRect(-4.5*z,-2.8*z,9*z,5.6*z);g.fillStyle="#b4c4d0";g.fillRect(-3.6*z,-1.9*z,7.2*z,3.8*z);g.fillStyle="#ffffff";g.fillRect(-3.6*z,-1.9*z,4*z,1.2*z);g.fillStyle="#26303c";g.fillRect(-1.8*z,-.7*z,3.6*z,1.6*z);g.restore()};
+/* and it stays on him for as long as he is a wolf */
+const wild_=(v,front)=>{if(calm||v.al<=0||v.to<=0)return;const b=v.big,x=v.x,y=v.y-v.lift,q=clk*.001,C=HUE[LY[v.ly][0]],n=many_?4:7;
+  if(v.ly==="crimson"){for(const[X,z,i]of front?[[-20,.34,3],[21,.3,4]]:[[-17,.62,1],[18,.56,2],[0,.8,0]]){const h=z*(1+Math.sin(q*9+i*2)*.1)*b;g.globalAlpha=v.al*(front?.9:.8);Brush.put(g,Brush.get("crimson","flame",((clk/60|0)+i*5)%12),x+X*b,y+6-44*h,(i%2?-1:1)*z*b,h)}}
+  if(front)for(let i=0;i<n;i++){const u=(q*(v.ly==="steel"?.34:.5)+i/n)%1,X=x+Math.sin(i*2.4+q*.8)*26*b;if(v.ly==="steel"&&i%2){shackle(X,y-(1-u)*46*b,i+u*4,v.al*Math.sin(u*3.14)*.95,.62);continue}g.globalAlpha=v.al*Math.sin(u*3.14);g.fillStyle=C[i%3?1:0];const r=(1.5+i%2*.7)*b;g.fillRect(X-r,y-u*62*b-r,r*2,r*2)}
+  g.globalAlpha=1};
 /* how the change shows on them, for as long as it lasts */
 const TURN_={guard:"wall",fury:"cry",rally:"cry",thorn:"counter",leech:"mend",chill:"enchant",scatter:"feint",pull:"feint",dodge:"launch",quick:"rush",mend:"mend",dim:"feint",soft:"enchant"};
 const become=(v,f)=>{const c=f.guard?["#cfe0f4","#7c90b0"]:f.chill?["#f0fcff","#70c8f0"]:f.thorn?["#c8f090","#4c8c38"]:f.leech||f.mend?["#b8fff0","#38a0a0"]:f.dim?["#b090e0","#382050"]:f.dodge?["#ffe8c0","#e07848"]:["#ffe890","#ff6a30"],S_=v.big;add(760,k=>{const e=1-(1-k)*(1-k);for(let i=0;i<22;i++){const a=i*.2856+(i%3)*.2,r=(18+i%4*9)*S_*(.35+e),y=v.y-v.lift-26*S_+Math.sin(a)*r*.85;g.save();g.translate(v.x+Math.cos(a)*r,y);g.rotate(a+k*2);g.globalAlpha=1-k;g.fillStyle=c[i%2];g.beginPath();g.moveTo(-5*S_,0);g.lineTo(0,-2.2*S_);g.lineTo(7*S_,0);g.lineTo(0,2.200*S_);g.fill();g.restore()}g.globalAlpha=1})};
-function mantle(t,front){for(const v of Object.values(V)){const T=v.turn;if(!T||v.al<=0||v.to<=0)continue;const f=T.f,S_=v.big*Math.max(1,sizeOf(v.m)>1.2?1.15:1),y0=v.y-v.lift-25*S_,q=calm?0:t,al=v.al*Math.min(1,(clk-T.t)/500),n=many_?.6:1;g.save();
+function mantle(t,front){for(const v of Object.values(V)){if(v.ly)wild_(v,front);const T=v.turn;if(!T||v.al<=0||v.to<=0)continue;const f=T.f,S_=v.big*Math.max(1,sizeOf(v.m)>1.2?1.15:1),y0=v.y-v.lift-25*S_,q=calm?0:t,al=v.al*Math.min(1,(clk-T.t)/500),n=many_?.6:1;g.save();
     if(f.guard)for(let i=0;i<6;i++){const a=i*1.0472+q*.9,z=Math.sin(a);if(z>0!==!!front)continue;const x=v.x+Math.cos(a)*30*S_,y=y0+z*9*S_,w_=(3+4*Math.abs(Math.sin(a+.4)))*S_,h=10*S_;g.globalAlpha=al*(z>0?.86:.55);g.fillStyle=z>0?"#9cb4d8":"#5c6c88";g.strokeStyle="#f4faff";g.lineWidth=1.2;g.beginPath();g.moveTo(x-w_,y-h);g.lineTo(x+w_,y-h);g.lineTo(x+w_,y+h*.3);g.lineTo(x,y+h);g.lineTo(x-w_,y+h*.3);g.closePath();g.fill();g.stroke();g.globalAlpha*=.8;g.beginPath();g.moveTo(x,y-h*.7);g.lineTo(x,y+h*.6);g.stroke()}
     if(f.thorn)for(let i=0;i<(front?7:9);i++){const m=front?6:8,a=(i/m-.5)*2,x=v.x+a*(front?31:27)*S_,h=(front?9+i%2*6:20+i%3*8+Math.sin(q*2+i)*2)*S_,Y=v.y+(front?5:0);g.globalAlpha=al;g.fillStyle=i%2?"#3c6c30":"#78a848";g.strokeStyle="#20381c";g.lineWidth=.7;g.beginPath();g.moveTo(x-3.500*S_,Y);g.quadraticCurveTo(x+a*2*S_,Y-h*.6,x+a*9*S_,Y-h);g.quadraticCurveTo(x+4*S_,Y-h*.5,x+3.500*S_,Y);g.fill();g.stroke()}
     if(f.chill&&front)for(let i=0;i<16*n;i++){const u=(q*.35+i*.0625)%1,a=i*2.399+q*.7;g.globalAlpha=al*Math.sin(u*3.140);g.fillStyle=i%3?"#f0fcff":"#80d0f8";const x=v.x+Math.cos(a)*(18+i%4*6)*S_,y=y0+(u-.5)*62*S_,r=(1.700+i%3*.7)*S_;g.beginPath();g.moveTo(x,y-r*1.700);g.lineTo(x+r,y);g.lineTo(x,y+r*1.700);g.lineTo(x-r,y);g.fill()}
