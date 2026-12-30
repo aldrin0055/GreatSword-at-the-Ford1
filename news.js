@@ -1,6 +1,7 @@
 "use strict";
 /* What changed, newest first. The first entry is the version of the game: the website's loading screen reads it from here. */
 const NEWS=[
+{v:"5.11.7",d:"30 December 2026",t:"Juno the Longshot, better upgraded moves",l:["Juno has a whole new painting as a Longshot: a long steel blue coat, a brass eyepiece and one very long rifle with a scope","Sylv, Juno and Pell now shoot from a distance in their upgraded classes, the way they always should have","Tao punches and kicks and Sorrel dances with both fans in every class"]},
 {v:"5.11.6",d:"30 December 2026",t:"Celeste upgraded, sizes evened",l:["Celeste has her own painting as a Comet duelist: a crimson coat, a star rapier and a round shield","Celeste has her own painting as a Silver rose: silver armour, a rapier and a parrying dagger","Every hero and enemy was measured again, and the ones that stood too small or too tall now line up"]},
 {v:"5.11.5",d:"30 December 2026",t:"Tao, Still river",l:["Tao has his own painting as a Still river: dark leather, a spiked shoulder plate and a curved blade on each arm","His weapon in this class is now called Arm blades"]},
 {v:"5.11.4",d:"30 December 2026",t:"Cade and Tao upgraded",l:["Cade has his own painting as a Sentinel: silver plate, a teal cape, a spear and a round shield","Tao has his own painting as a Thunder palm: an open yellow jacket and bronze rings on both arms","Every hero keeps the same portrait in every class","The shield knight look now belongs to Cade alone"]},
