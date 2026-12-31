@@ -55,6 +55,7 @@ const KING={
   Gorrak:{size:1.15,weak:["sword"],wn:"swords",area:"lane",big:"Timberfall",an:"special",pw:1.5,say:["Gorrak is only getting warm.","Forest! Fall on them!"]},
   Ysolde:{size:1,weak:["bow","gun"],wn:"bows and guns",area:"back",big:"Drowned Choir",an:"special1",pw:1.45,say:["Then hear what the marsh hears.","Sing, all of you. Sing!"]},
   Orrun:{size:1.12,weak:["tome"],wn:"magic",area:"all",big:"The Mountain Wakes",an:"special",pw:.75,say:["The stone under you is mine.","Let it all burn, then."]},
+  "Reed hydra":{size:1.22,weak:["sword"],wn:"swords",area:"lane",big:"The Argument",an:"special",pw:1.45,say:["The toad would like it noted that this was not its idea.","All three of them look at you. That has never happened before."]},
   /* mini bosses: a size up from their kind. They change once, at 60% health, and their blow is easier to stop. b: base stats, art: class */
   Cindermaud:{mini:1,size:1.38,art:"dragon",b:[30,7,7,6,6],weak:["lance"],wn:"lances",area:"all",big:"The Red Hour",an:"special",pw:.75,say:["Small. Loud. Probably crunchy."]},
   "Madam Sleet":{mini:1,size:1.38,art:"dragon",b:[30,7,7,7,6],weak:["axe","lance"],wn:"lances and axes",area:"back",big:"White Breath",an:"special",pw:1.15,say:["You have let the cold in. It lives here now."]},
@@ -67,6 +68,7 @@ const KING={
   "The Lamplighter":{mini:1,size:1.32,art:"lanternwraith",b:[29,8,7,5,5],weak:["bow","gun"],wn:"bows and guns",area:"all",big:"Lights Out",an:"special",pw:.75,say:["It is past everyone's bedtime."]},
   "Mother Puddle":{mini:1,size:1.6,art:"slime",b:[39,7,5,3,6],weak:["tome"],wn:"magic",area:"front",big:"The Big Splash",an:"special",pw:1.15,say:["She has noticed the state of your boots."]},
   "Captain Rusk":{mini:1,size:1.1,art:"brigand",b:[32,8,6,6,6],weak:["lance"],wn:"lances",area:"lane",big:"Last Payday",an:"special",pw:1.25,say:["Right. That comes out of your wages."]},
+  Kilnback:{mini:1,size:1.3,art:"kilnback",b:[34,9,5,2,8],weak:["axe","fist"],wn:"axes and fists",area:"front",big:"Baking Day",an:"special",pw:1.2,say:["It has been keeping something warm for you."]},
   "Grandfather Knell":{mini:1,size:1.28,art:"bellgolem",b:[33,7,5,2,7],weak:["tome","axe"],wn:"magic and axes",area:"all",big:"Midnight, Twelve Times",an:"special",pw:.75,say:["Late. You are all so very late."]}};
 /* A leader does not only get angry: at 60% health, and the big ones again at 30%, they fight in another way until the next change.
    While it lasts: guard = every weapon but the weak one does less, fury = hits harder but is easier to hurt, thorn, leech, dodge, weak = a new weak spot, area = a new place for the great blow.
@@ -76,9 +78,10 @@ const TURNS={
   Gorrak:[["The Drum",{rally:2}],["Falling Forest",{scatter:1,thorn:2,area:"front"}]],
   Ysolde:[["Low Tide",{chill:2}],["High Tide",{pull:1,leech:3,area:"front"}]],
   Orrun:[["Skin of Stone",{guard:3}],["Heart of Fire",{fury:3,soft:1,weak:["tome","axe","fist"],wn:"magic, axes and fists"}]],
+  "Reed hydra":[["The Toad Decides",{guard:3,chill:1,weak:["axe","fist"],wn:"axes and fists",area:"front"}],["All Three Agree",{fury:3,quick:1,weak:["bow","gun","lance"],wn:"bows, guns and lances"}]],
   Cindermaud:[["On the Wing",{dodge:18}]],"Madam Sleet":[["Deep Frost",{chill:1}]],"Old Noonday":[["High Sun",{fury:3}]],Patchwork:[["The Snake Takes Over",{quick:1,fury:1}]],
   Bonepicker:[["Spare Ribs",{mend:.18}]],"Old Briar":[["All Thorns",{thorn:3}]],Rimejaw:[["The Hunt",{quick:1}]],"Nana Spindle":[["Come Closer",{pull:1}]],"The Lamplighter":[["Lamps Out",{dim:12}]],
-  "Mother Puddle":[["Pulling Together",{mend:.12,leech:2}]],"Captain Rusk":[["Double Pay",{rally:2}]],"Grandfather Knell":[["Cast Iron",{guard:3}]]};
+  "Mother Puddle":[["Pulling Together",{mend:.12,leech:2}]],Kilnback:[["Door Shut",{guard:3}]],"Captain Rusk":[["Double Pay",{rally:2}]],"Grandfather Knell":[["Cast Iron",{guard:3}]]};
 for(const n in TURNS)KING[n].turns=TURNS[n];
 // which of them somebody is in at this much health; how many a leader has is settled by the battle
 const turnAt=(m,hp=m.hp,most=2)=>{const T=KING[m.name]?.turns;if(!T)return 0;let n=0;while(n<Math.min(most,T.length)&&hp<=m.max*PHASES[n])n++;return n};

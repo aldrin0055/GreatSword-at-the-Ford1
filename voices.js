@@ -6,7 +6,7 @@ const NAMED=/*NAMES*/["Ren", "Mira", "Doran", "Sylv", "Tobin", "Bram", "Hob", "C
 // fighters without a voice of their own borrow one from their trade, a little higher or lower for each person
 const TRADE={ren:"Ren",mira:"Mira",doran:"Doran",sylv:"Sylv",guard:"Cade",isla:"Isla",tao:"Tao",corvin:"Corvin",celeste:"Celeste",juno:"Juno",hilda:"Hilda",zeph:"Zeph",hunter:"Pell",cleric:"Rhian",sorrel:"Sorrel",ysra:"Ysra",odalys:"Odalys",brannic:"Brannic",casimir:"Casimir",mage:"Fenn",alden:"Alden",runa:"Runa",kesh:"Kesh",vesna:"Vesna",elowen:"Elowen",garrick:"Garrick",rafe:"Remus",brigand:"brigand",soldier:"soldier",archer:"archer",shaman:"shaman",orc:"orc",orcbrute:"orc",orchex:"orchex",boss:"Varg",warden:"Orrun"};
 // monsters growl, howl and rattle: every kind has a pack of its own
-for(const n of "armadillo bellgolem chimera crocodile dragon emberwolf frostwolf furnaceman gloombat greatlion lampjaw lanternwraith minotaur mirespider mossgrave owlhart sabertooth skeleton slime stingbear thornstalker timberwolf wolf".split(" "))TRADE[n]=n;
+for(const n of "armadillo bellgolem chimera crocodile dragon emberwolf frostwolf furnaceman gloombat greatlion kilnback lampjaw lanternwraith minotaur mirespider mossgrave owlhart reedhydra sabertooth skeleton slime stingbear thornstalker timberwolf wolf".split(" "))TRADE[n]=n;
 const own=m=>NAMED.includes(m.name),who=m=>own(m)?m.name:TRADE[m.cls],seed=s=>[...String(s)].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
 // which of the two cries belongs to the skill called special1
 const FIRST=/^(ren|mira|sylv|celeste)$/,skill=(m,an)=>(an==="special1")===FIRST.test(m.cls)?"a":"b";
