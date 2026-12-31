@@ -99,7 +99,7 @@ const colours=s=>({GR,DRY,DEEP,TREE,FAR,...COLOURS[s]});
 const OLD={art,crown,range,cumulus,wisps,castle,volcano,tuftArt,field,grass};
 function make(kind,season){if(kind.startsWith("Spire"))return hall(kind);
   // a place with a painted picture does not need the drawn one: nothing of it is built
-  const P_=!season&&PICS[kind]&&!PICS[kind].bad?PICS[kind]:null,nil=()=>{const c=cv(1,1);c.w=c.h=1;return c},{art,crown,range,cumulus,wisps,castle,volcano,field}=P_?{art:nil,crown:nil,range:nil,cumulus:nil,wisps:nil,castle:nil,volcano:nil,field:nil}:OLD,grass=P_?()=>({at(){}}):OLD.grass;
+  const P_=picOf(kind,season),nil=()=>{const c=cv(1,1);c.w=c.h=1;return c},{art,crown,range,cumulus,wisps,castle,volcano,field}=P_?{art:nil,crown:nil,range:nil,cumulus:nil,wisps:nil,castle:nil,volcano:nil,field:nil}:OLD,grass=P_?()=>({at(){}}):OLD.grass;
 const{GR,DRY,DEEP,TREE,FAR}=colours(season),snow=season==="snow",fallen=season==="autumn",bog=season==="marsh",ash=season==="ember";
   const day=kind==="Plain"||kind==="Bridge",eve=kind==="Fort",hill=kind==="Hill",wood=kind==="Forest";
   const SKY=ash&&!wood?["#24182c","#54283c","#983c38","#dc6c38","#f8b868"]:bog&&(day||hill)?["#3c4478","#6c6c9c","#a890b0","#dcb4b4","#f8dcc0"]:day?["#1f62bc","#3f8ad8","#7fbcee","#c4e4f6","#f6f2dc"]:eve?["#2a2858","#5a4276","#a8587c","#ec8c74","#ffd896"]:hill?["#3c74b8","#7ca4cc","#ccc8b8","#f8dca0","#fff2c8"]:ash?["#4c2838","#84424a","#b8685a","#e09c70","#f8d4a0"]:["#2f6c58","#5a9670","#94c088","#ccdfa4","#f4f4d0"];
@@ -162,11 +162,16 @@ const{GR,DRY,DEEP,TREE,FAR}=colours(season),snow=season==="snow",fallen=season==
     }};return me}
 /* Hand-painted battle pictures (img/scene). The picture is the still part; clouds, flags, treetops, flowers and front grass move on top.
    U: picture pixels per world unit; OY: where its top edge lies. Used once loaded, for the place in its own season. */
-const U=2.4,PICS={Plain:{f:"plain",flags:[[1028,107,15,8],[936,151,11,6],[1134,159,11,6]],sky:["#2f86ea","#43a4fc","#5bb3fb","#81cbfc","#a1cff7"],live:[[366,460,120],[690,860,70]],grass:["#1c5230","#2c6c34","#458a30","#6eaa36","#9ccc46","#c4e468"]},
+const U=2.4,PICS={Ember:{f:"ember",hz:348,flags:[],top:"#2c1424",sky:["#58283c","#612a3d","#7e303c","#a33c3e","#dd523b"],live:[[372,470,50],[700,1000,60],[1020,1480,50]],grass:["#3c2c34","#5c4848","#7c6860","#9c8878","#c0ac94","#e0ccb0"],blade:"#ff9c50",calm:1},
+  Bridge:{f:"bridge",hz:356,flags:[],top:"#2c78dc",sky:["#55a2f3","#63adf7","#77baf9","#8fc8fa","#add7fa"],live:[],grass:["#1c5230","#2c6c34","#458a30","#6eaa36","#9ccc46","#c4e468"],deck:1},
+  Fort:{f:"fort",hz:436,flags:[],top:"#4c3060",sky:["#794872","#8a4d74","#a65876","#c96a74","#fabc98"],live:[],grass:["#3c3440","#54503c","#747044","#94904c","#b4b05c","#d4d07c"],deck:1},
+  Hill:{f:"hill",hz:350,flags:[],top:"#a884a8",sky:["#c298a9","#ce9c9f","#e2a496","#f0af8f","#fbb985"],live:[[372,460,60],[760,980,60],[1000,1480,50]],grass:["#7c4c24","#a46c2c","#c88c38","#e0a848","#f4c868","#fce8a0"],blade:"#ffeca8"},Plain:{f:"plain",flags:[[1028,107,15,8],[936,151,11,6],[1134,159,11,6]],sky:["#2f86ea","#43a4fc","#5bb3fb","#81cbfc","#a1cff7"],live:[[366,460,120],[690,860,70]],grass:["#1c5230","#2c6c34","#458a30","#6eaa36","#9ccc46","#c4e468"]},
   Forest:{f:"forest",hz:916,flags:[],sky:null,live:[[926,985,90],[1200,1330,70]],grass:["#12382c","#1c5034","#2c6e34","#4c9236","#80b83c","#b0d850"]}};
 for(const P of Object.values(PICS))P.load=()=>P.pr??=(()=>{const a=P.im=new Image,b=P.at=new Image;let j;return fetch(`img/scene/${P.f}.json`).then(r=>r.json()).then(v=>j=v).then(()=>{a.src=`img/scene/${P.f}.webp`;b.src=`img/scene/${P.f}-f.webp`;return Promise.all([a.decode(),b.decode()])}).then(()=>{P.j=j;P.n=j.n;P.b=j.b;P.oy=HZ-(P.hz||358)/U;P.ok=true}).catch(()=>{P.pr=null;P.bad=true})})();
 // only the picture of the place in use stays in memory
-const keep=k=>{for(const n in HP_)if(n!==k[5]||k.slice(0,5)!=="Spire"){HP_[n]=null;delete HP_[n]}for(const q in PICS)if(q!==k&&PICS[q].pr){const P=PICS[q];P.ok=false;P.pr=P.im=P.at=null}};
+// which painting shows this place in this season: the burning land has one for all its open ground
+const picOf=(kind,season)=>{const P=season==="ember"&&/^(Plain|Hill|Forest)$/.test(kind)?PICS.Ember:season?null:PICS[kind];return P&&!P.bad?P:null};
+const keep=k=>{const own_=picOf(k,Scenery.season);for(const n in HP_)if(n!==k[5]||k.slice(0,5)!=="Spire"){HP_[n]=null;delete HP_[n]}for(const q in PICS)if(PICS[q]!==own_&&PICS[q].pr){const P=PICS[q];P.ok=false;P.pr=P.im=P.at=null}};
 // smooth artwork brought down to the picture's grain: hard edges, square pixels
 const chunky=(c,r=1.15,cut=110)=>{const q=cv(c.w*r,c.h*r),g=q.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(c,0,0,q.width,q.height);const D=g.getImageData(0,0,q.width,q.height),d=D.data;for(let i=0;i<d.length;i+=4){d[i+3]=d[i+3]>cut?255:0;for(let k=0;k<3;k++)d[i+k]=Math.round(d[i+k]/14)*14}g.putImageData(D,0,0);const o=cv(q.width*3,q.height*3),p=o.getContext("2d");p.imageSmoothingEnabled=false;p.drawImage(q,0,0,o.width,o.height);o.w=q.width/r;o.h=q.height/r;return o};
 /* The halls of the Hollow Spire: a painted room, and everything in it that moves. "Spire2" is the third zone, "Spire2L" its lord's floor */
@@ -208,7 +213,7 @@ function hall(kind){const n=+kind[5],lord=kind.length>6,me={kind,near:null,wood:
   me.show=(t,x0,y0,x1,y1,k,tx,ty,dark)=>FILM.show(me,x0,y0+TOP,x1,y1+TOP,k,k,tx,ty-TOP*k,dark,(q,x,y)=>{q.translate(-x,TOP-y);yA=y-TOP;yB=yA+25;me.whole(q,t);yA=-1e9;yB=1e9});
   me.fringe=()=>{for(const k in FR)FR[k].hidden=true};me.front=()=>{};hallPic(n);return me}
 function paintedScene(P){const pc=P.grass.map(hx),G=grass(pc,50,[]);G.set.forEach((r,i)=>{if(i===4)r.forEach((c,j)=>r[j]=chunky(c))});
-  const CL=Array.from({length:11},(_,i)=>{const high=i>6,far=i>3&&!high,w=far?60+hash(i,1,3)*40:130+hash(i,1,3)*70,h=w*(far?.3:.4);return{c:chunky(cumulus(w,h,60+i,"rgba(255,255,255,1)","rgba(214,232,250,1)","rgba(146,190,236,.9)"),1.15,120),x:i*137%900,y:far?18+hash(i,4,3)*14-h*.5:-52+hash(i,3,3)*46-h*.4-(high?60+(i-7)*48:0),v:far?1.5:3.2+hash(i,5,3)*2.2}}).sort((a,b)=>a.v-b.v);
+  const CL=P.top?[]:Array.from({length:11},(_,i)=>{const high=i>6,far=i>3&&!high,w=far?60+hash(i,1,3)*40:130+hash(i,1,3)*70,h=w*(far?.3:.4);return{c:chunky(cumulus(w,h,60+i,"rgba(255,255,255,1)","rgba(214,232,250,1)","rgba(146,190,236,.9)"),1.15,120),x:i*137%900,y:far?18+hash(i,4,3)*14-h*.5:-52+hash(i,3,3)*46-h*.4-(high?60+(i-7)*48:0),v:far?1.5:3.2+hash(i,5,3)*2.2}}).sort((a,b)=>a.v-b.v);
   const OY=P.oy,J=P.j,wood=!P.sky;
   // foot: pieces that stand; top: pieces that hang
   const bit=(g,q,dx,sk,top)=>{const[sx,sy,x,y,w,h]=q,X=x/U,Y=y/U+OY,W_=w/U,H_=h/U;g.save();if(top){g.translate(X,Y);g.transform(1,0,sk/H_,1,0,0);g.drawImage(P.at,sx,sy,w,h,0,0,W_,H_)}else{g.translate(X,Y+H_);g.transform(1,0,-sk/H_,1,dx,0);g.drawImage(P.at,sx,sy,w,h,0,-H_,W_,H_)}g.restore()};
@@ -217,10 +222,32 @@ function paintedScene(P){const pc=P.grass.map(hx),G=grass(pc,50,[]);G.set.forEac
   // gusts: a band of bent, shining blades that runs over the meadow
   const blade=Array.from({length:150},(_,i)=>[hash(i,1,61)*W,HZ+8+hash(i,2,61)*(i<110?160:470),3+hash(i,3,61)*5]);
   const mist=wood?soft(512,40,1,(x,y)=>[176,224,206,ss(.4,.72,fbm(x/64,y/10,44,8)-Math.abs(y/40-.5)*.5)*ss(0,14,y)*ss(40,26,y)*.6]):null;
-  return{near:G,wood,whole(g,t,cam,yA,yB){const px=-cam*.02;g.globalAlpha=1;g.imageSmoothingEnabled=true;
-    if(!wood){still(g,"p-sky",-TOP,40,TOP,g=>{box(g,lin(g,0,-TOP,0,OY,"#1c62c8",P.sky[0],P.sky[1]),0,-TOP,W,TOP+OY+1);box(g,lin(g,0,OY,0,OY+236/U,...P.sky.slice(1)),0,OY,W,99)});
+  // the golden hills: painted clouds, a hawk, things that stand in the wind and things it carries off
+  const A=J.a,part=(g,k,x,y,z=1,fl=1,sk=0,a=0,al=1)=>{const[sx,sy,w,h]=A[k];g.save();g.globalAlpha=al;g.translate(x,y);if(a)g.rotate(a);g.transform(fl,0,-sk/(h/U*z),1,0,0);g.drawImage(P.at,sx,sy,w,h,-w/U*z/2,a?-h/U*z/2:-h/U*z,w/U*z,h/U*z);g.restore()};
+  const sees=(y,h,yA,yB)=>y>yA-2&&y-h<yB+2;
+  const hillsky=(g,t,yA,yB)=>{for(let i=0;i<9;i++){const far=i<4,k=i%3===1||i>6?"cloud":"wisp",z=far?.42+hash(i,2,8)*.2:.8+hash(i,2,8)*.5,y=far?70+hash(i,3,8)*24:-150+(i-4)*46+hash(i,3,8)*20,x=((i*151+hash(i,4,8)*90+t*(far?1.2:2.4+hash(i,5,8)*2))%900)-130;if(sees(y,A[k][3]/U*z,yA,yB))part(g,k,x,y,z,i%2?-1:1,0,0,far?.8:1)}
+    if(A.hawk){const x=760-((t*13)%980),y=14+Math.sin(t*.35)*16;if(sees(y+20,50,yA,yB))part(g,"hawk",x,y,1,1,0,.0001+Math.sin(t*.6)*.09)}};
+  const stood=(g,t,yA,yB)=>{for(const[k,x0,f,z,fl]of J.put){const[,,w,h]=A[k],x=(x0+w*z/2)/U,y=f/U+OY;if(sees(y,h/U*z,yA,yB))part(g,k,x,y,z,fl?-1:1,(fl?-1:1)*wind(x,y,t)*({pine:.7,banner:.7,flag:.6,bush:.5,willow:.8,oak:.5,lamp:0,coil:0,bowl:0}[k]??1.7)*z);if(k==="lamp"){const a=.3+.05*Math.sin(t*7+x)+.03*Math.sin(t*11.3);g.save();g.globalCompositeOperation="lighter";glow(g,x+(fl?1:-1)*w*.27/U,y-h*.38/U,24,`rgba(255,180,80,${a})`);g.restore()}}
+    // water: short bright strokes that come and go between the posts, and now and then a fish
+    if(J.w){J.w.forEach(([x0,y0],i)=>{const y=y0/U+OY;if(sees(y,3,yA,yB)){const a=Math.sin(t*(1.1+hash(i,1,23))+i*2.1);if(a>.15){const w=(5+hash(i,2,23)*8)/U*a*1.6;g.globalAlpha=a*.85;box(g,i%3?"#d8f2ff":"#8cc8ff",x0/U-w/2+Math.sin(t*.5+i)*1.6,y,w,1.1);g.globalAlpha=1}}});
+      const n=t/7|0,u=(t%7)/1.1;if(u<1&&A.splash){const x=(232+(hash(n,3,29)*8|0)*150)/U,y=299/U+OY;if(sees(y,24,yA,yB))part(g,"splash",x,y,.35+.75*Math.sin(u*3.14),1,0,0,Math.min(1,(1-u)*3))}}
+    if(J.lava){g.save();g.globalCompositeOperation="lighter";for(const[x0,y0,q]of J.lava){const x=x0/U,y=y0/U+OY,R_=q/U*1.25+8;if(sees(y+R_,R_*2,yA,yB))glow(g,x,y,R_,`rgba(255,96,24,${.2+.13*Math.sin(t*1.3+x0)})`)}
+      const vx=J.vent[0]/U,vy=J.vent[1]/U+OY;if(sees(vy+50,130,yA,yB))glow(g,vx,vy,50,`rgba(255,120,40,${.34+.1*Math.sin(t*2.1)+.05*Math.sin(t*7)})`);g.restore();
+      if(sees(vy,150,yA,yB)){for(let i=0;i<6;i++){const u=(t*.055+i/6)%1;part(g,"smoke",vx+u*34+Math.sin(t*.4+i*2)*3,vy+4-u*96,.32+u*.95,i%2?-1:1,Math.sin(t*.5+i)*3,0,Math.min(1,u*7)*(1-u)*.9)}for(let i=0;i<22;i++){const u=(t*(.42+hash(i,1,37)*.3)+hash(i,2,37))%1,d=(hash(i,3,37)-.5)*56;box(g,u<.35?"#fff0a0":u<.7?"#ffa838":"#e04c20",vx+d*u,vy-Math.sin(u*3.14)*(20+hash(i,4,37)*30)+u*u*14,1.5,1.5)}}
+      const n=t/2.6|0,u=(t%2.6)/1.5,q=J.spurt[hash(n,1,41)*J.spurt.length|0];if(u<1){const x=q[0]/U,y=q[1]/U+OY;if(sees(y,46,yA,yB))part(g,hash(n,2,41)>.45?"spurt":"bubble",x,y,.3+.8*Math.sin(u*3.14),hash(n,3,41)>.5?1:-1,0,0,Math.min(1,(1-u)*4))}
+      for(let i=0;i<16;i++){const u=(t*(.05+hash(i,1,43)*.05)+hash(i,2,43))%1,x=(hash(i,3,43)*700+u*70+Math.sin(t+i)*10)%680-20,y=390-u*430;if(sees(y,4,yA,yB)){g.globalAlpha=Math.sin(u*3.14)*.9;box(g,i%3?"#ff8c30":"#ffd870",x,y,1.4,1.4);g.globalAlpha=1}}}
+    for(const[k,x0,f,z]of J.hang||[]){const[sx,sy,w,h]=A[k],x=x0/U,y=f/U+OY;if(sees(y+h/U,h/U+2,yA,yB)){const top=k==="cloth"?.1:.14,H_=h/U*z,W_=w/U*z,sk=wind(x*2.3,60,t)*(k==="cloth"?1.5:.5);g.drawImage(P.at,sx,sy,w,h*top,x-W_/2,y,W_,H_*top);g.save();g.translate(x,y+H_*top);g.transform(1,.0,sk/H_,1+Math.sin(t*1.7+x)*.012,0,0);g.drawImage(P.at,sx,sy+h*top,w,h*(1-top),-W_/2,0,W_,H_*(1-top));g.restore()}}
+    (J.fire||[]).forEach(([x0,f,z,k],i)=>{const x=x0/U,y=f/U+OY;if(!sees(y+30,90,yA,yB))return;const big=k==="bf",gust=wind(x,40,t),q=t*8+i*3.7,n=(q|0)%3,K_=big?"bf":gust>2.6?"f2":n===2?"f3":"f1",fl=(q/3|0)%2?-1:1,s=1+.09*Math.sin(t*13+i*2)+.06*Math.sin(t*21+i);
+      g.save();g.globalCompositeOperation="lighter";glow(g,x,y-8,(big?64:44)*(.94+.07*Math.sin(t*9+i*2)),`rgba(255,140,60,${big?.3:.24})`);if(big){g.translate(x,y+18);g.scale(1,.34);glow(g,0,0,86,`rgba(255,140,70,${.2+.03*Math.sin(t*8+i)})`)}g.restore();
+      const[sx,sy,w,h]=A[K_],W_=w/U*z,H_=h/U*z*s*(K_==="f3"?1.35:1);if(K_==="f2"){g.save();g.translate(x,y);g.scale(-1,1);g.drawImage(P.at,sx,sy,w,h,-W_*.76,-H_,W_,H_);g.restore()}else{g.save();g.translate(x,y);g.transform(fl,0,-gust*.8/H_,1,0,0);g.drawImage(P.at,sx,sy,w,h,-W_/2,-H_,W_,H_);g.restore()}
+      for(let j=0;j<(big?5:2);j++){const u=(t*(.5+hash(i,j,31)*.3)+hash(i,j,32))%1;g.globalAlpha=1-u;box(g,u<.4?"#ffe898":"#ff9838",x+(hash(i,j,33)-.5)*W_*.8+Math.sin(t*3+j*2+i)*3+u*u*gust*4,y-H_*.5-u*(big?46:26),1.2,1.2);g.globalAlpha=1}
+      if(A.smoke)for(let j=0;j<2;j++){const u=(t*.11+j/2+i*.23)%1;if(big||j)part(g,"smoke",x+u*(10+gust*5),y-H_*.7-u*52,(big?.55:.3)*(.5+u*.8),j?-1:1,0,0,Math.sin(u*3.14)*.3)}})};
+  const blown=(g,t,yA,yB)=>{if(A.tumble)for(let i=0;i<2;i++){const T_=t*(.055+i*.017)+i*.43,u=T_%1,n=T_|0,x=-60+u*770,y=HZ+14+hash(n,i,17)*14+i*250,h=Math.abs(Math.sin(u*31))*13;if(sees(y,40,yA,yB)){g.globalAlpha=.25;oval(g,"#3c2018",x,y,9,2);part(g,"tumble",x,y-7-h,.75+i*.35,1,0,u*42)}}
+    if(A.leaf)for(let i=0;i<12;i++){const u=(t*(.06+hash(i,1,19)*.05)+hash(i,2,19))%1,x=-20+u*690,y=-10+hash(i,3,19)*420+Math.sin(t*1.6+i*2)*12+u*40;if(sees(y+4,8,yA,yB))part(g,"leaf",x,y,.55+hash(i,4,19)*.35,Math.cos(t*2.3+i)>0?1:-1,0,t*1.7+i*2,Math.min(1,u*8,(1-u)*8))}};
+  return{near:P.deck?{at(){}}:G,wood,whole(g,t,cam,yA,yB){const px=-cam*.02;g.globalAlpha=1;g.imageSmoothingEnabled=true;
+    if(!wood){still(g,"p-sky",-TOP,P.top?HZ:40,TOP,g=>{box(g,lin(g,0,-TOP,0,OY,P.top||"#1c62c8",P.sky[0],P.sky[1]),0,-TOP,W,TOP+OY+1);box(g,lin(g,0,OY,0,OY+(P.top?176:236)/U,...P.sky.slice(1)),0,OY,W,P.top?180:99)});
       if(yA<HZ)for(const c of CL)if(c.y<yB&&c.y+c.c.h>yA)crisp(g,c.c,((c.x+t*c.v)%960+960)%960-250+px,c.y);
-      if(yA<20&&yB>0)birds(g,t)}
+      if(P.top)hillsky(g,t,yA,yB);else if(yA<20&&yB>0)birds(g,t)}
     still(g,"p-pic",OY,H+BOT,TOP,g=>{g.imageSmoothingQuality="high";g.drawImage(P.im,0,OY,P.im.width/U,P.im.height/U)});
     for(const[x,y,w,h]of P.flags){const Y=y/U+OY;if(yA<Y+h+3&&yB>Y-3)flag(g,x/U+.4,Y,w,h,"#f0505c","#b02c48",t+x)}
     if(wood){
@@ -231,11 +258,13 @@ function paintedScene(P){const pc=P.grass.map(hx),G=grass(pc,50,[]);G.set.forEac
       for(const q of J.p){const y=q[3]/U+OY;if(y-1<yB&&y+q[5]/U>yA)bit(g,q,0,wind(q[2]/U,y,t)*(q[3]>1400?1.9:.9))}
       for(const[x,y,r]of J.g){const X=x/U,Y=y/U+OY,R=r/U*1.7;if(Y-R<yB&&Y+R>yA){g.save();g.globalCompositeOperation="lighter";glow(g,X,Y,R*(1+.12*Math.sin(t*1.6+x)),`rgba(70,170,255,${.3+.24*Math.sin(t*1.6+x)})`);g.restore();for(let i=0;i<4;i++){const k=(t*.16+i/4+x*.01)%1;if(Y-k*22<yB&&Y-k*22>yA-2){g.globalAlpha=Math.sin(k*3.14)*.9;box(g,"#a8e4ff",X+Math.sin(t*1.1+i*2.4+x)*R*.5,Y-k*22,1,1);g.globalAlpha=1}}}}
     }else for(let i=P.n;i<P.b.length;i++){const q=P.b[i],y=q[3]/U+OY;if(y<yB&&y+q[5]/U>yA)bit(g,q,0,wind(q[2]/U,0,t)*1.6)}
+    if(P.top)stood(g,t,yA,yB);
     rl_(g,t,yA,yB);
     for(const q of TU)if(q[1]>yA-1&&q[1]-16<yB)sway(g,small[q[2]][q[3]],q[0],q[1],wind(q[0],q[1],t)*(1+q[2]*.35)*q[4],q[4]);
-    for(const[x,y,l]of blade)if(y>yA-2&&y<yB+2){const a=Math.pow(Math.max(0,Math.sin(x*.016+y*.006-t*.75)),8);if(a>.08&&!(y>HZ+46&&y<HZ+126)){g.globalAlpha=a*.62;box(g,wood?"#a8dc64":"#e4f890",x+a*7,y,l,.9);box(g,wood?"#a8dc64":"#e4f890",x+a*7+l*.5,y-1,l*.6,.9);g.globalAlpha=1}}
+    if(!P.deck)for(const[x,y,l]of blade)if(y>yA-2&&y<yB+2){const a=Math.pow(Math.max(0,Math.sin(x*.016+y*.006-t*.75)),8);if(a>.08&&!(y>HZ+46&&y<HZ+126)){g.globalAlpha=a*.62;box(g,wood?"#a8dc64":P.blade||"#e4f890",x+a*7,y,l,.9);box(g,wood?"#a8dc64":P.blade||"#e4f890",x+a*7+l*.5,y-1,l*.6,.9);g.globalAlpha=1}}
     for(let i=0;i<P.n;i++){const q=P.b[i],y=(q[3]+q[5])/U+OY;if(y>yA-1&&y-q[5]/U<yB)bit(g,q,wind(q[2]/U,y,t)*(.4+(y-HZ)/260),0)}
-    if(yA<HZ+110)flit(g,t,wood?4:7)}}}
+    if(P.top)blown(g,t,yA,yB);
+    if(yA<HZ+110&&!P.deck&&!P.calm)flit(g,t,wood?4:7)}}}
 const rl_=(g,t,yA,yB)=>{if(HZ+4>yB||HZ+134<yA)return;g.globalAlpha=.3;for(let X=((t*9)%512)-512;X<W;X+=512)crisp(g,shade,X,HZ+4);g.globalAlpha=1};
 const FR={},FILM=film("fight",W,TOP+H+BOT,3);
 return{kit:{fbm,vn,hash,ramp,css,tint,ss,soft,art,put,poly,oval,lin,glow,pal,cl,cv,box,wind,fire,flag,sway,crown,pine,GR,TREE,grass},make,keep,colours,hide(){FILM.hide();for(const k in FR)FR[k].hidden=true},season:undefined,grass,GR,wind,shade,ripple,get hot(){return hot()},W,H,TOP,BOT,HZ}})();
