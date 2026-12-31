@@ -48,7 +48,7 @@ alden:[["bolt","Hooves Like Weather","combo",["Storm at the Gate","fall",R,1,{st
 runa:[["ice","Tracks in Fresh Snow","combo3",["White Pack","calling",A,.68,{chill:1}],["North Wind's Teeth","spiral",O,1.6,{leech:5}]],
       ["steel","Mine, and Mine","combo",["Circle the Little Ones","circle",R,.95,{leech:4}],["Under One Moon","crossing",O,1.55,{ward:2}],["The Pack Is Here","herd",A,.68,{leech:2}]]],
 kesh:[["fire","Paws on Hot Stone","combo2",["Highest Rock","fall",R,1,{burn:1}],["Noon on Every Side","bloom",A,.72,{burn:1}]],
-      ["shade","Only the Tail","combo",["Two Lamps Moving","crossing",O,1.65,{again:1}],["Night Comes Down","herd",A,.72,{chill:1}]]],
+      ["shade","Left Hand, Right Hand","combo",["Two Lamps Moving","crossing",O,1.65,{again:1}],["Night Comes Down","herd",A,.72,{chill:1}]]],
 vesna:[["fire","Three Hot Breaths","combo",["Falling Coal","fall",R,1.05,{burn:1}],["Sky of Cinders","rain",A,.68,{burn:1}]],
        ["bolt","Thunder First","combo3",["Out of the Black","calling",R,1,{stun:1}],["Eye of It","spiral",O,1.6,{chill:2}],["Rain With Teeth","bloom",A,.72,{chill:1}]]],
 elowen:[["light","Good Morning to You","combo2",["Sunrise Over Everyone","calling",A,.64,{breath:3}],["Halo of Feathers","orbit",R,.95,{ward:1}]],
@@ -58,7 +58,7 @@ garrick:[["bolt","Hammer, Tongs, Hammer","combo3",["Forge of Heaven","fall",R,1,
 rafe:[["crimson","Teeth, Then Regret","combo3",["Red Tide Rising","circle",R,1,{leech:3}]],
       ["steel","Short Chain","combo",["Counting to Ten","breaker",O,1.45,{ward:2,leech:4}],["Ten","sweep",A,.68,{leech:2}]]]}})();
 // the kits are laid over the classes: everything about a class that is not listed here stays as it was
-for(const c in KIT)KIT[c].forEach((k,i)=>{const w=ADV[c][i],b=CLS[c],[el,fin,move,...L]=k,sk=L.map(([n,scene,area,pw,f],j)=>{const o=b.sk[j]||{ap:2,an:"special"};
+for(const c in KIT)KIT[c].forEach((k,i)=>{const w=ADV[c][i],b=AFOOT[c]===i?{...CLS[c],art:c+"_f",big:0,fly:0}:CLS[c],[el,fin,move,...L]=k,sk=L.map(([n,scene,area,pw,f],j)=>{const o=b.sk[j]||{ap:2,an:"special"};
     if(!pw)return{...o,n,pw:0,area:area||o.area,f:{...f,once:1},show:"word"};return{...o,n,pw,area,f,show:scene===null?o.show:/^special/.test(scene)?undefined:"v"+j,...(/^special/.test(scene||"")?{an:scene}:{})}});
   w.el=el;w.kit={...b,sk,cs:fin?[fin,move]:b.cs}});
 /* and before any path is taken, everybody knows at least one way to deal with a crowd: [element, name, scene, whom it hits, power, what else] */
@@ -87,7 +87,7 @@ juno:[{n:"Long rifle",f:{back:2}},{n:"Pepper gun and sabre",f:{crit:6}}],hilda:[
 hunter:[{n:"Crossbow and falcon",f:{pierce:1}},{n:"Living bow",f:{dodge:5}}],ysra:[{n:"Katana and short sword",f:{crit:6}},{n:"Chained sickles",f:{first:2}}],odalys:[{n:"Five hidden weapons",f:{crit:6}},{n:"Green baton",f:{ward:1}}],
 brannic:[{n:"Iron tonfa",f:{hide:1}},{n:"Stone gauntlets",f:{crit:6}}],casimir:[{n:"Banner glaive",f:{hit:8}},{n:"Twin black glaives",f:{first:2}}],sorrel:[{n:"Blossom fans",f:{ward:1}},{n:"Steel fans",f:{pierce:1}}],
 cleric:[{n:"Star staff",f:{dodge:5}},{n:"Fire staff",f:{ward:1}}],mage:[{n:"Scorched book",f:{pierce:1}},{n:"Silver book and pen",f:{hit:8}}],alden:[{n:"Tournament lance",f:{pierce:1}},{w:"sword",n:"Broad sword and shield",f:{hide:1}}],
-runa:[{n:"Ice axe",f:{crit:6}},{n:"Two hand axes",f:{hit:8}}],kesh:[{n:"Golden sabre",f:{crit:6}},{n:"Twin dark blades",f:{first:2}}],vesna:[{n:"Barbed lance",f:{pierce:1}},{n:"Trident",f:{hit:8}}],
+runa:[{n:"Ice axe",f:{crit:6}},{n:"Two hand axes",f:{hit:8}}],kesh:[{n:"Golden sabre",f:{crit:6}},{n:"Twin black sabres",f:{first:2}}],vesna:[{n:"Barbed lance",f:{pierce:1}},{n:"Trident",f:{hit:8}}],
 elowen:[{w:"axe",n:"Morning star",f:{crit:6}},{n:"Thin curved sword",f:{dodge:5}}],garrick:[{n:"War hammer",f:{pierce:1}},{w:"lance",n:"Spear and round shield",f:{ward:1}}],rafe:[{n:"Great steel claws",f:{crit:6}},{n:"Silver claws",f:{dodge:5}}]};
 for(const c in ARMS)ARMS[c].forEach((a,i)=>{const w=ADV[c][i];w.arm=a;a.k=a.w||CLS[c].w;w.kit={...(w.kit||CLS[c]),w:a.k}});
 const KINDS={sword:"Sword",lance:"Lance",axe:"Axe"},

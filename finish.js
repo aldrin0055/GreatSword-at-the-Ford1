@@ -46,7 +46,7 @@ alden:["Full Tilt",async K=>{const t=K.T[0],y=K.v.y;await back(K,70,230);K.P(12)
 // frozen where they stand, and then bitten
 runa:["Midwinter Bite",async K=>{const t=K.T[0];K.el("ice");K.P(8);K.S("howl",{rate:1.1,vol:.7});K.freezeIn(t,520);await K.w(210);K.jaws(t.x,t.y-26,44,640);K.P(12);await K.w(280);K.P(22);K.S("claw",{rate:.8});K.shatter(t.x,t.y-H);K.quake(220);K.finish(t);await K.w(420)}],
 // two eyes, then stripes
-kesh:["Stripes",async K=>{const t=K.T[0];K.dim(.68);K.P(12);K.eyes(t.x-K.s*4,t.y-74,520);K.S("growl",{rate:.8});await K.w(300);K.P(6);K.rake(t.x,t.y-H,.6*K.s,.8);K.hit(t,0,2);await K.w(130);K.P(22);K.rake(t.x,t.y-H,-.5*K.s,1.15);K.quake(200);K.finish(t);await K.w(420)}],
+kesh:["Stripes",async K=>{const t=K.T[0];K.dim(.68);const cut_=(x,y,a,z)=>{if(K.v?.m.adv!==1)return K.rake(x,y,a,z);for(const d of[-1,1])K.cut(x,y+d*5,a+d*.24,58*z,320);K.S("sword",{rate:.9,every:0})};K.P(12);K.eyes(t.x-K.s*4,t.y-74,520);K.S("growl",{rate:.8});await K.w(300);K.P(6);cut_(t.x,t.y-H,.6*K.s,.8);K.hit(t,0,2);await K.w(130);K.P(22);cut_(t.x,t.y-H,-.5*K.s,1.15);K.quake(200);K.finish(t);await K.w(420)}],
 // close enough to feel the wyvern breathe in
 vesna:["Furnace Kiss",async K=>{const t=K.T[0];K.el("fire");K.P(21);K.dim(.5);await K.w(210);K.P(22);K.breath(()=>[K.v.x-K.s*26,K.v.y-38],t,560);await K.w(110);K.hit(t,0,3);await K.w(110);K.hit(t,1,3);await K.w(120);K.fireline(t.x,t.y,t.x-K.s*110,t.y,760);K.quake(200);K.finish(t);await K.w(440)}],
 // wings open, and one feather longer than a lance

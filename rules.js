@@ -116,7 +116,9 @@ const MOUNT=/^(alden|runa|kesh|vesna|elowen|garrick)$/;
 const FOOT={alden:["Lancer","A knight still waiting for a horse, with a long lance and a shield for his friends","Shield and Lance","horse"],runa:["Axe hunter","Hunts beside others, and listens for the wolves","Pack Tactics","great wolf"],kesh:["Sabre dancer","Strikes first and hard, then strikes back when hit","Twin Fangs","tiger"],
   vesna:["Red lancer","Her spear reaches past the front line. She has seen something with wings","Spear Sweep","wyvern"],elowen:["White squire","Quick with a sword and hard to hit with magic","Feather Dance","pegasus"],garrick:["Oak guard","A broad axe that covers the people beside it","Hammer Fall","gryphon"]};
 for(const k in FOOT){const[c,about,cs,ride]=FOOT[k];FOOT[k]={...CLS[k],c,about,ride,art:k+"_f",big:0,fly:0,cs:[cs,CLS[k].cs[1]]}}
-const riding=m=>MOUNT.test(m.cls)&&!!(m.art||rankOf(m));
+/* second classes that go on without an animal, with a new kind of weapon instead */
+const AFOOT={kesh:1},afoot=m=>!m.art&&m.adv!=null&&AFOOT[m.cls]===m.adv;
+const riding=m=>MOUNT.test(m.cls)&&!!(m.art||rankOf(m))&&!afoot(m);
 /* one team order a battle, bought with valor in the formation screen */
 /* an order has three strengths, one valor each, and holds for the whole fight */
 const ORDERS={wall:{n:"Shield wall",c:1,d:["First blows do half damage","More blows halved, +1 defence","Most blows halved, +2 defence"]},circle:{n:"Healing circle",c:1,d:["Heals a fifth when badly hurt","Heals a quarter, twice a round","Same, and saves one life"]},cry:{n:"War cry",c:1,d:["Everyone hits 3 harder","Hit 5 harder, some aura","Hit 6 harder, half an aura"]}},
@@ -352,7 +354,7 @@ function merge(keep,gone){for(const m of alive(gone)){const taken=new Set(keep.m
 function part(units,id){for(const q of units){if(q.foe)continue;const back=q.m.filter(m=>m.was&&(!id||m.was.u===id));if(!back.length)continue;q.m=q.m.filter(m=>!back.includes(m));for(const m of back){const u=units.find(u=>u.id===m.was.u);m.slot=m.was.s;delete m.was;u.m.push(m);delete u.into}}
   for(const q of units)if(!q.foe){const k={ren:"ren",mira:"mira",doran:"doran",sylv:"sylv"}[q.id];q.m.sort((a,b)=>(b.cls===k)-(a.cls===k));dress(q.m)}return units}
 const alive=q=>q.m.filter(m=>m.hp>0), hpOf=q=>q.m.reduce((s,m)=>s+m.hp,0), maxOf=q=>q.m.reduce((s,m)=>s+m.max,0), head=q=>q.m.find(m=>m.hp>0)||q.m[0];
-const live=f=>S.units.filter(u=>hpOf(u)>0&&u.foe===f), cls=m=>FOOT[m.cls]&&!riding(m)?FOOT[m.cls]:(m.adv===0||m.adv===1)&&ADV[m.cls]?.[m.adv]?.kit||CLS[m.cls], wpn=m=>TYPE[cls(m).w], title=q=>q.foe?q.name:q.name+"'s squad", gap=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.2);
+const live=f=>S.units.filter(u=>hpOf(u)>0&&u.foe===f), cls=m=>FOOT[m.cls]&&!riding(m)&&!afoot(m)?FOOT[m.cls]:(m.adv===0||m.adv===1)&&ADV[m.cls]?.[m.adv]?.kit||CLS[m.cls], wpn=m=>TYPE[cls(m).w], title=q=>q.foe?q.name:q.name+"'s squad", gap=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.2);
 
 /* What to expect: the same fight rolled many times, as a range and a chance to win. The real one gets its own roll. */
 function odds(A,D){const N=24,R=Array.from({length:N},(_,i)=>sim(A,D,false,i+1)),out={hp:{},dealt:{},range:{},win:0},mean=L=>Math.round(L.reduce((a,b)=>a+b,0)/N);
