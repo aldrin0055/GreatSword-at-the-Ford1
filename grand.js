@@ -165,7 +165,7 @@ doran_a0:["ice",["fall","crag",2.4],["run","crag",1.35,4],["rain","crag",1.1,9]]
 hunter_a0:["gilt",["dive","hawk_",1.25],["dive","hawk_",1.05,2],["dive","hawk_",.95,4]],hunter_a1:["leaf",["rise","trunk",.95,3],["run","wolf",1.3,5],["run","wolf",1.3,7]],
 sylv_a0:["steel",["fall","dart",3.6],["shot",0,1,1,"dart",4],["rain","dart",1.7,22]],sylv_a1:["ice",["fall","feather",3],["dive","hawk_",.85,4],["storm","feather",1.5,12]],
 rafe_a0:["crimson",["jaw",0,1.3],["rake",0,1.35],["rake",0,1.6]],rafe_a1:["steel",["jaw",0,1.2],["run","wolf",1.4,4],["run","wolf",1.4,6]],
-alden_a0:["bolt",["fall","spear_",2],["run","horse_",1.05,4],["run","horse_",1.05,6]],alden_a1:["ward",["fall","tower",2.8],["clap","tower",2],["rise","tower",1.5,8]],
+alden_a0:["bolt",["fall","spear_",2],["run","horse_",1.05,4],["run","horse_",1.05,6]],alden_a1:["ward",["fall","axe_",2.3],["clap","gate",1.3],["rise","axe_",1.3,8]],
 runa_a0:["ice",["jaw",0,1.3],["run","wolf",1.4,5],["run","wolf",1.4,8]],runa_a1:["leaf",["jaw",0,1.35],["ring","wolf",.95,6],["run","wolf",1.5,7]],
 kesh_a0:["light",["dive","cat_",1.15],["rake",0,1.4],["run","cat_",1,4]],kesh_a1:["shade",["cross","blade",3.8],["scythe",0,1.7,2],["storm","blade",1.8,12]],
 vesna_a0:["fire",["dive","hawk_",1.4],["dive","hawk_",1.15,2],["rain","crag",.8,13]],vesna_a1:["bolt",["fall","blade",2.3],["ring","blade",1.6,9],["storm","dart",1.7,14]],

@@ -44,7 +44,7 @@ cleric:[["star","","",["Hush, All of You",0,"foes",0,{weak:2}]],["light","","",[
 mage:[["fire","Underlined Twice","combo2",["Chapter of Ashes","volley",R,.95,{burn:1}],["Spark in the Margin","spiral",O,1.5,{burn:2}],["Library Fire","rain",A,.62,{burn:1}]],
       ["ice","Footnote","combo3",["Long Winter's Reading","surge",L,1.21,{chill:2}],["Frozen Mid-Sentence","mark",O,1.65,{stun:1}],["Snow on the Pages","orbit",A,.58,{chill:1}]]],
 alden:[["bolt","Hooves Like Weather","combo",["Storm at the Gate","fall",R,1,{stun:1}],["Split the Sky","sever",O,1.7,{last:1.3}],["Ride With Me",0,0,0,{up:3,regroup:1}]],
-       ["ward","Toll Paid","combo3",["Nobody Passes","surge",L,1.05,{ward:2}],["Milestone","breaker",O,1.45,{ward:2}],["Close Ranks",0,0,0,{firm:2,ward:1,regroup:1}]]],
+       ["ward","Toll Paid","combo3",["Nobody Passes","surge",L,1.05,{ward:2}],["Milestone","breaker",O,1.5,{ward:2,stun:1}],["Close Ranks",0,0,0,{firm:2,ward:1,regroup:1}]]],
 runa:[["ice","Tracks in Fresh Snow","combo3",["White Pack","calling",A,.68,{chill:1}],["North Wind's Teeth","spiral",O,1.6,{leech:5}]],
       ["steel","Mine, and Mine","combo",["Circle the Little Ones","circle",R,.95,{leech:4}],["Under One Moon","crossing",O,1.55,{ward:2}],["The Pack Is Here","herd",A,.68,{leech:2}]]],
 kesh:[["fire","Paws on Hot Stone","combo2",["Highest Rock","fall",R,1,{burn:1}],["Noon on Every Side","bloom",A,.72,{burn:1}]],
@@ -86,7 +86,7 @@ tao:[{n:"Bronze fists",f:{crit:6}},{n:"Arm blades",f:{dodge:5}}],corvin:[{n:"Jag
 juno:[{n:"Long rifle",f:{back:2}},{n:"Pepper gun and sabre",f:{crit:6}}],hilda:[{w:"lance",n:"Sun spear and shield",f:{ward:1}},{n:"Two-handed hammer",f:{pierce:1}}],zeph:[{n:"Star sword",f:{crit:6}},{n:"Rune sword",f:{ward:1}}],
 hunter:[{n:"Crossbow and falcon",f:{pierce:1}},{n:"Living bow",f:{dodge:5}}],ysra:[{n:"Katana and short sword",f:{crit:6}},{n:"Chained sickles",f:{first:2}}],odalys:[{n:"Five hidden weapons",f:{crit:6}},{n:"Green baton",f:{ward:1}}],
 brannic:[{n:"Iron tonfa",f:{hide:1}},{n:"Stone gauntlets",f:{crit:6}}],casimir:[{n:"Banner glaive",f:{hit:8}},{n:"Twin black glaives",f:{first:2}}],sorrel:[{n:"Blossom fans",f:{ward:1}},{n:"Steel fans",f:{pierce:1}}],
-cleric:[{n:"Star staff",f:{dodge:5}},{n:"Fire staff",f:{ward:1}}],mage:[{n:"Scorched book",f:{pierce:1}},{n:"Silver book and pen",f:{hit:8}}],alden:[{n:"Tournament lance",f:{pierce:1}},{w:"sword",n:"Broad sword and shield",f:{hide:1}}],
+cleric:[{n:"Star staff",f:{dodge:5}},{n:"Fire staff",f:{ward:1}}],mage:[{n:"Scorched book",f:{pierce:1}},{n:"Silver book and pen",f:{hit:8}}],alden:[{n:"Tournament lance",f:{pierce:1}},{w:"axe",n:"Halberd and road lantern",f:{hide:1}}],
 runa:[{n:"Ice axe",f:{crit:6}},{n:"Two hand axes",f:{hit:8}}],kesh:[{n:"Golden sabre",f:{crit:6}},{n:"Twin black sabres",f:{first:2}}],vesna:[{n:"Barbed lance",f:{pierce:1}},{n:"Whip sword",f:{hit:8}}],
 elowen:[{w:"axe",n:"Morning star",f:{crit:6}},{n:"Thin curved sword",f:{dodge:5}}],garrick:[{n:"War hammer",f:{pierce:1}},{w:"lance",n:"Spear and round shield",f:{ward:1}}],rafe:[{n:"Great steel claws",f:{crit:6}},{n:"Silver claws",f:{dodge:5}}]};
 for(const c in ARMS)ARMS[c].forEach((a,i)=>{const w=ADV[c][i];w.arm=a;a.k=a.w||CLS[c].w;w.kit={...(w.kit||CLS[c]),w:a.k}});
