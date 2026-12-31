@@ -168,7 +168,7 @@ rafe_a0:["crimson",["jaw",0,1.3],["rake",0,1.35],["rake",0,1.6]],rafe_a1:["steel
 alden_a0:["bolt",["fall","spear_",2],["run","horse_",1.05,4],["run","horse_",1.05,6]],alden_a1:["ward",["fall","tower",2.8],["clap","tower",2],["rise","tower",1.5,8]],
 runa_a0:["ice",["jaw",0,1.3],["run","wolf",1.4,5],["run","wolf",1.4,8]],runa_a1:["leaf",["jaw",0,1.35],["ring","wolf",.95,6],["run","wolf",1.5,7]],
 kesh_a0:["light",["dive","cat_",1.15],["rake",0,1.4],["run","cat_",1,4]],kesh_a1:["shade",["cross","blade",3.8],["scythe",0,1.7,2],["storm","blade",1.8,12]],
-vesna_a0:["fire",["dive","hawk_",1.4],["dive","hawk_",1.15,2],["rain","crag",.8,13]],vesna_a1:["bolt",["fall","spear_",2.2],["dive","hawk_",1.15,2],["storm","glass",1.4,12]],
+vesna_a0:["fire",["dive","hawk_",1.4],["dive","hawk_",1.15,2],["rain","crag",.8,13]],vesna_a1:["bolt",["fall","blade",2.3],["ring","blade",1.6,9],["storm","dart",1.7,14]],
 elowen_a0:["light",["fall","feather",3.4],["bloom","feather",1.7,9],["rain","feather",1.5,18]],elowen_a1:["gale",["cross","feather",3],["dive","hawk_",.95,3],["storm","feather",1.5,14]],
 garrick_a0:["bolt",["fall","anvil",2.4],["swing","anvil",2],["fall","anvil",1.9]],garrick_a1:["quake",["fall","crag",2.3],["clap","gate",1.6],["storm","feather",1.6,12]],
 isla_a0:["ward",["ring","glass",1.6,8],["clap","glass",3.4],["storm","glass",1.5,12]],isla_a1:["petal",["bloom","blade",1.9,7],["storm","blade",1.4,9],["rain","blade",1.5,18]],

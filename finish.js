@@ -48,6 +48,7 @@ runa:["Midwinter Bite",async K=>{const t=K.T[0];K.el("ice");K.P(8);K.S("howl",{r
 // two eyes, then stripes
 kesh:["Stripes",async K=>{const t=K.T[0];K.dim(.68);const cut_=(x,y,a,z)=>{if(K.v?.m.adv!==1)return K.rake(x,y,a,z);for(const d of[-1,1])K.cut(x,y+d*5,a+d*.24,58*z,320);K.S("sword",{rate:.9,every:0})};K.P(12);K.eyes(t.x-K.s*4,t.y-74,520);K.S("growl",{rate:.8});await K.w(300);K.P(6);cut_(t.x,t.y-H,.6*K.s,.8);K.hit(t,0,2);await K.w(130);K.P(22);cut_(t.x,t.y-H,-.5*K.s,1.15);K.quake(200);K.finish(t);await K.w(420)}],
 // close enough to feel the wyvern breathe in
+vesna_a1:["Come Here",async K=>{const t=K.T[0],{s,v}=K;K.el("bolt");await back(K,70,150);K.P(5);const o=whip_(K,3600);o.x=v.x+s*30;o.y=v.y-84;await o.out(120);K.P(6);K.S("swingbig",{rate:1.1});await o.to(t.x-s*16,t.y-H,110,-34);K.S("lash",{rate:1.1,every:0});K.hit(t,0,3);K.P(12);K.S("taut",{rate:1});await K.w(130);K.push(t,-46,170);K.hit(t,1,3);o.home(130);await K.w(120);K.P(22);K.S("great",{rate:.95});K.S("thunder",{rate:.9,every:0});K.cut(t.x,t.y-H,-.5*s,62,420);K.bolt(t.x,t.y-190,t.x,t.y-6,360,5);K.crack(t.x,t.y,34);K.finish(t);await K.w(420)}],
 vesna:["Furnace Kiss",async K=>{const t=K.T[0];K.el("fire");K.P(21);K.dim(.5);await K.w(210);K.P(22);K.breath(()=>[K.v.x-K.s*26,K.v.y-38],t,560);await K.w(110);K.hit(t,0,3);await K.w(110);K.hit(t,1,3);await K.w(120);K.fireline(t.x,t.y,t.x-K.s*110,t.y,760);K.quake(200);K.finish(t);await K.w(440)}],
 // wings open, and one feather longer than a lance
 // he hands the letter over, politely. Only the seal is heavy
@@ -76,4 +77,4 @@ lance:["Run Through",async K=>{const t=K.T[0];await back(K,34,150);K.P(12);await
 axe:["Skull Crack",async K=>{const t=K.T[0];K.P(21);K.S("roar",{rate:1.2,vol:.6});await K.w(220);K.P(16);await K.rise(40,130);K.P(17);await K.fall(90);K.P(22);K.crack(t.x,t.y,40);K.ring(t.x,t.y,50);for(const d of[-18,18])K.rock(t.x+d,t.y+2,.9);K.quake(240);K.finish(t);await K.w(400)}],
 fist:["Haymaker",async K=>{const t=K.T[0];K.P(5);K.S("roar",{rate:1.1,vol:.5});await K.w(260);K.P(22);K.punch(t.x+K.s*6,t.y-H,2.2);K.ring(t.x,t.y-H,44,0,1);K.quake(230);K.finish(t);await K.w(390)}],
 claw:["Savage Rend",async K=>{const t=K.T[0];K.P(6);K.claws(t.x,t.y-H,.7,1.2);K.hit(t,0,3);await K.w(95);K.P(20);K.claws(t.x,t.y-H,-.7,1.3);K.hit(t,1,3);await K.w(120);K.P(5);await K.w(90);K.P(22);K.claws(t.x,t.y-H,.1,2.1);K.quake(170);K.finish(t);await K.w(390)}],
-of(m){return(FOOT[m.cls]&&!riding(m)?null:(rankOf(m)&&this[m.cls+"_a"+m.adv])||this[m.cls])||this[cls(m).w]||this.sword}}})();
+of(m){return(FOOT[m.cls]&&!riding(m)?afoot(m)&&this[m.cls+"_a"+m.adv]:(rankOf(m)&&this[m.cls+"_a"+m.adv])||this[m.cls])||this[cls(m).w]||this.sword}}})();

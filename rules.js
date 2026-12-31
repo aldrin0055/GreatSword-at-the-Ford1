@@ -117,7 +117,7 @@ const FOOT={alden:["Lancer","A knight still waiting for a horse, with a long lan
   vesna:["Red lancer","Her spear reaches past the front line. She has seen something with wings","Spear Sweep","wyvern"],elowen:["White squire","Quick with a sword and hard to hit with magic","Feather Dance","pegasus"],garrick:["Oak guard","A broad axe that covers the people beside it","Hammer Fall","gryphon"]};
 for(const k in FOOT){const[c,about,cs,ride]=FOOT[k];FOOT[k]={...CLS[k],c,about,ride,art:k+"_f",big:0,fly:0,cs:[cs,CLS[k].cs[1]]}}
 /* second classes that go on without an animal, with a new kind of weapon instead */
-const AFOOT={kesh:1},afoot=m=>!m.art&&m.adv!=null&&AFOOT[m.cls]===m.adv;
+const AFOOT={kesh:1,vesna:1},afoot=m=>!m.art&&m.adv!=null&&AFOOT[m.cls]===m.adv;
 const riding=m=>MOUNT.test(m.cls)&&!!(m.art||rankOf(m))&&!afoot(m);
 /* one team order a battle, bought with valor in the formation screen */
 /* an order has three strengths, one valor each, and holds for the whole fight */
