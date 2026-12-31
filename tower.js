@@ -86,7 +86,7 @@ const relieve=()=>{const L=[];for(const a of me().m.filter(m=>m.hp<=0)){const b=
 const grow=()=>{const L=[];for(const m of all()){const hp=m.hp,mx=m.max;trained(m,(m.lv||1)+1);m.hp=hp>0?hp+m.max-mx:0;for(const n of skills(m))L.push(`${m.name} learns ${n}`)}return L};
 /* enemies. f: floor, big: an elite squad, which carries a mark */
 const might=(f,big)=>{return(f-1)*1.3+(big?2.2:0)+Math.max(0,f-2)**2*.092+Math.max(0,f-10)*.6};
-function foe(c,name,b,slot,f,big,king){const m=man(c,name,slot,b),n=might(f,big),k=king?1:Math.min(1.05,.58+f*.043);m.lv=1+Math.round(n);m.max=Math.round((m.max+n*3.2)*k*(f<2?.72:1)*(king?f<11?.72:f>15&&f<21?.85:.98:1));m.hp=m.max;m.str=Math.max(2,Math.round(m.str+n*.58-(f<2?2.4:f<3?1.4:king&&f<6?1:0)));m.skl+=Math.round(n*.45);m.spd+=Math.round(n*.42);m.def+=Math.round(n*.38);m.fx={};m.ms=[];return m}
+function foe(c,name,b,slot,f,big,king){const m=man(c,name,slot,b),n=might(f,big),k=king?1:Math.min(1.05,.58+f*.043);m.lv=1+Math.round(n);m.max=Math.round((m.max+n*3.2)*k*(f<2?.72:1)*(king?f<11?.72:f>15&&f<21?.85:.98:1));m.hp=m.max;m.str=Math.max(2,Math.round(m.str+n*.58-(f<2?2.4:f<3?1.4:king&&f<6?1:0)));m.skl+=Math.round(n*.45);m.spd+=Math.round(n*.42);m.def+=Math.round(n*.38);if(f>2){const g=Math.min(1,(f-2)/5);m.hp=m.max=Math.round(m.max*(1+.24*g));m.str+=Math.round(2*g)}m.fx={};m.ms=[];return m}
 const count=f=>Math.min(f<2?1:f<3?2:f<6?3:f<9?4:f<12?5:f<15?6:f<18?7:f<21?8:9,me().m.length+(f<4?0:f<9?1:f<16?2:3));
 // the more of them there are, the less each one is; a horde is mostly noise
 const thin=(m,h,s,slow)=>{for(const q of m){q.max=q.hp=Math.max(6,Math.round(q.max*h));q.str=Math.max(2,Math.round(q.str*s));if(slow&&cls(q).ap>1)q.fx.ap=-1}return m};

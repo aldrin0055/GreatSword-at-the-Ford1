@@ -9,34 +9,34 @@ ren:[["violet","Dusk on Both Edges","combo2",["Violet Crossing","special1",L,1.1
 mira:[["light","Three Sunrises","combo3",["First Light","sever",O,1.7,{last:1.35}],["Roll of Dawn","calling",R,.9,{burn:1}]],
       ["wax","Left, Right, Together","combo2",["Flags Forward","crossing",L,1.15,{ward:1}],["Dance of the Colours","circle",R,.85,{breath:3}]]],
 doran:[["ice","Snow Off the Roof","combo3",["White Slope","surge",L,1.1,{chill:2}],["Cornice","fall",R,.95,{stun:1}]],
-       ["leaf","Knock on Wood","combo",["Root and Stone","breaker",O,1.5,{ward:2}],["Green Wall","surge",R,.95,{leech:4}]]],
-sylv:[["steel","Between Two Breaths","combo",["Moonlit Line","snipe",L,1.2,{chill:1}],["No Second Arrow","mark",O,1.75,{again:1}]],
+       ["leaf","Knock on Wood","combo",["Root and Stone","breaker",O,1.5,{ward:2}],["Green Wall","surge",R,.95,{leech:4}],["Whole Forest at Once","bloom",A,.62,{burn:1}]]],
+sylv:[["steel","Between Two Breaths","combo",["Moonlit Line","snipe",L,1.2,{chill:1}],["No Second Arrow","mark",O,1.75,{again:1}],["Every Star Has a Name","rain",A,.66,{last:1.3}]],
       ["ice","Down Like Weather","combo2",["Cloudburst","rain",A,.68,{burn:1}],["Migrating Birds","volley",R,1,{haste:1}]]],
-guard:[["ward","Closing the Portcullis","combo3",["Four Walls","breaker",O,1.3,{ward:1,stun:1}],["Everyone Behind Me",0,0,0,{regroup:1,ward:1,firm:1}]],
+guard:[["ward","Closing the Portcullis","combo3",["Four Walls","breaker",O,1.3,{ward:1,stun:1}],["Everyone Behind Me",0,0,0,{regroup:1,ward:1,firm:1}],["The Wall Falls Forward","roof",R,.85,{chill:1}]],
        ["gilt","Quarter Past","combo",["Relief of the Guard","crossing",L,1,{ward:1}],["Double the Watch",0,0,0,{regroup:1,ward:1,up:2}]]],
 isla:[["glass","Which One Was Me","combo",["Hall of Mirrors","crossing",R,1,{again:1,chill:1}]],
-      ["petal","Thorn Last","combo2",["Pressed Flower","sever",O,1.7,{last:1.4}]]],
-tao:[["bolt","Clap of Three","combo3",["Weather in the Hands","circle",R,.95,{stun:1}]],
-     ["steel","Both Arms at Once","combo",["Fold and Hold","mantis",O,1.45,{ward:2,leech:4}]]],
+      ["petal","Thorn Last","combo2",["Pressed Flower","sever",O,1.7,{last:1.4}],["Garden of Knives","herd",A,.72,{again:1}]]],
+tao:[["bolt","Clap of Three","combo3",["Weather in the Hands","circle",R,.95,{stun:1}],["Thunder Lets Go","roof",A,.68,{burn:1}]],
+     ["steel","Both Arms at Once","combo",["Fold and Hold","mantis",O,1.45,{ward:2,leech:4}],["Tall Grass, Two Blades","herd",A,.66,{chill:1}]]],
 corvin:[["shade","Third Row, Fourth Row","combo3",["Reaping by Moonlight","circle",R,1.18,{leech:4}],["Nothing Left Standing","sever",O,1.78,{last:1.4}]],
         ["lamp","Last Door on the Left","combo",["Lamplighter","orbit",A,.73,{chill:1}],["Slow Procession","crossing",L,1.24,{leech:5}]]],
 celeste:[["star","Quicker Than Wishing","combo",["Tail of Light","crossing",L,1.29,{again:1}],["Falling, Beautifully","fall",O,1.85,{burn:2}]],
-         ["petal","Thank You, No","combo2",["Winter Garden","circle",R,1.09,{ward:1}],["Pin and Petal","breaker",O,1.67,{chill:2}]]],
-juno:[["gilt","Exhale","combo2",["Two Miles Out","snipe",L,1.42,{last:1.3}],["With Regards","mark",O,2.01,{stun:1}]],
+         ["petal","Thank You, No","combo2",["Winter Garden","circle",R,1.09,{ward:1}],["Pin and Petal","breaker",O,1.67,{chill:2}],["Rose Tide","sweep",A,.74,{ward:1}]]],
+juno:[["gilt","Exhale","combo2",["Two Miles Out","snipe",L,1.42,{last:1.3}],["With Regards","mark",O,2.01,{stun:1}],["Last Round for All","volley",A,.78,{burn:1}]],
       ["fire","Bang, Then Blade","combo3",["Cut and Fire","duel",R,1.05,{burn:2}],["Front and Back","duel",A,.66,{burn:1}]]],
 hilda:[["light","Bread, Then Battle","combo",["Long Summer","sunrise",A,.66,{ward:1}],["Table for Everyone",0,0,0,{firm:2,ward:2}]],
-       ["quake","Guilty on All Counts","combo3",["Sentence Passed","fall",O,1.65,{stun:1}],["Order in Here",0,0,0,{up:3,firm:1}]]],
+       ["quake","Guilty on All Counts","combo3",["Sentence Passed","fall",O,1.65,{stun:1}],["Order in Here",0,0,0,{up:3,firm:1}],["The Whole Court","bloom",A,.72,{stun:1}]]],
 zeph:[["star","Three Small Comets","combo3",["Map of the Night","orbit",A,.68,{chill:1}],["Pole Star","calling",O,1.6,{stun:1}],["Two Comets, One Tail","crossing",L,1.15,{burn:1}]],
       ["gilt","Chisel Work","combo",["Carved in Passing","circle",R,1.04,{ward:1}],["Heavy Script","breaker",O,1.65,{stun:1}],["Full Stop","fall",O,1.6,{ward:2}]]],
-hunter:[["gilt","Glove Off","combo2",["Circling High","hawk",O,1.89,{stun:1}],["Bring It Back","fetch",O,1.38,{pull:1,chill:1}]],
+hunter:[["gilt","Glove Off","combo2",["Circling High","hawk",O,1.89,{stun:1}],["Bring It Back","fetch",O,1.38,{pull:1,chill:1}],["Feathers in the Sun","rain",A,.74,{burn:1}]],
         ["leaf","Now You See Trees","combo3",["Every Bush at Once","rain",A,.64,{chill:1}],["Vine and Heel",null,O,1.15,{pull:1,burn:1}]]],
-ysra:[["ice","Snow Makes No Sound","combo",["Footprints, Then None","crossing",L,1.44,{chill:1}],["The Quiet After","sever",O,2.02,{last:1.3}]],
+ysra:[["ice","Snow Makes No Sound","combo",["Footprints, Then None","crossing",L,1.44,{chill:1}],["The Quiet After","sever",O,2.02,{last:1.3}],["First Snow","sweep",A,.76,{chill:1}]],
       ["steel","Both Ends of It","combo3",["Wide Berth","kama",R,1,{ward:1}],["Come Closer","haul",O,1.55,{stun:1,pull:1}]]],
-odalys:[["steel","And Another Thing","combo3",["Grand Opening","calling",A,.80,{burn:1}],["Six Arguments","breaker",O,1.90,{stun:1}]],
+odalys:[["steel","And Another Thing","combo3",["Grand Opening","calling",A,.80,{burn:1}],["Six Arguments","breaker",O,1.90,{stun:1}],["Clearing the Shelves","herd",R,1.1,{burn:1}]],
         ["leaf","Sign Here for It","combo",["Issue of the Day","orbit",R,.95,{ward:1}],["Inventory","spiral",O,1.5,{haste:1}]]],
 brannic:[["quake","Bolt, Bar, Chain","combo",["Second Lock","surge",R,.9,{ward:2}],["Heavy Hinges","fall",O,1.55,{stun:1}],["Not Tonight",null,O,1.3,{push:1,chill:2}]],
-         ["bash","And Your Hat","combo2",["Pass It On","pound",A,.68,{stun:1}],["Strike a Light","flint",O,1.65,{burn:2}],["Mind the Step","step",O,1.5,{push:1,burn:1}]]],
-casimir:[["gilt","Hear Ye","combo2",["The Royal Road","surge",L,1.2,{burn:2}],["Red Wax, Gold Seal","sever",O,1.7,{stun:1}],["Summoned to Court",null,O,1.35,{pull:1,burn:1}]],
+         ["bash","And Your Hat","combo2",["Pass It On","pound",A,.68,{stun:1}],["Strike a Light","flint",O,1.65,{burn:2}],["Mind the Step","step",O,1.5,{push:1,burn:1}],["Everybody Out","roof",R,1,{stun:1}]]],
+casimir:[["gilt","Hear Ye","combo2",["The Royal Road","surge",L,1.2,{burn:2}],["Red Wax, Gold Seal","sever",O,1.7,{stun:1}],["Summoned to Court",null,O,1.35,{pull:1,burn:1}],["News for the Whole Town","sweep",A,.74,{chill:1}]],
          ["shade","Left on the Doorstep","combo",["Both Sides of the Road","lane",R,1,{chill:1}],["Signed Twice","signed",O,1.6,{leech:5}],["Come Alone","alone",O,1.3,{pull:1,chill:2}]]],
 sorrel:[["petal","Bow, and Blossom","combo2",["Hundred Blossoms","rain",A,.55,{breath:3}],["Heron's Return","orbit",R,.8,{haste:1,breath:2}]],
         ["gale","Hem of the Storm","combo3",["Violet Squall","spiral",R,.95,{chill:1}],["Falcon's Return","mark",O,1.5,{again:1}]]],
@@ -46,21 +46,37 @@ mage:[["fire","Underlined Twice","combo2",["Chapter of Ashes","volley",R,.95,{bu
 alden:[["bolt","Hooves Like Weather","combo",["Storm at the Gate","fall",R,1,{stun:1}],["Split the Sky","sever",O,1.7,{last:1.3}],["Ride With Me",0,0,0,{up:3,regroup:1}]],
        ["ward","Toll Paid","combo3",["Nobody Passes","surge",L,1.05,{ward:2}],["Milestone","breaker",O,1.45,{ward:2}],["Close Ranks",0,0,0,{firm:2,ward:1,regroup:1}]]],
 runa:[["ice","Tracks in Fresh Snow","combo3",["White Pack","calling",A,.68,{chill:1}],["North Wind's Teeth","spiral",O,1.6,{leech:5}]],
-      ["steel","Mine, and Mine","combo",["Circle the Little Ones","circle",R,.95,{leech:4}],["Under One Moon","crossing",O,1.55,{ward:2}]]],
-kesh:[["fire","Paws on Hot Stone","combo2",["Highest Rock","fall",R,1,{burn:1}]],
-      ["shade","Only the Tail","combo",["Two Lamps Moving","crossing",O,1.65,{again:1}]]],
+      ["steel","Mine, and Mine","combo",["Circle the Little Ones","circle",R,.95,{leech:4}],["Under One Moon","crossing",O,1.55,{ward:2}],["The Pack Is Here","herd",A,.68,{leech:2}]]],
+kesh:[["fire","Paws on Hot Stone","combo2",["Highest Rock","fall",R,1,{burn:1}],["Noon on Every Side","bloom",A,.72,{burn:1}]],
+      ["shade","Only the Tail","combo",["Two Lamps Moving","crossing",O,1.65,{again:1}],["Night Comes Down","herd",A,.72,{chill:1}]]],
 vesna:[["fire","Three Hot Breaths","combo",["Falling Coal","fall",R,1.05,{burn:1}],["Sky of Cinders","rain",A,.68,{burn:1}]],
-       ["bolt","Thunder First","combo3",["Out of the Black","calling",R,1,{stun:1}],["Eye of It","spiral",O,1.6,{chill:2}]]],
+       ["bolt","Thunder First","combo3",["Out of the Black","calling",R,1,{stun:1}],["Eye of It","spiral",O,1.6,{chill:2}],["Rain With Teeth","bloom",A,.72,{chill:1}]]],
 elowen:[["light","Good Morning to You","combo2",["Sunrise Over Everyone","calling",A,.64,{breath:3}],["Halo of Feathers","orbit",R,.95,{ward:1}]],
-        ["gale","Gone Already","combo",["Nine Winds","crossing",L,1.2,{haste:1}],["Cut From the Blue","sever",O,1.65,{again:1}]]],
+        ["gale","Gone Already","combo",["Nine Winds","crossing",L,1.2,{haste:1}],["Cut From the Blue","sever",O,1.65,{again:1}],["One Long Turn","sweep",A,.72,{haste:1}]]],
 garrick:[["bolt","Hammer, Tongs, Hammer","combo3",["Forge of Heaven","fall",R,1,{stun:1}],["Sparks for All",null,A,.6,{scatter:1,burn:1}]],
-         ["quake","This Is My Roof","combo",["Nest of Stone","breaker",O,1.4,{ward:3}],["Beat of Wings",null,A,.55,{scatter:1,ward:1}]]],
+         ["quake","This Is My Roof","combo",["Nest of Stone","breaker",O,1.4,{ward:3}],["Beat of Wings",null,A,.55,{scatter:1,ward:1}],["Roof and All","roof",R,.95,{stun:1}]]],
 rafe:[["crimson","Teeth, Then Regret","combo3",["Red Tide Rising","circle",R,1,{leech:3}]],
-      ["steel","Short Chain","combo",["Counting to Ten","breaker",O,1.45,{ward:2,leech:4}]]]}})();
+      ["steel","Short Chain","combo",["Counting to Ten","breaker",O,1.45,{ward:2,leech:4}],["Ten","sweep",A,.68,{leech:2}]]]}})();
 // the kits are laid over the classes: everything about a class that is not listed here stays as it was
 for(const c in KIT)KIT[c].forEach((k,i)=>{const w=ADV[c][i],b=CLS[c],[el,fin,move,...L]=k,sk=L.map(([n,scene,area,pw,f],j)=>{const o=b.sk[j]||{ap:2,an:"special"};
     if(!pw)return{...o,n,pw:0,area:area||o.area,f:{...f,once:1},show:"word"};return{...o,n,pw,area,f,show:scene===null?o.show:/^special/.test(scene)?undefined:"v"+j,...(/^special/.test(scene||"")?{an:scene}:{})}});
   w.el=el;w.kit={...b,sk,cs:fin?[fin,move]:b.cs}});
+/* and before any path is taken, everybody knows at least one way to deal with a crowd: [element, name, scene, whom it hits, power, what else] */
+const CROWD={ren:["steel","Ford in Flood","sweep","all",.62,{burn:1}],mira:["light","All the Herons Rise","bloom","row",.95,{chill:1}],doran:["quake","Shake the Orchard","roof","all",.6,{stun:1}],sylv:["leaf","Through the Hedge","snipe","lane",1.15,{burn:1}],
+guard:["ward","Everybody Back","roof","row",.75,{ward:1}],isla:["steel","Knives for Everyone","herd","all",.64,{burn:1}],tao:["gale","Echo, Echo, Echo","sweep","row",.95,{chill:1}],corvin:["shade","Every Crow at Once","rain","all",.64,{leech:2}],
+celeste:["petal","The Whole Bouquet","herd","all",.64,{chill:1}],juno:["gilt","Everybody Duck","volley","all",.66,{burn:1}],hilda:["light","Morning Bells","bloom","all",.58,{ward:1}],hunter:["leaf","Geese in November","rain","all",.66,{chill:1}],
+ysra:["gale","Wind Across the Lake","sweep","all",.66,{burn:1}],odalys:["steel","Down the Counter","herd","lane",1.15,{burn:1}],brannic:["bash","Mind the Queue","roof","row",.85,{chill:1}],casimir:["gale","Post for Everyone","volley","all",.66,{chill:1}],
+sorrel:["petal","Paper Storm","spiral","row",.85,{chill:1}],alden:["light","Hooves in Line","sweep","row",.9,{ward:1}],runa:["ice","Howl on the Hill","bloom","all",.62,{chill:1}],kesh:["steel","Stripes Everywhere","herd","all",.64,{burn:1}],
+vesna:["fire","Smoke on the Roofs","rain","all",.66,{burn:1}],elowen:["gale","Feathers Everywhere","volley","all",.66,{chill:1}],garrick:["quake","Wings Like Doors","roof","row",.95,{stun:1}],rafe:["steel","Moon in the Water","herd","row",.95,{leech:3}]};
+for(const c in CROWD){const[,n,,area,pw,f]=CROWD[c];CLS[c].sk=[...CLS[c].sk,{n,an:"special",ap:2,pw,area,f,show:"crowd"}];if(FOOT[c])FOOT[c].sk=[...FOOT[c].sk,CLS[c].sk.at(-1)]}
+/* what the long count of simulated fights gave back to people who were falling behind: stronger skills [before a path, first path, second path],
+   and a lasting habit of n steps, by turns a harder blow and a thicker skin */
+const FAIR={
+SK:{sylv:[1.15,1.2,1],isla:[1.15,1,1.1],tao:[1.1,1,1],corvin:[1.15,1.2,1.2],celeste:[1.12,1.15,1.1],juno:[1.2,1.15,1],zeph:[1.15,1.1,1.15],hunter:[1.15,1.15,1.2],ysra:[1.15,1.15,1.05],odalys:[1.12,1.15,1],casimir:[1.12,1.15,1],sorrel:[1,1,1.12],mage:[1.2,1.15,1.2],runa:[1.08,1,1],kesh:[1.12,1,1.05],vesna:[1.15,1.1,1.1],elowen:[1.2,1.1,1.05],rafe:[1.1,1,1]},
+UP:{mira:[1,2,0],doran:[1,1,0],sylv:[5,6,3],isla:[5,2,3],tao:[3,0,2],corvin:[5,7,6],celeste:[5,6,4],juno:[7,7,2],hilda:[0,0,1],zeph:[6,4,5],hunter:[6,6,6],ysra:[7,5,3],odalys:[6,6,3],casimir:[5,5,2],sorrel:[4,4,7],cleric:[1,2,0],mage:[8,7,8],runa:[3,2,0],kesh:[4,2,2],vesna:[6,4,3],elowen:[6,3,2],garrick:[1,1,0],rafe:[3,2,1]}};
+const boonOf=n=>n?{might:(n+1)>>1,...(n>1?{tough:n>>1}:{})}:null;
+for(const c in FAIR.SK){const[a,b,d]=FAIR.SK[c],by=(L,k)=>{if(k!==1)for(const s of L)if(s.pw)s.pw=Math.round(s.pw*k*100)/100};CLS[c].sk=CLS[c].sk.map(s=>({...s}));by(CLS[c].sk,a);if(FOOT[c]){FOOT[c].sk=FOOT[c].sk.map(s=>({...s}));by(FOOT[c].sk,a)}ADV[c].forEach((w,i)=>by([...w.kit.sk,w.sk],i?d:b))}
+for(const c in FAIR.UP){const[a,b,d]=FAIR.UP[c];for(const k of[CLS[c],FOOT[c]])if(k)k.boon=boonOf(a);[b,d].forEach((n,i)=>ADV[c][i].kit.boon=boonOf(n))}
 /* a new class takes up a new weapon. w: its kind, when that changes, and with it what it beats; n: its name; f: what it does on top */
 const ARMS={ren:[{n:"Twin swords",f:{crit:6}},{n:"Wide greatsword",f:{pierce:1}}],mira:[{n:"Sun lance",f:{hit:8}},{n:"Banner lance",f:{ward:1}}],doran:[{n:"Ice axe",f:{pierce:1}},{n:"Branch axe",f:{hide:1}}],
 sylv:[{n:"Tall silver bow",f:{back:2}},{n:"Short teal bow",f:{hit:8}}],guard:[{n:"Sword and tower shield",f:{hide:1}},{w:"lance",n:"Spear and round shield",f:{first:2}}],isla:[{n:"Glass daggers",f:{crit:6}},{n:"Rose daggers",f:{hit:8}}],
@@ -73,7 +89,7 @@ runa:[{n:"Ice axe",f:{crit:6}},{n:"Two hand axes",f:{hit:8}}],kesh:[{n:"Golden s
 elowen:[{w:"axe",n:"Morning star",f:{crit:6}},{n:"Thin curved sword",f:{dodge:5}}],garrick:[{n:"War hammer",f:{pierce:1}},{w:"lance",n:"Spear and round shield",f:{ward:1}}],rafe:[{n:"Great steel claws",f:{crit:6}},{n:"Silver claws",f:{dodge:5}}]};
 for(const c in ARMS)ARMS[c].forEach((a,i)=>{const w=ADV[c][i];w.arm=a;a.k=a.w||CLS[c].w;w.kit={...(w.kit||CLS[c]),w:a.k}});
 const KINDS={sword:"Sword",lance:"Lance",axe:"Axe"},
-  armTell=(w,c)=>`${w.arm.w?`${KINDS[w.arm.k]}, beats ${KIN_N[OVER[KIN[w.arm.k]]].toLowerCase()}. `:""}${tellsOf({f:w.arm.f})}`;
+  armTell=(w,c)=>`${w.arm.w?`${KINDS[w.arm.k]}, beats ${KIN_N[OVER[KIN[w.arm.k]]].toLowerCase()}. `:""}${tellsOf({f:{...w.arm.f,...w.kit.boon}})}`;
 
 /* ---- the scenes. Twelve ways to win an argument, each told in the element, with the weapon and at the pace of whoever is telling it */
 (()=>{
@@ -142,7 +158,25 @@ const F={
  async orbit(K,el){const{T,s,v}=K,q=SHOT[el]||"dart",e=own(el),n=max(5,min(8,T.length+3)),L=[],c={r:0,a:0,on:1};open(K,el,[v,...T],.46);K.P(33);say(K,el,{rate:.8});for(let i=0;i<n;i++){const o=thing(K,e,q,{x:v.x,y:v.y-30,z:0,a:0,n:i%12},2600);o.f=t=>{if(!o.out){const w=t*.0052+i*2*PI/n;o.x=v.x+cos(w)*c.r;o.y=v.y-30+sin(w)*c.r*.42;o.z=(q==="crag"?.34:.62)*(c.r/46)*(1+sin(w)*.18);o.a=q==="flame"?0:w+PI/2;if(q==="flame")o.n=((t/60|0)+i*2)%12}};L.push(o)}
    await K.ease(k=>{c.r=46*k},380);K.gather(300);K.P(8);await K.w(330);K.P(22);K.S("force",{rate:1.1});K.look(T);await Promise.all(L.map(async(o,i)=>{await K.w(i*62);const t=T[i%T.length],x=o.x,y=o.y,h=(i%2?1:-1)*(22+i*5);o.out=1;o.tail=2;K.S("magic",{rate:1.1+i*.06,vol:.5,every:40});await K.ease(k=>{const X=x+(t.x-x)*k,Y=y+(t.y-H-y)*k+sin(k*PI)*h;if(q!=="flame")o.a=Math.atan2(Y-o.y,X-o.x);o.x=X;o.y=Y},230);o.z=0;K.spark(t.x,t.y-H,10);const m=Math.floor(n/T.length)+1;K.hit(t,min(m-1,Math.floor(i/T.length)),m+1)}));
    await K.w(170);K.P(7);await over(K,el,1.1);await K.w(420)}};
+Object.assign(F,{
+ // one blow that does not stop: it leaves the weapon and rolls over the whole field, and they go down in the order it reaches them
+ async sweep(K,el){const{T,s,v}=K,[cx,cy]=mid(T),[a,b]=ends(K,64);open(K,el,[v,...T],.4);await go(K,a+s*18,cy+1,230);K.P(5);K.gather(380);K.S("charge",{rate:.8});await K.w(200);K.P(21);K.star(v.x+s*20,v.y-30,16);await K.w(210);K.P(6);K.S("swingbig",{rate:.75});say(K,el,{rate:.85,every:0});
+   const Q=[...T].sort((p,q)=>(q.x-p.x)*s),x0=v.x-s*20,L=Math.abs(b-x0),ms=max(420,min(640,L*2.4));for(const[i,z]of[[0,1],[1,.8]]){K.w(i*170).then(()=>{K.wave(x0,cy-24,b,(i?30:44)*z,ms);if(!i)K.moon(v.x-s*26,cy-H,64,s,340)})}
+   await Promise.all(Q.map(async t=>{const d=min(1,Math.abs(t.x-x0)/L)*ms;await K.w(d*.92);cut(K,t,-.35*s,54,1);K.hit(t,0,2);K.push(t,16,260);K.motes(t.x,t.y-H,own(el),8);await K.w(180);K.hit(t,1,2)}));K.P(7);K.S("great",{rate:.9});K.moon(v.x-s*30,cy-H,78,-s,380);await K.w(130);
+   for(const t of Q){lands(K,el,t,.95);K.finish(t);await K.w(45)}K.quake(110);K.P(23);await K.w(400)},
+ // first only a small light at everybody's feet. Then all of it at once
+ async bloom(K,el){const{T,s,v}=K,e=own(el);open(K,el,[v,...T],.48);K.P(33);K.gather(520);say(K,el,{rate:1.2,vol:.7});await K.w(240);for(const[i,t]of T.entries()){K.crack(t.x,t.y+1,16);K.motes(t.x,t.y-4,e,8);K.star(t.x,t.y-6,11);K.S("magic",{rate:1+i*.09,vol:.5,every:0});await K.w(T.length>4?55:85)}
+   K.P(8);K.S("charge",{rate:1.25});K.look(T);for(let i=0;i<4;i++){for(const t of T)K.motes(t.x+rnd(-16,16),t.y-2,e,4);await K.w(85)}K.P(7);K.S("force",{rate:.75});say(K,el,{rate:.7,every:0});K.quake(150);for(const t of T){lands(K,el,t,1.1);K.toss(t,38,540);K.hit(t,0,3)}await K.w(230);for(const t of T)K.hit(t,1,3);await K.w(200);
+   K.P(22);K.S("great",{rate:.9});for(const t of T)for(const d of[-1,1])K.cut(t.x,t.y-H-(t.h||0),.8*d,50,320);await K.w(110);for(const t of T){K.spark(t.x,t.y-H,14);K.finish(t)}K.P(23);await K.w(420)},
+ // from one to the next to the next, never stopping, and only then does any of them notice
+ async herd(K,el){const{T,s,v}=K,far=wpn(v.m).far,Q=[...T].sort((p,q)=>(q.x-p.x)*s||p.y-q.y),z=T.length>4?.72:T.length>2?.86:1;open(K,el,[v,...T],.42);K.P(5);K.gather(220);say(K,el,{rate:1.15});await K.w(230);
+   for(const[i,t]of Q.entries()){const y=t.y+(i%2?6:-5),x=t.x-s*34,x0=v.x,y0=v.y;K.face(x);K.P([13,14][i%2]);K.dash(x,y,150*z,13);K.S("dodge",{rate:1+i*.1,every:0});K.trail(x0,y0-H,x,y-H,8,360);await K.to(x,y,155*z,1);K.P([6,20,29,7][i%4]);cut(K,t,[.5,-.6,.2,-.95][i%4],54,1+i*.07);K.hit(t,0,2);K.push(t,9,170);await K.w(78*z)}
+   const l=Q.at(-1);K.face(l.x);K.P(18);K.dust();K.S("taut",{rate:1.1});await K.w(330);K.P(23);K.S("great");for(const[i,t]of Q.entries()){for(const d of[-1,1])K.cut(t.x,t.y-H,.8*d,58,400);K.hit(t,1,2);lands(K,el,t,.95);K.finish(t);await K.w(40)}K.quake(100);await K.w(420)},
+ // into the middle of them from above, and the ground passes it on
+ async roof(K,el){const{T,s,v}=K,[cx,cy]=mid(T);open(K,el,[v,...T],.34);K.P(12);K.gather(240);await K.w(240);K.P(16);K.dust();K.S("swingbig",{rate:.9});const up=K.rise(84,250);await K.to(cx+s*16,cy+2,270);await up;K.shadow(cx,cy,360);K.P(19);K.S("charge",{rate:1.2});await K.w(190);K.P(17);await K.fall(110);K.P(22);K.S("heavy",{rate:.6});K.S("quake",{rate:.9,every:0});say(K,el,{rate:.75,every:0});K.quake(190);K.crack(cx,cy,62);
+   const D=T.map(t=>[t,Math.hypot(t.x-cx,(t.y-cy)*1.8)]).sort((p,q)=>p[1]-q[1]);for(const d of[-1,1])K.wave(cx,cy-10,cx+d*150,22,420);await Promise.all(D.map(async([t,d])=>{await K.w(min(320,d*2.1));K.rock(t.x,t.y+3,.8);K.hit(t,0,3);K.toss(t,30,430)}));await K.w(220);K.P(20);K.spin(1,220);K.S("swingbig",{rate:.8,every:0});K.moon(cx,cy-H,96,s,400);for(const t of T)K.hit(t,1,3);await K.w(230);K.P(7);await over(K,el,1.05);K.quake(110);await K.w(400)}});
+for(const c in CROWD)for(const k of[c,c+"_f"])if(k===c||SHOWS[k])(SHOWS[k]??={}).crowd=K=>F[CROWD[c][2]](K,CROWD[c][0]);
 for(const c in KIT)KIT[c].forEach((k,i)=>{const o=SHOWS[c+"_a"+i]??={};k.slice(3).forEach((l,j)=>{if(F[l[1]]&&!o["v"+j])o["v"+j]=K=>F[l[1]](K,k[0])})});
 // the pictures these scenes throw are painted before the fight
-B.extra.push(()=>Props.cast.flatMap(m=>{const k=KIT[m.cls]?.[m.adv];if(!k||!k.slice(3).some(l=>/calling|volley|mark|rain|orbit/.test(l[1])))return[];const q=SHOT[k[0]]||"dart";return Array.from({length:q==="flame"?12:q==="glass"?3:1},(_,n)=>[own(k[0]),q,n])}));
+B.extra.push(()=>Props.cast.flatMap(m=>{const w=CROWD[m.cls],k=KIT[m.cls]?.[m.adv]||(w&&!rankOf(m)?[w[0],"","",[w[1],w[2]]]:null);if(!k||!k.slice(3).some(l=>/calling|volley|mark|rain|orbit/.test(l[1])))return[];const q=SHOT[k[0]]||"dart";return Array.from({length:q==="flame"?12:q==="glass"?3:1},(_,n)=>[own(k[0]),q,n])}));
 window.KITSCENES=F})();
