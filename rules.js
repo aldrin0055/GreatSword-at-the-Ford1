@@ -144,11 +144,16 @@ const links=(q,ok=m=>m.hp>0)=>{const L=q.m.filter(m=>ok(m)&&cls(m).w!=="staff");
    The first place in the list is the tip, who leads */
 const FORMS={
   grand:{n:"Grand array",at:[[0,0],[0,-3],[0,3],[2,0],[2,-3],[2,3]],f:{dmg:2,cut:1},a:"The Whole Army",ad:"the front rank charges their front line while the rear rank showers everyone"},
+  ranks:{n:"Double line",at:[[0,0],[0,-3],[0,3],[1,0],[1,-3],[1,3]],f:{hide:2,dmg:2,hit:10},a:"Changing the Guard",ad:"the first rank strikes and falls back while the second leaps over their heads"},
   star:{n:"Morning star",at:[[1,0],[0,-3],[0,3],[2,-3],[2,3]],f:{dmg:2,crit:8},a:"Star Fall",ad:"hits every enemy, and whoever stands in the centre lands a heavy blow on one"},
+  geese:{n:"Wild geese",at:[[0,0],[1,-2],[1,2],[2,-4],[2,4]],f:{init:3,dodge:12,dmg:2},a:"The Long Way South",ad:"the wings sweep right through every enemy, and the leader comes down behind the weakest"},
+  moon:{n:"Crescent",at:[[2,0],[0,-4],[0,4],[1,-2],[1,2]],f:{cut:1,crit:10},a:"High Tide",ad:"the horns close in from behind all of them, then the middle hits up to three at once"},
   box:{n:"Hollow square",at:[[0,-2],[0,2],[2,-2],[2,2]],f:{ward:2,hide:1},a:"Four Corners",ad:"strikes from four sides and halves the next two blows on the squad"},
   ring:{n:"Lantern ring",at:[[0,0],[1,-3],[1,3],[2,0]],f:{pulse:3},a:"Wheel of Lanterns",ad:"circles one enemy, strikes in turn and heals the whole squad"},
+  fence:{n:"Crooked fence",at:[[0,-3],[1,-1],[0,1],[1,3]],f:{dodge:12,crit:12,dmg:1},a:"Back and Forth",ad:"passes one enemy from blade to blade, each blow harder than the one before"},
   wedge:{n:"Spearhead",at:[[0,0],[1,-2],[1,2]],f:{dmg:1,tip:3},a:"Breaking Point",ad:"the tip smashes the front and the others run through the gap, hitting that whole lane"},
   jaws:{n:"Open jaws",at:[[1,0],[0,-3],[0,3]],f:{hit:10,crit:10},a:"Snap Shut",ad:"closes on one enemy from three sides and costs them an action"},
+  blind:{n:"Hunter's blind",at:[[2,0],[0,-2],[0,2]],f:{hide:1,tip:4},a:"One Clean Shot",ad:"two hold an enemy still, and the one at the back takes all the time in the world"},
   file:{n:"Long file",at:[[0,0],[1,0],[2,0]],f:{init:3,first:2},a:"One After Another",ad:"runs the length of a lane, reaching the people at the back"},
   stair:{n:"Falling stair",at:[[0,-3],[1,0],[2,3]],flip:1,f:{dodge:14},a:"Down the Steps",ad:"three leaps, each onto a different enemy, wherever they stand"},
   volley:{n:"Firing line",at:[[2,0],[2,-3],[2,3]],far:2,f:{shoot:3,hit:10},a:"Black Rain",ad:"arrows, shots and spells come down on every enemy"},
@@ -481,11 +486,17 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
     else hits.forEach((m,i)=>hit(m,g.length>2?.95:.85,["combo","attack3","attack4"][i]));
     ev.push({k:"link",x:a,q,team,n:name,plan,steps,tg:steps.flatMap(s=>[...(s.t?[s.t]:[]),...(s.splash||[]),...(s.tg||[]),...(s.runs||[]).flatMap(r=>r.tg)]),ap:Object.fromEntries(team.map(m=>[m.id,ap[m.id]]))});return true};
   const array_=(q,o,a,pick,told)=>{const f=fmIn(a);if(!f||used["fm"+q.id+f.k]||a===king||!told&&!flat&&turn<1&&rnd()<.45)return false;const M=[a,...f.by.filter(m=>m!==a)].filter(m=>hp[m.id]>0&&ap[m.id]>0&&m!==king);if(M.length<3)return false;const T_=f.by[0],lead=M.includes(T_)?T_:a,L=[lead,...M.filter(m=>m!==lead)],heal=L.filter(m=>cls(m).w==="staff"),H=L.filter(m=>!heal.includes(m)),F=FORMS[f.k];if(H.length<2)return false;
-    used["fm"+q.id+f.k]=1;for(const m of L)ap[m.id]--;const soft_={grand:.72,star:.72,box:.76,ring:.85,file:.7,wedge:.82,wall:.82,jaws:.9}[f.k]||1,waves=[],foes=()=>up(o),ok=y=>y&&hp[y.id]>0,weak=not=>foes().filter(y=>!not?.includes(y)).sort((x,y)=>hp[x.id]-hp[y.id])[0]||weakest(),weakest=()=>foes().sort((x,y)=>hp[x.id]-hp[y.id])[0],face=ok(pick)?pick:front(o)[0],
+    used["fm"+q.id+f.k]=1;for(const m of L)ap[m.id]--;const soft_={grand:.72,star:.72,box:.76,ring:1.05,file:.7,wedge:.82,wall:.82,jaws:.9,ranks:.98,geese:1,moon:.78,fence:1.16,blind:.95}[f.k]||1,waves=[],foes=()=>up(o),ok=y=>y&&hp[y.id]>0,weak=not=>foes().filter(y=>!not?.includes(y)).sort((x,y)=>hp[x.id]-hp[y.id])[0]||weakest(),weakest=()=>foes().sort((x,y)=>hp[x.id]-hp[y.id])[0],face=ok(pick)?pick:front(o)[0],
       hit=(m,Y,pw,an)=>{const tg=Y.filter(ok).map(y=>past(m,()=>blow(m,y,pw*soft_,false)));return tg.length?[{by:m,tg,an}]:[]},wave=(...P)=>{const w=P.flat();if(w.length)waves.push(w)},mend=[],out=[];let shield=0;const mv=[];
     // enough for a crowd, less each when there are many to hit
     const share=foes().length>5?.55:foes().length>3?.68:.8;
-    if(f.k==="wedge"){wave(hit(H[0],[face],1.45,"special"));const lane=()=>foes().filter(y=>inLine(y,face));H.slice(1).forEach((m,i)=>wave(hit(m,lane().length?lane():[weak()],lane().length>2?.65:.85,i?"special1":"combo2")))}
+    const deal=(P,Y)=>P.map((m,i)=>[m,Y.length>P.length?Y.filter((y,j)=>j%P.length===i):Y.length?[Y[i%Y.length]]:[]]);
+    if(f.k==="ranks"){const V_=H.filter(m=>colOf(m)===0),R_=H.filter(m=>colOf(m)!==0),Y=front(o);wave(V_.flatMap((m,i)=>hit(m,[Y[i%Y.length]],.9,"attack4")));const Z=mixed(foes());wave(deal(R_,Z).flatMap(([m,y])=>hit(m,y,y.length>1?.7:1,"combo2")))}
+    else if(f.k==="geese"){wave(deal(H.slice(1),mixed(foes())).flatMap(([m,y])=>hit(m,y,y.length>1?.72:.9,"combo2")));if(foes().length)wave(hit(H[0],[weak()],1.45,"special"))}
+    else if(f.k==="moon"){wave(deal(H.slice(1),mixed(foes())).flatMap(([m,y])=>hit(m,y,y.length>1?.68:.85,"attack3")));const Y=foes().sort((x,y)=>(y===face)-(x===face)||hp[x.id]-hp[y.id]).slice(0,3);if(Y.length)wave(hit(H[0],Y,[1.4,1.05,.85][Y.length-1],"special1"))}
+    else if(f.k==="fence")H.forEach((m,i)=>{const y=ok(face)?face:weak();if(y)wave(hit(m,[y],[.8,.95,1.1,1.3][i]||1,["combo","attack3","combo2","special"][i]||"attack3"))});
+    else if(f.k==="blind"){wave(H.slice(1).flatMap(m=>hit(m,[face],.65,"attack4")));const y=ok(face)?face:weak();if(y)wave(hit(H[0],[y],1.9,"special"))}
+    else if(f.k==="wedge"){wave(hit(H[0],[face],1.45,"special"));const lane=()=>foes().filter(y=>inLine(y,face));H.slice(1).forEach((m,i)=>wave(hit(m,lane().length?lane():[weak()],lane().length>2?.65:.85,i?"special1":"combo2")))}
     else if(f.k==="wall"){const Y=front(o);wave(H.flatMap((m,i)=>hit(m,[Y[i%Y.length]],1,"attack4")));const y=near1(o)[0];if(y&&up(o).length>1)place_(y,2*ROWS+rowOf(y),mv)}
     else if(f.k==="jaws"){aim={stun:1,out};wave(H.flatMap(m=>hit(m,[face],1.05,m===H[0]?"special":"attack3")));aim=null}
     else if(f.k==="file"){const lane=foes().filter(y=>inLine(y,face)).sort((x,y)=>colOf(x)-colOf(y));H.forEach((m,i)=>wave(hit(m,[ok(lane[i])?lane[i]:lane.filter(ok).at(-1)||weak()],[1,1.1,1.25][i]||1,["combo","combo2","special"][i]||"attack3")))}

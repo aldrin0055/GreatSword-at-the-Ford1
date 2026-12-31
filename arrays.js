@@ -3,7 +3,7 @@
 const Arrays=(()=>{
 const d=document.createElement("dialog");d.id="arrays";d.setAttribute("aria-labelledby","arrt");document.body.append(d);
 // the shape as a small picture. Your front is on the right, the enemy's on the left
-const pic=(k,foe)=>{const F=FORMS[k],P=F.at.map(([c,r])=>[foe?14+c*20:54-c*20,27+r*6.4]),n=P.length,mx=P.reduce((s,p)=>s+p[0],0)/n,my=P.reduce((s,p)=>s+p[1],0)/n,far=Math.max(...P.map(p=>Math.hypot(p[0]-mx,p[1]-my))),core=n>3&&P.find(p=>Math.hypot(p[0]-mx,p[1]-my)<far*.45),R=P.filter(p=>p!==core).sort((a,b)=>Math.atan2(a[1]-my,a[0]-mx)-Math.atan2(b[1]-my,b[0]-mx));
+const pic=(k,foe)=>{const F=FORMS[k],P=F.at.map(([c,r])=>[foe?14+c*20:54-c*20,27+r*5.6]),n=P.length,mx=P.reduce((s,p)=>s+p[0],0)/n,my=P.reduce((s,p)=>s+p[1],0)/n,far=Math.max(...P.map(p=>Math.hypot(p[0]-mx,p[1]-my))),core=n>3&&P.find(p=>Math.hypot(p[0]-mx,p[1]-my)<far*.45),R=P.filter(p=>p!==core).sort((a,b)=>Math.atan2(a[1]-my,a[0]-mx)-Math.atan2(b[1]-my,b[0]-mx));
   return`<svg class="arrp${foe?" foe":""}" viewBox="0 0 68 54" aria-hidden="true">${[0,1,2].map(c=>`<path class="col" d="M${14+c*20} 4V50"/>`).join("")}<path class="ln" d="M${R.map(p=>p.join(" ")).join("L")}Z${core?R.map(p=>`M${core.join(" ")}L${p.join(" ")}`).join(""):""}"/>${P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i?4.6:6}"${i?"":' class="tip"'}/>`).join("")}</svg>`};
 const why=(q,k)=>{const M=q.m.filter(m=>m.hp>0&&!wide(m)),F=FORMS[k];return M.length<F.at.length?`Needs ${F.at.length} people`:"Needs 2 with a bow, gun or magic"};
 const free=()=>{const f=game.fight;return f&&!f.busy?f:null};
