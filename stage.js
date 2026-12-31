@@ -767,7 +767,7 @@ async function perform(e,v,list,special,fin){const s=v.s,k0=token,ok=()=>on&&!hu
   let lift=0;v.air=()=>lift;const pat=(ms,draw,box,delay=0,dim=false)=>{const C=[c0,c1,c2];zone=box;try{add(ms,k=>{const O=[c0,c1,c2];[c0,c1,c2]=C;try{draw(k)}finally{[c0,c1,c2]=O}},delay,dim)}finally{zone=null}},around=(x,y,r)=>[x-r,y-r,x+r,y+r];
   const ease=async(f,ms,p=1)=>{const T0=clk;while(ok()){const k=Math.min(1,(clk-T0)/ms);f(Math.pow(k,p));if(k>=1)break;await wait(6)}};
   const land=(t,i,n)=>{const y=t.view,q=t.t;if(!ok()||t.over||y.al<=0)return;blows++;const last=i>=n-1;if(!q.hit&&!last&&i>0)return;const share=!q.hit?0:last?Math.max(0,q.dmg-(t.paid||0)):Math.floor(q.dmg/n);t.paid=(t.paid||0)+share;if(last)t.over=true;connect(y,q,share,last,last,v);if(!last&&q.hit&&!calm)K.motes(y.x,y.y-(y.lift||0)-24*y.big,el,7);
-    if(last&&q.hit)K.boom?calm||K.boom(y):burst(y,el,lone);if(last&&fin)done.push(fin.fly());else if(last&&q.left<=0)done.push((async()=>{await w(160);t.h=0;y.air=null;await fell(y)})())};
+    if(last&&q.hit)K.boom?calm||K.boom(y):burst(y,el==="star"?"light":el,lone);if(last&&fin)done.push(fin.fly());else if(last&&q.left<=0)done.push((async()=>{await w(160);t.h=0;y.air=null;await fell(y)})())};
   // the hush before the last blow: light is drawn in, the music steps back, the view leans closer
   let blows=0,hushed=false;const hush_=ms=>{hushed=true;dark=Math.max(dark,.68);cam.tz=Math.min(1.34,cam.tz+.1);if(typeof Sound_!=="undefined")Sound_.lull(ms/speed/tempo);const X=v.x,h=()=>v.y-v.lift-23*v.big;pat(ms,k=>{const o=Math.min(1,k*5),Y=h();for(let i=0;i<26;i++){const u=(k*1.7+i*.171)%1,a=i*2.4,q=(17+78*(1-u))*(1-k*.3),l=9+22*(1-u);g.globalAlpha=o*Math.min(1,u*2.2);g.strokeStyle=i%3?c1:"#fff";g.lineWidth=1.5+u*1.7;g.beginPath();g.moveTo(X+Math.cos(a)*q,Y+Math.sin(a)*q*.72);g.lineTo(X+Math.cos(a)*(q+l),Y+Math.sin(a)*(q+l)*.72);g.stroke()}
     if(k>.72){const r=(k-.72)/.28;g.globalAlpha=1;g.fillStyle="#fff";star4(X,Y,17*Math.sin(r*3.14),3+13*Math.sin(r*3.14),.4)}g.globalAlpha=1},[X-130,v.y-v.lift-125,X+130,v.y+60])};
@@ -865,7 +865,7 @@ async function perform(e,v,list,special,fin){const s=v.s,k0=token,ok=()=>on&&!hu
   // the light goes down for as long as a great skill lasts
   let gloom_=0;if(!calm&&!K.fx.off&&!twin_(v.m)){K.fx(9000,()=>{gloom_=Math.max(0,Math.min(1,gloom_+(ok()&&!K.over?.09:-.07)));if(gloom_)K.veil(gloom_*(fin?.34:.42))},null,0,false,true)}
   if(!fin)drawn?play(v,"@00"):play(v,"idle");look_(v,...T.map(t=>t.view));cam.tz=1.12;
-  await(fin?fin.scene:sceneOf(e,v))(K);for(const t of T)land(t,1,1); // whoever the scene forgot
+  const gr_=!fin&&!calm&&Grand.of(e,v,T);if(gr_)await Grand.play(K,sceneOf(e,v),gr_,e.area);else await(fin?fin.scene:sceneOf(e,v))(K);for(const t of T)land(t,1,1); // whoever the scene forgot
   for(const L of e.tg.slice(1)){await w(160);for(const t of L){const y=V[t.y.id];if(ok()&&y&&y.al>0){connect(y,t,t.hit?t.dmg:0,true,true,v);if(t.left<=0)done.push(w(140).then(()=>{y.air=null;return fell(y)}))}}}
   K.over=true;if(!fin)for(const t of T)if(t.t.left>0&&!t.h)t.view.air=null;v.al=1;v.air=null;dark=0;ban=null;home_();if(!ok()){if(on&&hurry&&token===k0)await Promise.all(done);return}
   if(T.some(t=>t.t.left<=0))for(const o of Object.values(V))if(o!==v&&o.q===v.q&&o.to>0&&o.x===o.hx&&/^idle|tired/.test(o.an))setTimeout(()=>{if(ok()&&o.x===o.hx&&o.to>0&&/^idle|tired/.test(o.an)){play(o,"victory");o.kb={t:clk,ms:300,d:0,hop:9}}},Math.random()*200);
