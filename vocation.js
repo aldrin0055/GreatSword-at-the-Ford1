@@ -53,8 +53,8 @@ vesna:[["fire","Three Hot Breaths","combo",["Falling Coal","fall",R,1.05,{burn:1
        ["bolt","Thunder First","combo3",["Out of the Black","calling",R,1,{stun:1}],["Eye of It","spiral",O,1.6,{chill:2}],["Rain With Teeth","bloom",A,.72,{chill:1}]]],
 elowen:[["light","Good Morning to You","combo2",["Sunrise Over Everyone","calling",A,.64,{breath:3}],["Mind Your Heads","orbit",R,.95,{ward:1}]],
         ["gale","Gone Already","combo",["Nine Winds","crossing",L,1.2,{haste:1}],["Cut From the Blue","sever",O,1.65,{again:1}],["One Long Turn","sweep",A,.72,{haste:1}]]],
-garrick:[["bolt","Hammer, Tongs, Hammer","combo3",["Forge of Heaven","fall",R,1,{stun:1}],["Sparks for All",null,A,.6,{scatter:1,burn:1}]],
-         ["quake","This Is My Roof","combo",["Nest of Stone","breaker",O,1.4,{ward:3}],["Beat of Wings",null,A,.55,{scatter:1,ward:1}],["Roof and All","roof",R,.95,{stun:1}]]],
+garrick:[["bolt","Hammer, Tongs, Hammer","combo3",["Forge of Heaven","fall",R,1,{stun:1}],["Sparks for All","sweep",A,.6,{scatter:1,burn:1}]],
+         ["quake","This Is My Roof","combo",["Nest of Stone","breaker",O,1.4,{ward:3}],["Beat of Wings","calling",A,.55,{scatter:1,ward:1}],["Roof and All","roof",R,.95,{stun:1}]]],
 rafe:[["crimson","Teeth, Then Regret","combo3",["Red Tide Rising","circle",R,1,{leech:3}]],
       ["steel","Short Chain","combo",["Counting to Ten","breaker",O,1.45,{ward:2,leech:4}],["Ten","sweep",A,.68,{leech:2}]]]}})();
 // the kits are laid over the classes: everything about a class that is not listed here stays as it was
@@ -88,7 +88,7 @@ hunter:[{n:"Crossbow and falcon",f:{pierce:1}},{n:"Living bow",f:{dodge:5}}],ysr
 brannic:[{n:"Iron tonfa",f:{hide:1}},{n:"Stone gauntlets",f:{crit:6}}],casimir:[{n:"Banner glaive",f:{hit:8}},{n:"Twin black glaives",f:{first:2}}],sorrel:[{n:"Blossom fans",f:{ward:1}},{n:"Steel fans",f:{pierce:1}}],
 cleric:[{n:"Star staff",f:{dodge:5}},{n:"Fire staff",f:{ward:1}}],mage:[{n:"Scorched book",f:{pierce:1}},{n:"Silver book and pen",f:{hit:8}}],alden:[{n:"Tournament lance",f:{pierce:1}},{w:"axe",n:"Halberd and road lantern",f:{hide:1}}],
 runa:[{n:"Ice axe",f:{crit:6}},{w:"lance",n:"Barbed harpoon and rope",f:{hit:8}}],kesh:[{n:"Golden sabre",f:{crit:6}},{n:"Twin black sabres",f:{first:2}}],vesna:[{n:"Barbed lance",f:{pierce:1}},{n:"Whip sword",f:{hit:8}}],
-elowen:[{w:"axe",n:"Morning star",f:{crit:6}},{n:"Thin curved sword",f:{dodge:5}}],garrick:[{n:"War hammer",f:{pierce:1}},{w:"lance",n:"Spear and round shield",f:{ward:1}}],rafe:[{n:"Great steel claws",f:{crit:6}},{n:"Silver claws",f:{dodge:5}}]};
+elowen:[{w:"axe",n:"Morning star",f:{crit:6}},{n:"Thin curved sword",f:{dodge:5}}],garrick:[{n:"War hammer",f:{pierce:1}},{n:"Gryphon-beak pick",f:{ward:1}}],rafe:[{n:"Great steel claws",f:{crit:6}},{n:"Silver claws",f:{dodge:5}}]};
 for(const c in ARMS)ARMS[c].forEach((a,i)=>{const w=ADV[c][i];w.arm=a;a.k=a.w||CLS[c].w;w.kit={...(w.kit||CLS[c]),w:a.k}});
 const KINDS={sword:"Sword",lance:"Lance",axe:"Axe"},
   armTell=(w,c)=>`${w.arm.w?`${KINDS[w.arm.k]}, beats ${KIN_N[OVER[KIN[w.arm.k]]].toLowerCase()}. `:""}${tellsOf({f:{...w.arm.f,...w.kit.boon}})}`;
