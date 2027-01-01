@@ -33,13 +33,27 @@ function cry(n,o={}){if(!on()||ac.state!=="running"||quick||vol.voice<.01)return
 let cries=0;
 /* one piece at a time. Each remembers its place, so the map theme carries on after a fight */
 function want(){if(!on())return null;if(window.Cuts_?.on)return Cuts_.music;if(window.Home_?.on)return"title";if(window.Tower_?.on&&!fight)return"camp";if(over)return $("overt").textContent==="Victory"?"victory":"defeat";if($("camp")?.open)return"camp";if(fight||Stage.on)return[fight?.e,fight?.a,fight?.d].some(q=>q?.id==="boss"||q?.foe&&miniOf(q)||q?.m?.[0]?.cls==="boss")?"boss":"battle";return window.THEATRE?null:"map"}
-function halt(c,fade){const t=ac.currentTime;if(LOOPS_[c.n])spot[c.n]=c.from+(t-c.t0);c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+fade);c.s?.stop(t+fade+.05)}
+function halt(c,fade){const t=ac.currentTime;if(LOOPS_[c.n])spot[c.n]=c.from+(t-c.t0);c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+fade);c.s?.stop(t+fade+.05);for(const k in c.beds||{})c.beds[k].s.stop(t+fade+.05)}
 function tune(){const n=want();if(!G)return;if(n&&ac.state!=="running")return;
   const d=talk?.buffer?.4:$("story")?.open?.65:1;if(d!==duck){duck=d;G.music.gain.setTargetAtTime(vol.music**1.6*d,ac.currentTime,.25)}
   if(cur?.n===n)return;if(cur){halt(cur,.7);const old=cur.n;cur=null;for(const k in LOOPS_)if(k!==old&&k!==n&&k!=="map"&&k!=="battle")delete buf[k]}if(!n||vol.music<.01)return;
   const c=cur={n,s:null,g:ac.createGain(),t0:ac.currentTime,from:0};c.g.gain.value=0;c.g.connect(G.music);
-  get(n).then(b=>{if(cur!==c)return;if(!b){cur=null;return}const s=c.s=ac.createBufferSource(),L=LOOPS_[n],t=ac.currentTime;s.buffer=b;if(L){s.loop=true;s.loopStart=.25;s.loopEnd=.25+L;c.from=n==="map"||n==="camp"?(spot[n]||0)%L:0}s.connect(c.g);c.t0=t;c.g.gain.setValueAtTime(0,t);c.g.gain.linearRampToValueAtTime(1,t+(n==="battle"||n==="boss"||!L?.15:1.2));s.start(t,(L?.5:0)+c.from)})}
-setInterval(tune,200);
+  get(n).then(b=>{if(cur!==c)return;if(!b){cur=null;return}const s=c.s=ac.createBufferSource(),L=LOOPS_[n],t=ac.currentTime;s.buffer=b;if(L){s.loop=true;s.loopStart=.25;s.loopEnd=.25+L;c.from=n==="map"||n==="camp"?(spot[n]||0)%L:0}c.f=ac.createBiquadFilter();c.f.type="lowpass";c.f.frequency.value=18000;s.connect(c.f);c.f.connect(c.g);c.t0=t;if(BAR_[n])lay(c);c.g.gain.setValueAtTime(0,t);c.g.gain.linearRampToValueAtTime(1,t+(n==="battle"||n==="boss"||!L?.15:1.2));s.start(t,(L?.5:0)+c.from)})}
+/* the music follows the fight. Three layers of drums lie over the battle tunes, in step with them, and come and go with the bar:
+   drive once blood has been drawn, war when a side is half beaten or a leader has changed, dread when your own side is nearly done */
+const BAR_={battle:1.2004,boss:1.714287},BED_={drive:.24,war:.36,dread:.42};let heat_=null,hot_={drive:0,war:0,dread:0};
+const bed_=n=>(heat_??=fetch("snd/heat.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{heat_=null;throw e})).then(p=>ac.decodeAudioData(Uint8Array.from(atob(p[n]),c=>c.charCodeAt(0)).buffer));
+async function lay(c){const B={};try{const K=Object.keys(BED_),L=await Promise.all(K.map(k=>bed_(c.n+"_"+k)));if(cur!==c)return;const at=ac.currentTime+.06,len=LOOPS_[c.n]/16/(c.n==="boss"?.8125:1);
+  K.forEach((k,i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=L[i];s.loop=true;s.loopStart=.25;s.loopEnd=.25+len;g.gain.value=0;s.connect(g);g.connect(c.g);s.start(at,.25+(.25+at-c.t0)%len);B[k]={s,g,v:0}});c.beds=B}catch{}}
+function heat(){const o={drive:0,war:0,dread:0},S=Stage;if(!S.on||S.prep||S.over)return o;let a=0,A=0,b=0,B=0,rage=0;for(const v of Object.values(S.V)){const m=v.m.max||1,h=Math.max(0,v.to);if(v.q.foe){b+=h;B+=m;if(h>0)rage=Math.max(rage,v.rage||0)}else{a+=h;A+=m}}
+  if(!A||!B)return o;const us=a/A,lo=Math.min(us,b/B);if(!a||!b)return o;o.dread=us<.3?1:0;o.war=rage||lo<.45?o.dread?.5:1:0;o.drive=o.dread?0:lo<.9||rage?o.war?.7:1:0;return o}
+function stir(){const c=cur;if(!c?.beds)return;hot_=heat();const t=ac.currentTime,b=BAR_[c.n],nx=c.t0+Math.ceil((t-c.t0+.02)/b)*b;
+  for(const k in c.beds){const q=c.beds[k],v=hot_[k]*BED_[k];if(q.v===v)continue;const up=v>q.v;q.v=v;q.g.gain.cancelScheduledValues(t);q.g.gain.setTargetAtTime(v,up?nx:t,up?.05:.5)}
+  if(c.dim!==hot_.dread){c.dim=hot_.dread;c.f.frequency.cancelScheduledValues(t);c.f.frequency.setTargetAtTime(c.dim?1500:18000,t,.5)}}
+/* a leader changes: a drawn breath, the music holds still, and the blow lands with the big drums */
+function turn(){if(!on()||ac.state!=="running")return;const t=ac.currentTime,m=G.music.gain,L=vol.music**1.6*duck;m.cancelScheduledValues(t);m.setTargetAtTime(L*.1,t,.12);m.setTargetAtTime(L*1.12,t+.85,.03);m.setTargetAtTime(L,t+3.4,.8);
+  bed_("turn").then(b=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.8;s.connect(g);g.connect(G.fx);s.start(0,Math.min(.8,Math.max(0,ac.currentTime-t)))}).catch(()=>{})}
+setInterval(()=>{tune();stir()},200);
 function wake(){if(on()){if(ac.state!=="running")ac.resume().catch(()=>{});warmup()}}
 addEventListener("pointerdown",wake,true);addEventListener("keydown",wake,true);
 document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(sound)ac.resume().catch(()=>{})});
@@ -50,7 +64,7 @@ function paint(){box?.querySelectorAll("input").forEach(i=>{i.value=Math.round(v
 box?.addEventListener("input",e=>{const k=e.target.dataset.v;vol[k]=e.target.value/100;e.target.nextElementSibling.textContent=e.target.value+"%";if(on())G[k].gain.setTargetAtTime(vol[k]**1.6*(k==="music"?duck:1),ac.currentTime,.03)});
 box?.addEventListener("change",e=>{window.Saves_?.prefs({vol:{...vol}});if(e.target.dataset.v==="fx")play("sword");if(e.target.dataset.v==="voice")voice("v/Mira_o")});
 paint();$("sound").setAttribute("aria-pressed",sound);
-return{lull(ms){if(!cur||!on())return;const m=G.music.gain,t0=ac.currentTime,L=vol.music**1.6*duck;m.cancelScheduledValues(t0);m.setTargetAtTime(L*.12,t0,.05);m.setTargetAtTime(L,t0+Math.max(.15,ms/1000)+.12,.35)},play,voice,ahead(n){if(on()&&vol.voice>.01)get(n)},cry,fetch:fetch_,hush,wake,flip(){if(sound)wake();else{hush();if(cur){halt(cur,.2);cur=null}}},set(v){for(const k in vol)if(typeof v?.[k]==="number"&&v[k]>=0&&v[k]<=1)vol[k]=v[k];paint();if(G)for(const k in vol)G[k].gain.value=vol[k]**1.6},get state(){return{ctx:ac?.state,cur:cur?.n,playing:!!cur?.s,loaded:Object.keys(buf),cries,fail,vol:{...vol}}},get air(){return G?.fx}}})();
+return{turn,lull(ms){if(!cur||!on())return;const m=G.music.gain,t0=ac.currentTime,L=vol.music**1.6*duck;m.cancelScheduledValues(t0);m.setTargetAtTime(L*.12,t0,.05);m.setTargetAtTime(L,t0+Math.max(.15,ms/1000)+.12,.35)},play,voice,ahead(n){if(on()&&vol.voice>.01)get(n)},cry,fetch:fetch_,hush,wake,flip(){if(sound)wake();else{hush();if(cur){halt(cur,.2);cur=null}}},set(v){for(const k in vol)if(typeof v?.[k]==="number"&&v[k]>=0&&v[k]<=1)vol[k]=v[k];paint();if(G)for(const k in vol)G[k].gain.value=vol[k]**1.6},get state(){return{ctx:ac?.state,cur:cur?.n,playing:!!cur?.s,heat:cur?.beds?{...hot_}:null,loaded:Object.keys(buf),cries,fail,vol:{...vol}}},get air(){return G?.fx}}})();
 window.Sound__=Sound_;
 function snd(n,o){Sound_.play(n,o)}
 /* what each fighter's blow sounds like */

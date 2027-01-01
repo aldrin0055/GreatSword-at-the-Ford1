@@ -1034,7 +1034,7 @@ function mantle(t,front){for(const v of Object.values(V)){if(v.ly)wild_(v,front)
     g.restore()}g.globalAlpha=1}
 /* a leader changes: the field darkens, they step forward and speak, and whoever they mean to hit is marked in red */
 let doom=null;const RED="#ff3b30";
-async function phase(e){const v=V[e.x.id],M=e.marks.map(m=>V[m.id]);look_(v);cam.tz=1.32;dark=.6;play(v,"hurt");await w(180);snd("roar");snd("horn",{rate:.6});play(v,"buff");shake=performance.now()+520;flare(.45);ban={s:e.say,foe:v.q.foe};tell(v,TURN_[Object.keys(e.f||{})[0]]||"cry",e.turn||"Enraged!","power",2100);v.turn=e.f?{f:e.f,t:clk}:null;v.ap=e.ap;
+async function phase(e){const v=V[e.x.id],M=e.marks.map(m=>V[m.id]);look_(v);cam.tz=1.32;dark=.6;if(!e.again&&typeof Sound_!=="undefined")Sound_.turn();play(v,"hurt");await w(180);snd("roar");snd("horn",{rate:.6});play(v,"buff");shake=performance.now()+520;flare(.45);ban={s:e.say,foe:v.q.foe};tell(v,TURN_[Object.keys(e.f||{})[0]]||"cry",e.turn||"Enraged!","power",2100);v.turn=e.f?{f:e.f,t:clk}:null;v.ap=e.ap;
   add(1100,k=>{for(const q of[0,.22,.44]){const u=Math.max(0,k-q);if(!u)continue;g.globalAlpha=(1-k)*.9;g.strokeStyle=q?"#ff5a30":"#ffd070";g.lineWidth=4*(1-k)+.5;g.beginPath();g.ellipse(v.x,v.y,10+u*150,4+u*54,0,0,7);g.stroke()}g.globalAlpha=1});
   v.rage=e.ph;if(!calm&&e.f)become(v,e.f);await w(e.again?620:1150);for(const t of e.tg)if(V[t.y.id]){const y=V[t.y.id];y.to=t.left;pop(y,"+"+t.heal,"#8affc0")}
   // what the change does to everyone else
