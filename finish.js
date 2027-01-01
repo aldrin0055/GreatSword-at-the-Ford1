@@ -40,7 +40,7 @@ celeste:["Last Stitch",async K=>{const t=K.T[0],P=[];for(let i=0;i<7;i++)P.push(
 // the hammer goes up, and the sun comes down with it
 hilda:["Noon Bell",async K=>{const t=K.T[0];K.el("light");K.P(8);K.dim(.5);K.disc(t.x,t.y-112,17,620);K.S("holy",{rate:.9});await K.w(250);K.P(16);await K.rise(50,150);K.P(17);await K.fall(100);K.P(22);K.S("heavy",{rate:.8});K.pillar(t.x,t.y,17,440);K.ring(t.x,t.y,60);K.ring(t.x,t.y,40,90);K.quake(260);K.finish(t);await K.w(420)}],
 // one cut for each season, no two the same colour
-zeph:["Four Winds",async K=>{const t=K.T[0],E=["leaf","fire","ice","bolt"];for(let i=0;i<3;i++){K.imbue(E[i]);K.P([6,20,7][i]);K.cut(t.x,t.y-H,[.6,-.6,.1][i],40,360);K.motes(t.x,t.y-H,E[i],9);K.hit(t,i,4);await K.w(115)}K.imbue("bolt");K.P(5);await K.w(150);K.P(22);K.moon(t.x,t.y-H,54,-K.s,400);K.bolt(t.x,t.y-190,t.x,t.y,280,3.6);K.finish(t);await K.w(420)}],
+zeph:["Four Winds",async K=>{const t=K.T[0],E=["wind","fire","ice","bolt"];for(let i=0;i<3;i++){K.imbue(E[i]);K.P([6,20,7][i]);K.cut(t.x,t.y-H,[.6,-.6,.1][i],40,360);K.motes(t.x,t.y-H,E[i],9);K.hit(t,i,4);await K.w(115)}K.imbue("bolt");K.P(5);await K.w(150);K.P(22);K.moon(t.x,t.y-H,54,-K.s,400);K.bolt(t.x,t.y-190,t.x,t.y,280,3.6);K.finish(t);await K.w(420)}],
 // room to run, then no room at all
 alden:["Full Tilt",async K=>{const t=K.T[0],y=K.v.y;await back(K,70,230);K.P(12);K.dust();K.S("gallop",{rate:1.3});await K.w(150);K.comet(K.v.x,y-H-6,t.x+K.s*30,y-H-6,150);await step(K,t,44,150);K.P(22);K.lances(t.x-K.s*16,t.y,5,.9);K.ring(t.x,t.y-H,46,0,1);K.quake(260);K.finish(t);await K.w(440)}],
 // frozen where they stand, and then bitten

@@ -62,7 +62,7 @@ for(const c in KIT)KIT[c].forEach((k,i)=>{const w=ADV[c][i],b=AFOOT[c]===i?{...C
     if(!pw)return{...o,n,pw:0,area:area||o.area,f:{...f,once:1},show:"word"};return{...o,n,pw,area,f,show:scene===null?o.show:/^special/.test(scene)?undefined:"v"+j,...(/^special/.test(scene||"")?{an:scene}:{})}});
   w.el=el;w.kit={...b,sk,cs:fin?[fin,move]:b.cs}});
 /* and before any path is taken, everybody knows at least one way to deal with a crowd: [element, name, scene, whom it hits, power, what else] */
-const CROWD={ren:["steel","Ford in Flood","sweep","all",.62,{burn:1}],mira:["light","All the Herons Rise","bloom","row",.95,{chill:1}],doran:["quake","Shake the Orchard","roof","all",.6,{stun:1}],sylv:["leaf","Through the Hedge","snipe","lane",1.15,{burn:1}],
+const CROWD={ren:["bolt","Ford in Flood","sweep","all",.62,{burn:1}],mira:["light","All the Herons Rise","bloom","row",.95,{chill:1}],doran:["quake","Shake the Orchard","roof","all",.6,{stun:1}],sylv:["leaf","Through the Hedge","snipe","lane",1.15,{burn:1}],
 guard:["ward","Everybody Back","roof","row",.75,{ward:1}],isla:["steel","Knives for Everyone","herd","all",.64,{burn:1}],tao:["gale","Echo, Echo, Echo","sweep","row",.95,{chill:1}],corvin:["shade","Every Crow at Once","rain","all",.64,{leech:2}],
 celeste:["petal","The Whole Bouquet","herd","all",.64,{chill:1}],juno:["gilt","Everybody Duck","volley","all",.66,{burn:1}],hilda:["light","Morning Bells","bloom","all",.58,{ward:1}],hunter:["leaf","Geese in November","rain","all",.66,{chill:1}],
 ysra:["gale","Wind Across the Lake","sweep","all",.66,{burn:1}],odalys:["steel","Down the Counter","herd","lane",1.15,{burn:1}],brannic:["bash","Mind the Queue","roof","row",.85,{chill:1}],casimir:["gale","Post for Everyone","volley","all",.66,{chill:1}],

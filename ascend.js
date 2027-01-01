@@ -159,12 +159,12 @@ S.hilda_a1={ // order. Order. And that is that
     K.P(21);K.gather(380);K.S("charge",{rate:.5});K.shadow(t.x,t.y,520);const z=o.z;await K.ease(k=>{o.z=z+.62*k;o.a=sin(k*22)*.03*(1-k)},420);K.P(16);const up=K.rise(40,150);await up;K.P(17);K.fall(130);K.S("swingbig",{rate:.5,every:0});await down(K,o,t.y-104,120,2.4);K.P(22);K.S("heavy",{rate:.5});K.S("quake",{rate:.6});K.quake(230);K.crack(t.x,t.y,66);K.thump(t.x,t.y-20,0,1.8,420);for(const d of[-1,1]){K.rock(t.x+d*32,t.y+3,1.3);K.rock(t.x+d*52,t.y+4,.9)}K.finish(t);await K.w(380);await K.ease(k=>{o.al=1-k},220);o.z=0;K.P(23);await K.w(240)}};
 /* ---- Zeph */
 /* ---- Zeph's two paths. One lends him a whole sky of swords, the other a single one that is far too large */
-const FIVE=["ink","fire","ice","bolt","leaf"],
+const FIVE=["ink","fire","ice","bolt","wind"],
   // n swords that all listen to one rule until each is sent off on its own
   blades=(K,n,el,ms,f)=>{const W=Array.from({length:n},(_,i)=>({el:typeof el==="string"?el:el[i%el.length],x:K.v.x,y:K.v.y-30,a:-PI/2,z:0,d:1,i}));W[0].f=t=>{for(const w of W)if(!w.out)f(w,t)};for(const w of W)K.sword(w,ms);return W},
   sent=async(K,w,x,y,ms,p=2,A1)=>{w.out=1;w.d=1;const X=w.x,Y=w.y,A=w.a,B=A1??Math.atan2(y-Y,x-X),d=Math.atan2(sin(B-A),cos(B-A));await K.ease(k=>{const q=k**p;w.a=A+d*min(1,k*2.5);w.x=X+(x-X)*q;w.y=Y+(y-Y)*q},ms)},
   // what is left where a blade of that kind has been
-  burst=(K,el,t,z=1)=>{K.el(el);const x=t.x,y=t.y-(t.h||0);if(el==="fire"){K.tinder("fire");K.pyre(x,t.y+3,100*z,800)}else if(el==="ice"){K.spike(x-10,t.y+2,1.1*z,-.24);K.spike(x+11,t.y+3,1.25*z,.2);K.shatter(x,y-H)}else if(el==="bolt"){for(const d of[-24,18])K.bolt(x+d,y-210,x+d*.2,t.y,360,d<0?4:2.4)}else if(el==="leaf")K.leaves(x,y-20,90,12,800);else if(el==="ink"){K.lances(x,t.y+3,5,.9);K.star(x,y-H,22)}else{K.pillar(x,t.y,12*z,440);for(let i=0;i<3;i++)K.star(x+rnd(-26,26),y-rnd(8,54),16,i*50)}},
+  burst=(K,el,t,z=1)=>{K.el(el);const x=t.x,y=t.y-(t.h||0);if(el==="fire"){K.tinder("fire");K.pyre(x,t.y+3,100*z,800)}else if(el==="ice"){K.spike(x-10,t.y+2,1.1*z,-.24);K.spike(x+11,t.y+3,1.25*z,.2);K.shatter(x,y-H)}else if(el==="bolt"){for(const d of[-24,18])K.bolt(x+d,y-210,x+d*.2,t.y,360,d<0?4:2.4)}else if(el==="leaf")K.leaves(x,y-20,90,12,800);else if(el==="wind")K.twister(x,t.y+3,92*z,760);else if(el==="ink"){K.lances(x,t.y+3,5,.9);K.star(x,y-H,22)}else{K.pillar(x,t.y,12*z,440);for(let i=0;i<3;i++)K.star(x+rnd(-26,26),y-rnd(8,54),16,i*50)}},
   tipped=(y,z)=>y-z*19;
 S.zeph_a0={ // sixteen of them hang in a turning crown over everybody's heads. He closes his hand, and it is the sky that comes down
   async own(K){const{T,s,v}=K,[cx,cy]=mid(T),n=T.length,N=16,c={r:30,h:-190,z:0,w:0,sp:.003,sq:.24};K.el("star");K.look([v,...T]);K.dim(.62);K.P(8);K.S("stars",{rate:.8});K.gather(520);let t0=0;

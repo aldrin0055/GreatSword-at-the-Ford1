@@ -565,7 +565,7 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
     else{ap[a.id]--;const quick=a.spd-pick.spd>=4;e.an=quick?"combo":"attack";e.area="one";// a fighter's last action of the battle is their own named combo
       const fin=!quick&&!ap[a.id]&&c.cs;if(quick)e.n="Flurry";if(fin)[e.n,e.an]=c.cs;if(twin){e.an="combo";e.n=RELIC.twin.n}
       // a spellblade's steel takes the next element with every strike
-      let hot=1;if(a.cls==="zeph"){const i=(used["el"+a.id]=(used["el"+a.id]||0)+1)%3;e.el=["ice","bolt","fire"][i];aim={...[{chill:1},{},{burn:1}][i],out:[]};if(i===1)hot=1.15;if(!e.n)e.n=["Frost edge","Storm edge","Flame edge"][i]}
+      let hot=1;if(a.cls==="zeph"){const i=(used["el"+a.id]=(used["el"+a.id]||0)+1)%4;e.el=["ice","bolt","fire","wind"][i];aim={...[{chill:1},{},{burn:1},{}][i],out:[]};if(i===1||i===3)hot=1.15;if(!e.n)e.n=["Frost edge","Storm edge","Flame edge","Gale edge"][i]}
       tg=[[blow(a,pick,(twin?1:quick?.65:fin?1.15:1)*dull*hot,true)]];if((quick||twin)&&hp[tg[0][0].y.id]>0)tg.push([blow(a,tg[0][0].y,.65*dull*hot,false)]);aim=null;
       if(chain&&!twin&&!quick){const y=tg[0][0].y,b=up(o).filter(m=>m!==y&&inLine(m,y)&&colOf(m)>colOf(y)).sort((p,q)=>colOf(p)-colOf(q))[0];if(b){tg[0].push(past(a,()=>blow(a,b,.6,false)));e.area="lane";e.n=RELIC.chain.n}}}
     e.tg=tg;e.ap=ap[a.id];ev.push(e);
