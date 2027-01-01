@@ -33,7 +33,7 @@ const ball=B.fireball;B.fireball=(g,x,y,r,th,t,el="fire")=>{const s=get("comet",
 const dress=Relief.dress;let bolt_=0,land_=0;
 /* every hero has pictures of their own, and so has each of the two classes they can become: what flashes when they strike quickly, what
    the last blow on one enemy looks like, and what goes along a whole line of them. [element, quick, last, line] */
-const SIG={ren:["bolt","double","clap","arc"],ren_a0:["violet","double","ftwist","starfall"],ren_a1:["crimson","cleave","blast","fissure"],
+const SIG={ren:["bolt","double","clap","arc"],ren_a0:["violet","double","ftwist","starfall"],ren_a1:["crimson","cut","boom","fissure"],
 mira:["light","thrust","feathers","starfall"],mira_a0:["light","thrust","pillar","fissure"],mira_a1:["wax","thrust","pillar","feathers"],
 guard:["light","blunt","slam","fissure"],guard_a0:["ward","blunt","nova","spikes"],guard_a1:["gilt","thrust","slam","starfall"],
 doran:["quake","cleave","rock","fissure"],doran_a0:["ice","cleave","icicle","spikes"],doran_a1:["bark","cleave","snare","leaves"],
