@@ -50,13 +50,24 @@ ren_a0:{
       K.dust();K.face(t.x);K.P(28);await K.w(70*z);K.P(19);await K.w(40*z);K.cut(t.x,t.y-24,.62,54,420);K.touch(t);K.owed(t,o,3200);K.S("sword",{rate:1.25+i*.06,every:0});await me._go(K,t.x-s*44,y,125*z,[20,22,29]);await K.w(50*z)}
     K.dust();K.P(18);await K.w(150);K.P(9);await K.w(250);K.P(7);K.star(v.x,v.y-28,8);K.S("sword",{rate:1.5});o.on=0;await K.w(70);
     await Promise.all(T.map(async(t,i)=>{await K.w(i*110);K.crescents(t.x,t.y-26,T.length>2?60:76,600);K.pyre(t.x,t.y+3,100,850);K.S("fire",{rate:.8+i*.08,every:0});K.finish(t)}));K.quake(110);await K.w(130);K.P(29);await K.w(150);K.P(0);await K.w(260)},
-  // Violet Spiral. Run, plant, up; he folds, turns, and becomes the wheel; and it comes down on them without stopping
-  async special(K){const{T,s}=K,v=K.v,me=SHOWS.ren_a0,m=T[T.length>>1],o={on:1,r:14},N=5;K.look([v,...T]);K.dim(0);K.P(5);await K.w(130);K.P(21);K.gather(240);K.S("flame",{rate:.8});await K.w(200);K.P(12);K.dust();await me._go(K,m.x-s*78,m.y+1,170,[12,13,2,3]);
-    K.P(15);await K.w(100);K.P(16);K.dust();K.kindle(v.x-18,v.y+3,v.x+18,v.y+3,700,1.1);K.S("wings",{rate:1.4,vol:.6});const up=K.rise(84,330);await me._go(K,m.x+s*14,m.y+1,330,[16,16,22,17],.6);await up;K.look(T);
-    K.P(28);K.star(v.x,v.y-108,10);await K.w(150);K.wheel(o,2500);K.P(20);K.spin(1,300);K.S("swingbig",{rate:1.1,every:0});await K.w(150);o.r=22;await K.w(140);for(let i=0;i<3;i++){K.spin(1,195-i*35);o.r=28+i*5;K.S("swingbig",{rate:1.25+i*.14,every:0});K.S("flame",{rate:1.1+i*.15,vol:.5,every:0});await K.w(190-i*35)}
-    o.r=42;K.spin(3,430);K.S("fire",{rate:.9});const dn=K.fall(300);for(let i=0;i<N-1;i++){await K.w(70);for(const t of T){K.cut(t.x,t.y-26+i*4,i%2?.5:-.5,48,240);K.hit(t,i,N)}K.S("sword",{rate:1.2+i*.08,vol:.6,every:0})}await dn;
-    await K.w(120);o.on=0;K.P(18);K.dust();K.S("heavy",{rate:.75});K.crescents(m.x,m.y-28,T.length>1?108:84,640);for(const e of[-1,1])K.kindle(m.x+e*14,m.y+3,m.x+e*104,m.y+3,1100,1.2);await K.w(60);for(const t of T){K.pyre(t.x,t.y+3,T.length>1?104:128,1050);K.finish(t)}K.quake(110);await K.w(200);K.P(15);await K.w(120);
-    K.P(14);await K.to(v.x-s*58,v.y,200);K.P(29);K.dust();await K.w(130);K.P(9);await K.w(150);K.P(23);await K.w(260)}},
+  // Violet Spiral. The fire winds up round him as he leaves the ground; over their heads it becomes a funnel with him at the top; he goes down through it, and it bursts open along the ground
+  async _turn(K,F,ms){const v=K.v;for(const[i,f]of F.entries()){if(!K.ok())return;K.face(v.x+(i%2?1:-1)*K.s*40);K.P(f);K.ghost(f,v.x,v.y,{a:.42,ms:230,lift:v.lift});await K.w(ms/F.length)}K.face(v.x-K.s*40)},
+  async special(K){const{T,s}=K,v=K.v,me=SHOWS.ren_a0,m=T[T.length>>1],N=5,top=K.roof(m,104);K.look([v,...T]);K.dim(0);
+    // both blades down, and the ground answers
+    K.P(5);K.gather(230);await K.w(150);K.P(21);K.coil(v.x,v.y+4,54,720);K.S("flame",{rate:.8});await K.w(230);K.P(12);K.dust();await me._go(K,m.x+s*64,m.y+1,170,[12,13,2,3]);
+    // up, and the ribbons with him
+    K.P(15);K.coil(v.x,v.y+4,40,520);await K.w(90);const X0=v.x,Y=v.y,X1=m.x+s*5,A={x:u=>X0+(X1-X0)*u,y0:Y+2,y1:Y-top-8,r0:30,r1:19,n:1.8,w:11,u0:0,u1:.05,sp:.02};K.helix(A,1150);K.dust();K.crack(v.x,v.y+2,30);K.S("wings",{rate:1.3,vol:.6});K.S("fire",{rate:1.25,vol:.6});
+    const up=K.rise(top,380),wind=K.ease(k=>{A.u1=.05+.95*(1-(1-k)**2);A.u0=Math.max(0,k*1.25-.55)},380);K.to(X1,Y,380);await me._turn(K,[16,19,22,19],380);await up;await wind;K.look(T);
+    // he hangs there, and everything that burns runs up into the two blades
+    K.P(28);K.ease(k=>{A.u0=.7+.28*k;A.r1=19+20*k},190);await K.w(130);K.star(v.x,v.y-top-30,13);K.S("sword",{rate:1.5,every:0});await K.w(110);
+    // the funnel
+    const B={x:u=>m.x+Math.sin(u*3+K.now_()*.006)*5*(1-u),y0:m.y+3,y1:m.y-top-14,r0:13,r1:T.length>1?58:46,n:1.75,w:15,u0:.95,u1:1,sp:.026};K.helix(B,1500);K.S("gale",{rate:.8});K.S("flame",{rate:.7,every:0});const grow=K.ease(k=>{B.u0=.95*(1-k**1.4)},330);await me._turn(K,[22,20,19,6],330);await grow;
+    for(const t of T){K.hit(t,0,N);K.toss(t,13,520);K.motes(t.x,t.y-24,"violet",9)}K.S("swingbig",{rate:1.15,every:0});
+    // down through the middle, drawing it after him
+    const r0=B.r0,r1=B.r1,y1=B.y1,dn=K.fall(340),pull=K.ease(k=>{B.r0=r0+k*k*38;B.r1=r1*(1-k*.35);B.y1=y1+(top*.35)*k*k;B.w=15+5*k},340),cut=(async()=>{for(let i=1;i<N-1;i++){await K.w(88);for(const t of T){K.cut(t.x,t.y-30+i*5,i%2?.5:-.5,54,260);K.hit(t,i,N)}K.S("sword",{rate:1.15+i*.1,vol:.7,every:0})}})();await me._turn(K,[17,20,17,7],300);await dn;await pull;K.P(18);K.dust();K.crack(m.x,m.y+2,48);K.S("heavy",{rate:.75});K.quake(90);await cut;
+    // it lets go
+    K.ease(k=>{B.r0=51+k*80;B.u1=1-.72*k;B.al=1-k**1.5},210);K.coil(m.x,m.y+5,T.length>1?150:122,1150,1.3);await K.w(150);K.crescents(m.x,m.y-28,T.length>1?108:84,600);K.S("fire",{rate:.6,every:0});for(const t of T){K.pyre(t.x,t.y+3,T.length>1?104:128,1050);K.finish(t)}K.quake(110);await K.w(260);K.P(15);await K.w(120);
+    K.P(14);await K.to(m.x+s*72,v.y,200);K.P(29);K.dust();await K.w(130);K.P(9);await K.w(150);K.P(23);await K.w(260)}},
 ren:{
   // he runs the storm through all of them, stops with his back turned, and only then does the thunder arrive
   async special1(K){const{T}=K;K.P(12);await K.w(180);
