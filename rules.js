@@ -431,6 +431,12 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
     clash=(a,want)=>{if(flat||met>=2||used["cl"+a.id]||!want&&rnd()>.52)return false;const d=rival(a);if(!d||used["cl"+d.id])return false;if((a===king||d===king)&&(kst.wind||kst.stun))return false;
       met++;used["cl"+a.id]=used["cl"+d.id]=1;ap[a.id]--;ap[d.id]--;const x=grip(a,d)*(.65+rnd()*.7),y=grip(d,a)*(.65+rnd()*.7),win=x>=y?a:d,lose=win===a?d:a;locked=true;const t=blow(win,lose,1.5,false);locked=false;
       ev.push({k:"clash",x:a,y:d,win,lose,close:Math.abs(x-y)<4,n:"Clash",tg:[[t]],ap:{[a.id]:ap[a.id],[d.id]:ap[d.id]}});return true};
+  /* a team clash: one squad starts a team attack and the other answers with theirs. Two or three from each side meet in the middle, everybody spends
+     an action, and the side that is stronger together breaks through: each of them lands a blow that cannot miss. Once in a fight */
+  const teamclash=(q,o,a,M)=>{if(flat||used.tc)return false;const ok=m=>hp[m.id]>0&&ap[m.id]>0&&cls(m).w!=="staff"&&!(m===king&&(kst.wind||kst.stun)),X=M.filter(ok).slice(0,3);if(X.length<2||!X.includes(a))return false;const Y=links(o,ok);if(Y.length<2||rnd()>.26)return false;used.tc=1;for(const m of[...X,...Y])ap[m.id]--;
+    const force=(L,Z)=>L.reduce((n,m,i)=>n+grip(m,Z[i%Z.length]),0)/L.length*(.8+L.length*.1)*(.75+rnd()*.5),x=force(X,Y),y=force(Y,X),win=x>=y?X:Y,lose=win===X?Y:X,tg=[];locked=true;
+    win.forEach((m,i)=>{const L=lose.filter(z=>hp[z.id]>0),z=L[i%(L.length||1)];if(z)tg.push(past(m,()=>blow(m,z,i===win.length-1?1.3:1,false)))});locked=false;
+    ev.push({k:"tclash",x:a,q,A:X,B:Y,win,lose,wq:win===X?q:o,close:Math.abs(x-y)<4,n:"Team clash",tg:[tg],ap:Object.fromEntries([...X,...Y].map(m=>[m.id,ap[m.id]]))});return true};
   /* the line holds: while anyone stands in front, a close fighter cannot pick out the people behind them. Wide sweeps still brush them at half strength,
      and fliers who go over the top lose some of their force. aloft: somebody who was carried or let past the line on purpose */
   let aloft=null;const open_=(a,y)=>reach_(a)||a===aloft||colOf(y)===lead_(own.get(y)),behind=(a,y)=>wpn(a).far||a===aloft||colOf(y)===lead_(own.get(y))?1:cls(a).fly?.75:.5,past=(a,f)=>{const o=aloft;aloft=a;try{return f()}finally{aloft=o}};
@@ -455,7 +461,7 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
   /* team combos: two or three people with different jobs. Which one comes out depends on who is there and on the roll,
      a squad can find a second opening later in the battle, and if the target falls the rest turn on someone else */
   const mixed=L=>L.map(m=>[rnd(),m]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
-  const combo=(q,o,a,pick,told)=>{const n=linked[q.id]||0,drum=!q.foe&&REL.includes("drum");if(n>(drum?2:1)||!told&&!drum&&!open[pick.id]&&(n&&(turn<1||rnd()<.45)||!n&&!flat&&rnd()<(turn?.3:.6)))return false;const g=links(q,m=>hp[m.id]>0&&ap[m.id]>0);if(!g.includes(a))return false;
+  const combo=(q,o,a,pick,told)=>{const n=linked[q.id]||0,drum=!q.foe&&REL.includes("drum");if(n>(drum?2:1)||!told&&!drum&&!open[pick.id]&&(n&&(turn<1||rnd()<.45)||!n&&!flat&&rnd()<(turn?.3:.6)))return false;const g=links(q,m=>hp[m.id]>0&&ap[m.id]>0);if(!g.includes(a))return false;if(teamclash(q,o,a,[a,...g.filter(m=>m!==a)])){linked[q.id]=n+1;return true}
     const staff=up(q).find(m=>cls(m).w==="staff"&&ap[m.id]>0),tome=g.length>2&&g.find(m=>m!==a&&cls(m).w==="tome"),help=staff||tome,hits=[a,...g.filter(m=>m!==a)],pair=hits.filter(m=>m!==help).slice(0,2),
       tank=hp[a.id]>12&&["cover","riposte"].includes(cls(a).pas)?a:g.find(m=>hp[m.id]>12&&(["cover","riposte"].includes(cls(m).pas)||/hilda|soldier|boss|doran|orcbrute|minotaur|warden|bellgolem|mossgrave|armadillo|stingbear|furnaceman|kilnback|frostram/.test(m.cls))),brute=front(o).filter(m=>!wpn(m).far).sort((x,y)=>y.str-x.str)[0],
       melee=hits.filter(m=>!wpn(m).far),far=hits.find(m=>wpn(m).far),P=["pincer"],foes_=up(o),
@@ -486,7 +492,7 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
     else if(plan==="relay"){const L=mixed(up(o));hits.forEach((m,i)=>hit(m,.95,["attack3","attack4","combo"][i],null,L[i]))}
     else hits.forEach((m,i)=>hit(m,g.length>2?.95:.85,["combo","attack3","attack4"][i]));
     ev.push({k:"link",x:a,q,team,n:name,plan,steps,tg:steps.flatMap(s=>[...(s.t?[s.t]:[]),...(s.splash||[]),...(s.tg||[]),...(s.runs||[]).flatMap(r=>r.tg)]),ap:Object.fromEntries(team.map(m=>[m.id,ap[m.id]]))});return true};
-  const array_=(q,o,a,pick,told)=>{const f=fmIn(a);if(!f||used["fm"+q.id+f.k]||a===king||!told&&!flat&&turn<1&&rnd()<.45)return false;const M=[a,...f.by.filter(m=>m!==a)].filter(m=>hp[m.id]>0&&ap[m.id]>0&&m!==king);if(M.length<3)return false;const T_=f.by[0],lead=M.includes(T_)?T_:a,L=[lead,...M.filter(m=>m!==lead)],heal=L.filter(m=>cls(m).w==="staff"),H=L.filter(m=>!heal.includes(m)),F=FORMS[f.k];if(H.length<2)return false;
+  const array_=(q,o,a,pick,told)=>{const f=fmIn(a);if(!f||used["fm"+q.id+f.k]||a===king||!told&&!flat&&turn<1&&rnd()<.45)return false;const M=[a,...f.by.filter(m=>m!==a)].filter(m=>hp[m.id]>0&&ap[m.id]>0&&m!==king);if(M.length<3)return false;const T_=f.by[0],lead=M.includes(T_)?T_:a,L=[lead,...M.filter(m=>m!==lead)],heal=L.filter(m=>cls(m).w==="staff"),H=L.filter(m=>!heal.includes(m)),F=FORMS[f.k];if(H.length<2)return false;if(teamclash(q,o,a,[a,...H.filter(m=>m!==a)]))return true;
     used["fm"+q.id+f.k]=1;for(const m of L)ap[m.id]--;const soft_={grand:.72,star:.72,box:.76,ring:1.05,file:.7,wedge:.82,wall:.82,jaws:.9,ranks:.98,geese:1,moon:.78,fence:1.16,blind:.95}[f.k]||1,waves=[],foes=()=>up(o),ok=y=>y&&hp[y.id]>0,weak=not=>foes().filter(y=>!not?.includes(y)).sort((x,y)=>hp[x.id]-hp[y.id])[0]||weakest(),weakest=()=>foes().sort((x,y)=>hp[x.id]-hp[y.id])[0],face=ok(pick)?pick:front(o)[0],
       hit=(m,Y,pw,an)=>{const tg=Y.filter(ok).map(y=>past(m,()=>blow(m,y,pw*soft_,false)));return tg.length?[{by:m,tg,an}]:[]},wave=(...P)=>{const w=P.flat();if(w.length)waves.push(w)},mend=[],out=[];let shield=0;const mv=[];
     // enough for a crowd, less each when there are many to hit
@@ -581,7 +587,7 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
     else if(T.gift){const k=quickest(q,m);if(!k)return true;ap[k.id]++;ev.push({...base,k:"buff",say:"One more move",tg:[{y:k,ap:ap[k.id]}]})}
     else{if(T.wall)wall[q.id]=(wall[q.id]||0)+T.wall;ev.push({...base,k:"buff",say:T.wall?"Shielded":up1,shield:!!T.wall,tg:(T.wall?up(q):[m]).map(y=>({y}))})}return true};
   // read what just happened and let the first fitting trigger answer it; triggers never set off other triggers
-  const react=from=>{for(const e of ev.slice(from)){if(e.k!=="act"&&e.k!=="link"&&e.k!=="clash")continue;for(const t of e.tg.flat()){const y=t.y,b=t.by,ally=(m,f)=>up(own.get(m)).filter(k=>k!==m).some(f),near=k=>near_(k,y);
+  const react=from=>{for(const e of ev.slice(from)){if(e.k!=="act"&&e.k!=="link"&&e.k!=="clash"&&e.k!=="tclash")continue;for(const t of e.tg.flat()){const y=t.y,b=t.by,ally=(m,f)=>up(own.get(m)).filter(k=>k!==m).some(f),near=k=>near_(k,y);
       if(!t.hit){if(cue(y,"dodge",b)||cue(b,"miss",y))return;continue}
       if(hp[y.id]<=0){if(ally(y,k=>cue(k,"allyfall",b))||cue(b,"kill"))return;continue}
       if(t.crit&&(cue(b,"crit",y)||ally(b,k=>cue(k,"allycrit",y))))return;
