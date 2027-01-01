@@ -132,4 +132,11 @@ const wilds=(g,key,now,C,H,x0,x1,shaking)=>{const hall=/^Spire/.test(key),L=LIFE
   else{const s=get("bird",/^Fort|ember/.test(key)?"shade":/Hill/.test(key)?"paper":"");if(s)for(let i=0;i<7;i++){const u=(q-R(i,9)*.35)/1.35;if(u<0||u>1)continue;const r=i%2?1:-1;g.globalAlpha=A*min(1,u*9,(1-u)*4);soft(g,s,t*26+i*5,C+r*(56+R(i,10)*90+u*(110+R(i,11)*90)),H+8+R(i,12)*10-u*(70+R(i,13)*90)-sin(u*PI)*12,.56,r)}}}
  g.globalAlpha=A};
 const ease=k=>1-(1-k)**2;
-return{flame,ench,strip,sig:sigOf,get,draw,load,blade,clang,block,raise,wilds,get on(){return!!raw},get bytes(){let n=0;for(const s of store.values())if(s.c)n+=s.c.width*s.c.height*4;return n},get names(){return[...store.keys()]}}})();
+/* team attacks and clashes: the same pictures, outside of a skill. K: {fx,s}. how: 0 a quick blow, 1 somebody's last blow, 2 the last blow of all, 3 setting off, 4 drawing power */
+const team=(K,m,el,x,y,h,how,n=0)=>{const g=sigOf(m),[e,quick,last,line]=g||[el,"claw",LAST[el]?.[0]||"land",LAST[el]?.[0]||"fissure"],up=q=>HOW[q]?.c?24+h:-3;
+ if(how===0)return strip(K,quick,e,x,y-h-(HOW[quick]?.c?24:-2),{a:[0,.5,-.45,.2][n%4],d:n%2?K.s:-K.s,z:.95});
+ if(how===1){strip(K,quick,e,x,y-h-(HOW[quick]?.c?24:-2),{a:[.3,-.4,.1][n%3],d:n%2?K.s:-K.s,z:1.15});return strip(K,last,e,x,y-up(last),{z:.8,at:30})}
+ if(how===2){strip(K,line,e,x,y-up(line),{z:1.1,span:230,at:120});return strip(K,last,e,x,y-up(last),{z:1.25})}
+ if(how===3)return strip(K,"land",e,x,y+1,{z:.62});
+ return strip(K,"charge",e,x,y,{z:.8,ms:n||520})};
+return{team,flame,ench,strip,sig:sigOf,get,draw,load,blade,clang,block,raise,wilds,get on(){return!!raw},get bytes(){let n=0;for(const s of store.values())if(s.c)n+=s.c.width*s.c.height*4;return n},get names(){return[...store.keys()]}}})();
