@@ -4,7 +4,7 @@
    KIT: element, name and move of the combo finisher, then one line for every skill of the old class, in the same order:
    [name, scene, whom it hits, power, what else it does]. A null scene keeps the one the skill already has. */
 const KIT=(()=>{const O="one",R="row",L="lane",A="all";return{
-ren:[["violet","Dusk on Both Edges","combo2",["Violet Crossing","special1",L,1.1,{burn:2}],["Violet Spiral","special",O,1.65,{stun:1,burn:1}]],
+ren:[["violet","Dusk on Both Edges","combo2",["Violet Crossing","crossing",L,1.15,{burn:2}],["Violet Spiral","fall",O,1.7,{stun:1,burn:1}],["Eye of the Tempest","circle",R,1.02,{burn:1,again:1}]],
      ["crimson","Order of March","combo",["Through the Gate","crossing",L,1.1,{burn:1,ward:1}],["The Last Word","fall",O,1.7,{stun:1,burn:1}],["Fire by Ranks","volley",A,.68,{burn:1}]]],
 mira:[["light","Three Sunrises","combo3",["First Light","sever",O,1.7,{last:1.35}],["Roll of Dawn","calling",R,.9,{burn:1}]],
       ["wax","Left, Right, Together","combo2",["Flags Forward","crossing",L,1.15,{ward:1}],["Dance of the Colours","circle",R,.85,{breath:3}]]],
