@@ -13,7 +13,7 @@
 const Vfx=window.Vfx=(()=>{const B=Brush,{PAL}=B,{min,max,abs,sin,cos,PI,atan2,hypot,random}=Math,cl=k=>k<0?0:k>1?1:k;
 // which strips an element may ask for, and the colour each strip was painted in
 const WANT={fire:"flame boom blast pillar breath comet",paper:"blast",crimson:"flame blast boom pillar",violet:"flame blast boom pillar comet",lamp:"flame blast boom pillar",ice:"nova frost vortex shatter snow",ward:"nova shatter",bolt:"strike",light:"pillar",gilt:"pillar",star:"pillar",leaf:"leaves vine",bark:"rock vine",quake:"slam rock",iron:"slam",rock:"slam rock",soil:"dirt",shade:"dark hands",gale:"twist",wind:"twist"},
- OWN={boom:"fire paper",blast:"fire paper",pillar:"fire",breath:"fire",ftwist:"fire",comet:"fire",nova:"ice",frost:"ice",vortex:"ice",shatter:"ice ward",strike:"bolt",dark:"shade",hands:"shade",twist:"gale quake soil",leaves:"leaf petal",cut:"steel force",claw:"fire paper",cleave:"fire paper",rock:"quake rock bark soil",slam:"quake iron rock soil",charge:"bolt",land:"quake rock soil iron",spark:"steel gilt light force paper iron fire",blunt:"steel force iron paper quake soil rock light",parry:"steel",poof:"paper steel force light",splash:"",vine:"leaf bark",snow:"ice ward",dirt:"soil bark quake",reap:"shade",guard:"ward",flame:"fire",en_fire:"fire",en_ice:"ice ward",en_bolt:"bolt",en_leaf:"leaf",en_wind:"wind gale",en_star:"star light gilt",en_shade:"shade violet",beam:"violet",starfall:"",arc:"bolt",clap:"bolt",feathers:"light gale",icicle:"ice ward",spikes:"ice ward",fissure:"quake rock iron fire",snare:"leaf bark",bloomf:"petal bloom",firework:"",flurry:"steel silk",thrust:"gilt light",double:"crimson red",butter:"",bird:"",bat:"",wisp:"",frog:""};
+ OWN={boom:"fire paper",blast:"fire paper",pillar:"fire",breath:"fire",ftwist:"fire",comet:"fire",nova:"ice",frost:"ice",vortex:"ice",shatter:"ice ward",strike:"bolt",dark:"shade",hands:"shade",twist:"gale quake soil",leaves:"leaf petal",cut:"steel force",claw:"fire paper",cleave:"fire paper",rock:"quake rock bark soil",slam:"quake iron rock soil",charge:"bolt",land:"quake rock soil iron",spark:"steel gilt light force paper iron fire",blunt:"steel force iron paper quake soil rock light",parry:"steel",poof:"paper steel force light",splash:"leaf",vine:"leaf bark",snow:"ice ward",dirt:"soil bark quake",reap:"shade",guard:"ward",flame:"fire",en_fire:"fire",en_ice:"ice ward",en_bolt:"bolt",en_leaf:"leaf",en_wind:"wind gale",en_star:"star light gilt",en_shade:"shade violet",beam:"violet",starfall:"",arc:"bolt",clap:"bolt",feathers:"light gale",icicle:"ice ward",spikes:"ice ward",fissure:"quake rock iron fire",snare:"leaf bark",bloomf:"petal bloom",firework:"",flurry:"steel silk",thrust:"gilt light",double:"crimson red",butter:"",bird:"",bat:"",wisp:"",frog:""};
 let raw=null,ask=null;const store=new Map;
 const load=()=>ask??=fetch("img/pack/vfx.json").then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>raw=j).catch(()=>{ask=null});
 const dye=(c,el)=>{const P=PAL[el],g=c.getContext("2d",{willReadFrequently:true}),I=g.getImageData(0,0,c.width,c.height),d=I.data;for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=min(.999,(d[i]*.4+d[i+1]*.48+d[i+2]*.12)/236)*5,a=P[l|0],b=P[min(5,(l|0)+1)],f=l%1;for(let j=0;j<3;j++)d[i+j]=a[j]+(b[j]-a[j])*f}g.putImageData(I,0,0)};
@@ -23,12 +23,12 @@ const get=(n,el)=>{const own=!el||OWN[n].split(" ").includes(el)||!PAL[el],id=ow
 // i: which picture. x,y: the spot on the ground
 const draw=(g,s,i,x,y,sx=1,sy=sx,a=0)=>{const S=g.imageSmoothingEnabled;i=max(0,min(s.n-1,i|0));g.save();g.translate(x,y);if(a)g.rotate(a);g.scale(sx,sy);g.imageSmoothingEnabled=false;g.drawImage(s.c,i%s.C*s.w,(i/s.C|0)*s.h,s.w,s.h,-s.x,-s.y,s.w,s.h);g.imageSmoothingEnabled=S;g.restore()};
 const turn=(s,t)=>(t*s.f/1000|0)%s.n,span=(s,x,y,z)=>{const r=max(s.x,s.w-s.x)*abs(z);return[x-r,y-s.y*abs(z),x+r,y+(s.h-s.y)*abs(z)]};
-B.extra.push(els=>{const t=performance.now();for(const[k,s]of store)if(t-s.t>6e4){if(s.c)s.c.width=0;store.delete(k)}load().then(()=>{if(!raw)return;let d=0;get("guard","ward");if(Props.cast?.some(m=>m.cls==="zeph"))["fire","ice","bolt","wind","star","shade"].forEach((e,i)=>setTimeout(()=>ench(e),200+90*i));for(const e of new Set([...els,"fire"]))for(const n of(e==="fire"&&!els.includes(e)?"blast":(WANT[e]||"")+" cut charge spark blunt land").split(" "))if(n)setTimeout(()=>get(n,e),500+90*d++)});return[]});
+B.extra.push(els=>{const t=performance.now();for(const[k,s]of store)if(t-s.t>6e4){if(s.c)s.c.width=0;store.delete(k)}load().then(()=>{if(!raw)return;let d=0;get("guard","ward");if(Props.cast?.some(m=>m.cls==="zeph"))["fire","ice","bolt","wind","star","shade"].forEach((e,i)=>setTimeout(()=>ench(e),200+90*i));const C_=Props.cast||[],own=new Set(C_.map(m=>window.ELOF(m))),late=new Set(C_.flatMap(m=>["special","special1","big"].map(k=>Vfx.hueOf(m,k))).filter(e=>e&&!own.has(e)));for(const e of new Set([...els,"fire"]))if(e==="fire"||!late.has(e))for(const n of(e==="fire"&&!els.includes(e)?"blast":(WANT[e]||"")+" cut charge spark blunt land").split(" "))if(n)setTimeout(()=>get(n,e),500+90*d++)});return[]});
 /* the last blow of a great skill. The smaller ones keep their painted picture */
 const LAST={fire:["boom",.74],paper:["blast",1],crimson:["boom",.74],violet:["boom",.74],lamp:["boom",.74],ice:["nova",1],ward:["nova",.86],bolt:["strike",.95],bark:["rock",.8],quake:["slam",.8],iron:["slam",.8],rock:["slam",.8],soil:["dirt",.82],shade:["dark",.78],gale:["twist",.8],wind:["twist",.8]};
 const HOT=/^(fire|paper|crimson|violet|lamp)$/;
 let cur_=null;const hit=B.hit,has=B.hasHit;B.hasHit=e=>!!(LAST[e]&&get(LAST[e][0],e))||has(e);
-B.hit=(g,e,x,y,z,k,t,d=1)=>{const L=LAST[e],s=L&&(z>.9?get(L[0],e):HOT.test(e)&&get("blast",e));if(!s){if(has(e))hit(g,e,x,y,cur_&&/^(light|star|gilt)$/.test(e)&&cur_[2]!=="pillar"?z*.6:z,k,t,d);return}const A=g.globalAlpha,q=(z>.9?L[1]:1.15)*z;g.globalAlpha=A*min(1,(1-k)*5);draw(g,s,/leaves|twist/.test(L[0])?turn(s,t):k*s.n,x,y,q*d,q);g.globalAlpha=A};
+B.hit=(g,e,x,y,z,k,t,d=1)=>{const L=LAST[e],s=L&&(z>.9?get(L[0],e):HOT.test(e)&&get("blast",e));if(!s){if(e==="leaf"&&cur_?.[2]==="splash"&&get("splash","leaf"))return;if(has(e))hit(g,e,x,y,cur_&&/^(light|star|gilt)$/.test(e)&&cur_[2]!=="pillar"?z*.6:z,k,t,d);return}const A=g.globalAlpha,q=(z>.9?L[1]:1.15)*z;g.globalAlpha=A*min(1,(1-k)*5);draw(g,s,/leaves|twist/.test(L[0])?turn(s,t):k*s.n,x,y,q*d,q);g.globalAlpha=A};
 const ball=B.fireball;B.fireball=(g,x,y,r,th,t,el="fire")=>{const s=get("comet",el);if(!s)return ball(g,x,y,r,th,t,el);const z=r/11;draw(g,s,turn(s,t),x,y,z,z*(cos(th)<0?-1:1),th)};
 const dress=Relief.dress;let bolt_=0,land_=0;
 /* every hero has pictures of their own, and so has each of the two classes they can become: what flashes when they strike quickly, what
@@ -59,17 +59,63 @@ kesh:["leaf","claw","vine","leaves"],kesh_a0:["light","claw","blast","ftwist"],k
 vesna:["fire","thrust","blast","pillar"],vesna_a0:["fire","thrust","boom","ftwist"],vesna_a1:["bolt","flurry","clap","arc"],
 elowen:["light","spark","feathers","starfall"],elowen_a0:["light","blunt","pillar","starfall"],elowen_a1:["gale","flurry","feathers","twist"],
 garrick:["bolt","blunt","clap","arc"],garrick_a0:["bolt","cleave","clap","arc"],garrick_a1:["quake","cleave","rock","fissure"]};
+/* and so has every skill of every monster, and the one great blow of each boss. kind:skill, or the name of the boss */
+const MSIG={
+"brigand:special":["soil","blunt","dirt","dirt"],"brigand:special1":["crimson","double","poof","fissure"],brigand:["crimson","cut","double","fissure"],
+"soldier:special":["iron","thrust","slam","fissure"],soldier:["steel","thrust","double","fissure"],
+"archer:special":["shade","thrust","feathers","feathers"],archer:["leaf","thrust","snare","leaves"],
+"timberwolf:special":["leaf","claw","snare","leaves"],timberwolf:["leaf","claw","double","leaves"],
+"wolf:special1":["steel","claw","double","twist"],wolf:["steel","claw","cleave","twist"],
+"frostwolf:special":["ice","claw","vortex","spikes"],"frostwolf:special1":["ice","claw","icicle","spikes"],
+"emberwolf:special":["fire","claw","ftwist","pillar"],"emberwolf:special1":["fire","claw","boom","fissure"],
+"orc:special":["crimson","cleave","twist","twist"],"orcbrute:special":["quake","blunt","rock","fissure"],"orcbrute:special1":["iron","blunt","slam","fissure"],
+"orchex:special":["shade","spark","dark","hands"],"orchex:special1":["leaf","reap","hands","hands"],
+"shaman:special":["crimson","reap","dark","hands"],"shaman:special1":["violet","spark","pillar","hands"],
+"slime:special":["leaf","blunt","splash","splash"],"armadillo:special":["steel","double","spark","twist"],"armadillo:special1":["soil","blunt","dirt","dirt"],
+"skeleton:special":["paper","reap","land","dirt"],
+"boss:special":["fire","cleave","boom","pillar"],"boss:special1":["crimson","reap","cleave","fissure"],boss:["shade","reap","dark","hands"],
+"warden:special":["fire","blunt","rock","fissure"],"warden:special1":["quake","blunt","slam","fissure"],
+"minotaur:special":["quake","cleave","slam","fissure"],"minotaur:special1":["crimson","blunt","cleave","fissure"],
+"bellgolem:special":["gilt","blunt","slam","nova"],"bellgolem:special1":["light","blunt","nova","starfall"],
+"lanternwraith:special":["lamp","spark","pillar","ftwist"],"lanternwraith:special1":["violet","spark","dark","hands"],
+"mirespider:special":["leaf","spark","splash","splash"],"mirespider:special1":["silk","claw","flurry","spikes"],
+"gloombat:special":["crimson","claw","double","reap"],"gloombat:special1":["shade","claw","dark","reap"],
+"thornstalker:special":["petal","thrust","bloomf","leaves"],"thornstalker:special1":["leaf","thrust","vine","leaves"],
+"greatlion:special":["gilt","claw","pillar","starfall"],"greatlion:special1":["light","claw","boom","starfall"],
+"sabertooth:special":["ice","claw","shatter","spikes"],"sabertooth:special1":["ice","claw","nova","spikes"],
+"mossgrave:special":["soil","blunt","dirt","dirt"],"mossgrave:special1":["bark","blunt","slam","leaves"],
+"crocodile:special":["ice","claw","vortex","nova"],"crocodile:special1":["ice","blunt","twist","nova"],crocodile:["leaf","claw","splash","splash"],
+"chimera:special":["fire","claw","blast","fissure"],"chimera:special1":["fire","spark","boom","ftwist"],
+"owlhart:special":["star","thrust","feathers","feathers"],"owlhart:special1":["ward","blunt","starfall","starfall"],owlhart:["gale","claw","twist","feathers"],
+"stingbear:special":["leaf","blunt","land","splash"],"stingbear:special1":["leaf","thrust","splash","splash"],
+"ferryman:special":["iron","blunt","slam","nova"],"ferryman:special1":["ice","blunt","hands","hands"],
+"glassmantis:special":["light","double","cleave","starfall"],"glassmantis:special1":["star","double","shatter","starfall"],
+"frostram:special":["ice","blunt","rock","spikes"],"frostram:special1":["ward","blunt","shatter","spikes"],
+"reedhydra:special":["gilt","thrust","double","leaves"],"reedhydra:special1":["leaf","blunt","splash","splash"],
+"lampjaw:special":["lamp","claw","cleave","firework"],"lampjaw:special1":["leaf","spark","splash","splash"],
+"furnaceman:special":["fire","spark","blast","pillar"],"furnaceman:special1":["fire","blunt","boom","fissure"],
+"kilnback:special":["fire","claw","pillar","fissure"],"kilnback:special1":["paper","blunt","dirt","pillar"],
+"dragon:special":["fire","claw","boom","ftwist"],"dragon:special1":["crimson","spark","pillar","pillar"],
+Varg:["crimson","reap","dark","fissure"],Gorrak:["quake","cleave","slam","fissure"],Ysolde:["violet","reap","dark","hands"],Orrun:["fire","cleave","rock","fissure"],
+Cindermaud:["fire","claw","boom","ftwist"],"Madam Sleet":["ice","claw","icicle","vortex"],"Old Noonday":["gilt","claw","pillar","starfall"],Bonepicker:["shade","reap","hands","hands"],
+"Old Briar":["petal","thrust","bloomf","snare"],Rimejaw:["ice","claw","nova","spikes"],"Nana Spindle":["silk","claw","flurry","starfall"],"Mother Puddle":["petal","blunt","nova","nova"],
+"Captain Rusk":["fire","cut","blast","firework"],"Grandfather Knell":["gilt","blunt","slam","nova"],Patchwork:["fire","spark","boom","ftwist"],"The Lamplighter":["violet","spark","pillar","hands"]};
 /* how each strip is played. ms; size; where its middle lies, for those that hang in the air; loop: it turns as long as it lasts; wide: it is stretched over a whole line */
 const HOW={double:{ms:420,z:.72,c:[46,44]},flurry:{ms:520,z:.78,c:[52,38]},thrust:{ms:360,z:.72,c:[98,19]},spark:{ms:330,z:1,c:[11,36]},claw:{ms:360,z:1},reap:{ms:520,z:.72,c:[54,34]},blunt:{ms:420,z:.85,c:[47,24]},cleave:{ms:640,z:.66},feathers:{ms:1500,z:.8,c:[68,76]},firework:{ms:1150,z:.62,c:[88,84]},
 starfall:{ms:1350,z:1},arc:{ms:900,z:1,wide:1},clap:{ms:820,z:.9},icicle:{ms:900,z:1},spikes:{ms:1250,z:1,wide:1},fissure:{ms:1500,z:1,wide:1,back:1},snare:{ms:1250,z:1.05},bloomf:{ms:1500,z:.85},ftwist:{ms:950,z:.85,loop:1},twist:{ms:950,z:.9,loop:1},vortex:{ms:950,z:.9,loop:1},leaves:{ms:1100,z:.95,loop:1},
-pillar:{ms:780,z:.9},boom:{ms:980,z:.62},blast:{ms:760,z:.95},slam:{ms:900,z:.72},rock:{ms:1100,z:.72},land:{ms:640,z:1},nova:{ms:1000,z:.72},shatter:{ms:700,z:.9},dark:{ms:1100,z:.66},hands:{ms:1250,z:.8},vine:{ms:1000,z:.95}};
-const sigOf=m=>m&&!m.foe_&&m.art!=="lycan"?SIG[m.adv!=null?m.cls+"_a"+m.adv:m.cls]||SIG[m.cls]:m?.art==="lycan"?SIG[m.adv!=null?"rafe_a"+m.adv:"rafe"]:null;
+pillar:{ms:780,z:.9},boom:{ms:980,z:.62},blast:{ms:760,z:.95},slam:{ms:900,z:.72},rock:{ms:1100,z:.72},land:{ms:640,z:1},nova:{ms:1000,z:.72},shatter:{ms:700,z:.9},splash:{ms:1150,z:1.05,back:1},dirt:{ms:1300,z:.62},poof:{ms:640,z:1},cut:{ms:340,z:.8},dark:{ms:1100,z:.66},hands:{ms:1250,z:.8},vine:{ms:1000,z:.95}};
+const MILD=m=>!SIG[m.cls];
+const sigOf=(m,sk)=>m&&MILD(m)?(sk==="big"&&MSIG[m.name])||MSIG[m.cls+":"+sk]||(KING[m.name]&&MSIG[m.name])||MSIG[m.cls]||MSIG[m.cls+":special"]||MSIG[m.cls+":special1"]||null:m&&!m.foe_&&m.art!=="lycan"?SIG[m.adv!=null?m.cls+"_a"+m.adv:m.cls]||SIG[m.cls]:m?.art==="lycan"?SIG[m.adv!=null?"rafe_a"+m.adv:"rafe"]:null;
 // play one of them. o: z size, d which way it looks, ms, at a delay, a how far it leans, span the width it should cover
 const strip=(K,n,el,x,y,o={})=>{const s=get(n,el),h=HOW[n]||{};if(!s)return false;const d=o.d??-K.s,z=(o.z||1)*(h.z||1)*(h.wide&&o.span?max(.7,min(1.45,o.span/s.w)):1),zy=h.wide?min(z,1.1):z,[mx,my]=h.c||[s.x,s.y],ms=o.ms||h.ms||800,a=(o.a||0)*d;
  K.fx(ms,(k,g,t)=>{g.globalAlpha=min(1,k*12,(1-k)*5);const u=h.loop?min(1,k*5):1,i=h.loop?turn(s,t):k*s.n,X=-(mx-s.x)*z*d,Y=-(my-s.y)*zy;if(a){g.save();g.translate(x,y);g.rotate(a);draw(g,s,i,X,Y,z*d,zy);g.restore()}else draw(g,s,i,x+X*u,y+Y*u,z*d*(.6+.4*u),zy*u)},[x-max(s.x,s.w-s.x)*z-12,y-s.h*zy-12,x+max(s.x,s.w-s.x)*z+12,y+s.h*zy*.6+12],o.at||0,false,!!h.back);return true};
-B.extra.push(()=>{const L=new Set;for(const m of Props.cast||[]){const q=sigOf(m);if(q)for(const n of q.slice(1))L.add(n+" "+q[0])}load().then(()=>{let i=0;if(raw)for(const k of L)setTimeout(()=>get(...k.split(" ")),900+80*i++)});return[]});
-Relief.dress=(K,el_)=>{dress(K,el_);const E=()=>PAL[el_()]?el_():"force",old={...K};
- const sg=sigOf(K.v?.m);cur_=sg;K.strip=(n,el,x,y,o)=>strip(K,n,el||E(),x,y,o);
+B.extra.push(()=>{const L=new Set;for(const m of Props.cast||[]){if(MILD(m))continue;const q=sigOf(m);if(q)for(const n of q.slice(1))L.add(n+" "+q[0])}load().then(()=>{let i=0;if(raw)for(const k of L)setTimeout(()=>get(...k.split(" ")),900+80*i++)});return[]});
+/* the pictures of a monster are fetched when its skill begins, while it is still drawing breath. Over the limit, those nobody has asked for lately are let go */
+const MORE={gloombat:["bat shade","bat crimson"],reedhydra:["frost leaf"],lampjaw:["frost leaf"],mirespider:["frost leaf"]},LIMIT=105e6;
+const fetch_=(m,sk)=>{const q=sigOf(m,sk),own=new Set;if(!q)return;const ask=(n,e)=>{get(n,e);const id=!e||OWN[n].split(" ").includes(e)||!PAL[e]?n:n+"_"+e,s=store.get(id);own.add(id);if(s&&MILD(m))s.guest=1};for(const n of q.slice(1))ask(n,q[0]);for(const n of MORE[m.cls]||[])ask(...n.split(" "));const h=MILD(m)&&Vfx.hueOf(m,sk);if(h){ask("charge",h);if(LAST[h])ask(LAST[h][0],h)}
+ let n=0;const L=[];for(const[k,s]of store)if(s.c){n+=s.c.width*s.c.height*4;if(s.guest&&!own.has(k)&&performance.now()-s.t>7000)L.push([s.t,k,s])}L.sort((a,b)=>a[0]-b[0]);for(const[,k,s]of L){if(n<LIMIT)break;n-=s.c.width*s.c.height*4;s.c.width=0;s.c=null;store.delete(k)}};
+Relief.dress=(K,el_)=>{dress(K,el_);if(K.v&&MILD(K.v.m))fetch_(K.v.m,K.sk);const E=()=>PAL[el_()]?el_():"force",old={...K};
+ const sg=sigOf(K.v?.m,K.sk);cur_=sg;K.strip=(n,el,x,y,o)=>strip(K,n,el||E(),x,y,o);
  // their own pictures. Small answers and quick blows get the quick one, and never two on top of each other
  if(sg&&K.hit&&K.finish&&K.T){const{hit,finish}=K,[el,quick,last,line]=sg,T=K.T;let at=-1e9,n=0,lined=0,ends=0;K.hit=(t,i,m,...a)=>{const w=performance.now();if(w-at>95&&t.t?.hit!==false){at=w;strip(K,quick,el,t.x,t.y-(t.h||0)-(HOW[quick]?.c?24:-2),{a:[0,.5,-.45,.2][n%4],d:n++%2?K.s:-K.s,z:T.length>3?.85:1})}return hit(t,i,m,...a)};
   K.finish=(t,...a)=>{if(t.t?.hit!==false){const many=T.length>2;if(many&&!lined){lined=1;const X=T.map(q=>q.x),lo=min(...X),hi=max(...X),cy=T.reduce((q,p)=>q+p.y,0)/T.length,w=hi-lo+110;if(HOW[line]?.wide||T.length<4)strip(K,line,el,(lo+hi)/2,cy-(HOW[line]?.c?36:-4),{span:w,z:HOW[line]?.wide?1:1.15});else for(const[i,q]of[.24,.76].entries())strip(K,line,el,lo+(hi-lo)*q,cy-(HOW[line]?.c?36:-4),{at:i*110})}else if(!many&&ends++<2)strip(K,last,el,t.x,t.y-(HOW[last]?.c?30+(t.h||0):-3),{at:ends*40})}return finish(t,...a)}}
@@ -89,8 +135,9 @@ Relief.dress=(K,el_)=>{dress(K,el_);const E=()=>PAL[el_()]?el_():"force",old={..
  K.motes=(x,y,e,n)=>{old.motes(x,y,e,n);const s=n>=10&&/^(ice|ward)$/.test(e)&&get("snow","ice");if(s)K.fx(820,(k,g)=>{g.globalAlpha=min(1,(1-k)*3);draw(g,s,2+k*(s.n-2),x-(42-s.x)*.8,y-(44-s.y)*.8,.8,.8)},[x-60,y-60,x+60,y+60])};
  const M=window.WILD_;if(M&&!M.vfx){M.vfx=1;const o={...M};let last=[0,0,0];
   M.boom=(K,x,y,r)=>{const n=r>=34?"boom":"blast",s=get(n,"fire");if(!s)return o.boom(K,x,y,r);K.S("fire",{rate:.7});const z=n==="boom"?r/50:r/30,d=random()<.5?-1:1;K.fx(n==="boom"?980:760,(k,g)=>{g.globalAlpha=min(1,(1-k)*4);draw(g,s,k*s.n,x,y+(n==="boom"?6:-2),z*d,z)},span(s,x,y,z))};
-  M.spew=(K,f,t,ms,c,w=1)=>{const h=[1,3,5].map(i=>parseInt((c[1]||c[0]).slice(i,i+2),16)),s=h[2]>h[0]*1.15&&h[1]>=h[0]&&h[2]>=h[1]&&get("frost","ice");if(!s)return o.spew(K,f,t,ms,c,w);K.S("gale",{rate:1.2,vol:.6});jet(K,s,f,t,ms,w*1.5)};
+  M.spew=(K,f,t,ms,c,w=1)=>{const h=[1,3,5].map(i=>parseInt((c[1]||c[0]).slice(i,i+2),16)),s=h[2]>h[0]*1.15&&h[1]>=h[0]&&h[2]>=h[1]&&get("frost","ice")||h[1]>h[2]*1.5&&h[1]>=h[0]*.95&&get("frost","leaf");if(!s)return o.spew(K,f,t,ms,c,w);K.S("gale",{rate:1.2,vol:.6});jet(K,s,f,t,ms,w*1.5)};
   M.meteor=(K,t,r,ms=520)=>{const s=get("comet","fire");if(!s)return o.meteor(K,t,r,ms);K.S("fire",{rate:.5});K.shadow(t.x,t.y,ms);const d=K.s,a=atan2(260,-d*150),z=r/8.5;K.fx(ms,(k,g,T)=>{const e=k*k;draw(g,s,turn(s,T),t.x+d*150*(1-e),t.y-8-260*(1-e),z,z,a)},[t.x-r*3-160,t.y-380,t.x+r*3+160,t.y+20])};
+  M.bats=(K,x0,y0,L,ms,n=30)=>{const s=get("bat","shade"),q=get("bat","crimson");if(!s||!q)return o.bats(K,x0,y0,L,ms,n);n=min(n,26);const D=Array.from({length:n},(_,i)=>[random(),random(),L[i%L.length]]);K.S("wings",{rate:1.6});K.fx(ms,(k,g,T)=>{for(const[i,[a,b,t]]of D.entries()){const u=cl(k*1.6-a*.55);if(u<=0||u>=1)continue;const X=x0+(t.x-K.s*90-x0)*u,Y=y0+(t.y-26-y0)*sin(cl(u*1.5)*1.57)+sin(u*14+a*9)*14-max(0,u-.7)*120,z=.5+b*.34;g.globalAlpha=min(1,u*12,(1-u)*6);draw(g,i%5?s:q,turn(s,T*1.5+a*900),X,Y,z*K.s,z)}},null)};
   M.jelly=(K,x,y,r,ms,C)=>{const s=get("splash",C&&C[1][1]>"6"?"petal":"");o.jelly(K,x,y,r,ms,C);if(s){const z=r/46;K.fx(ms+240,(k,g)=>{g.globalAlpha=min(1,(1-k)*4);draw(g,s,k*s.n,x,y+6,z,z*1.15)},span(s,x,y,z*1.2),70)}};
   /* a thorned vine: it stands up, draws back and lashes */
   M.root=(K,x,y,z=1,d=1,ms=1000,at=0)=>{const s=get("vine","leaf");if(!s)return o.root(K,x,y,z,d,ms,at);const q=z*.98;K.fx(ms,(k,g)=>{g.globalAlpha=min(1,(1-k)*7);draw(g,s,k*s.n,x,y+3,d*q,q)},span(s,x,y,q*1.1),at,true)};
@@ -139,4 +186,4 @@ const team=(K,m,el,x,y,h,how,n=0)=>{const g=sigOf(m),[e,quick,last,line]=g||[el,
  if(how===2){strip(K,line,e,x,y-up(line),{z:1.1,span:230,at:120});return strip(K,last,e,x,y-up(last),{z:1.25})}
  if(how===3)return strip(K,"land",e,x,y+1,{z:.62});
  return strip(K,"charge",e,x,y,{z:.8,ms:n||520})};
-return{team,flame,ench,strip,sig:sigOf,get,draw,load,blade,clang,block,raise,wilds,get on(){return!!raw},get bytes(){let n=0;for(const s of store.values())if(s.c)n+=s.c.width*s.c.height*4;return n},get names(){return[...store.keys()]}}})();
+return{fetch:fetch_,hueOf:(m,sk)=>{const e=MILD(m)&&sigOf(m,sk)?.[0];return e&&({soil:"quake",iron:"quake",bark:"quake",paper:"quake",ward:"ice",silk:"force"}[e]||e)||null},team,flame,ench,strip,sig:sigOf,get,draw,load,blade,clang,block,raise,wilds,get on(){return!!raw},get bytes(){let n=0;for(const s of store.values())if(s.c)n+=s.c.width*s.c.height*4;return n},get names(){return[...store.keys()]}}})();

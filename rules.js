@@ -433,7 +433,7 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
       ev.push({k:"clash",x:a,y:d,win,lose,close:Math.abs(x-y)<4,n:"Clash",tg:[[t]],ap:{[a.id]:ap[a.id],[d.id]:ap[d.id]}});return true};
   /* a team clash: one squad starts a team attack and the other answers with theirs. Two or three from each side meet in the middle, everybody spends
      an action, and the side that is stronger together breaks through: each of them lands a blow that cannot miss. Once in a fight */
-  const teamclash=(q,o,a,M)=>{if(flat||used.tc)return false;const ok=m=>hp[m.id]>0&&ap[m.id]>0&&cls(m).w!=="staff"&&!(m===king&&(kst.wind||kst.stun)),X=M.filter(ok).slice(0,3);if(X.length<2||!X.includes(a))return false;const Y=links(o,ok);if(Y.length<2||rnd()>.26)return false;used.tc=1;for(const m of[...X,...Y])ap[m.id]--;
+  const teamclash=(q,o,a,M)=>{if(flat||used.tc)return false;const ok=m=>hp[m.id]>0&&ap[m.id]>0&&cls(m).w!=="staff"&&!(m===king&&(kst.wind||kst.stun)),X=M.filter(ok).slice(0,3);if(X.length<2||!X.includes(a))return false;const Y=links(o,ok);if(Y.length<2||rnd()>.26)return false;X.length=Y.length=Math.min(X.length,Y.length,3);used.tc=1;for(const m of[...X,...Y])ap[m.id]--;
     const force=(L,Z)=>L.reduce((n,m,i)=>n+grip(m,Z[i%Z.length]),0)/L.length*(.8+L.length*.1)*(.75+rnd()*.5),x=force(X,Y),y=force(Y,X),win=x>=y?X:Y,lose=win===X?Y:X,tg=[];locked=true;
     win.forEach((m,i)=>{const L=lose.filter(z=>hp[z.id]>0),z=L[i%(L.length||1)];if(z)tg.push(past(m,()=>blow(m,z,i===win.length-1?1.3:1,false)))});locked=false;
     ev.push({k:"tclash",x:a,q,A:X,B:Y,win,lose,wq:win===X?q:o,close:Math.abs(x-y)<4,n:"Team clash",tg:[tg],ap:Object.fromEntries([...X,...Y].map(m=>[m.id,ap[m.id]]))});return true};
