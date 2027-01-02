@@ -4,7 +4,7 @@
    KIT: element, name and move of the combo finisher, then one line for every skill of the old class, in the same order:
    [name, scene, whom it hits, power, what else it does]. A null scene keeps the one the skill already has. */
 const KIT=(()=>{const O="one",R="row",L="lane",A="all";return{
-ren:[["violet","Dusk on Both Edges","combo2",["Violet Crossing","crossing",L,1.15,{burn:2}],["Violet Spiral","fall",O,1.7,{stun:1,burn:1}],["Eye of the Tempest","circle",R,1.02,{burn:1,again:1}]],
+ren:[["azure","Dusk on Both Edges","combo2",["Blue Crossing","crossing",L,1.15,{burn:2}],["Blue Spiral","fall",O,1.7,{stun:1,burn:1}],["Eye of the Tempest","circle",R,1.02,{burn:1,again:1}]],
      ["crimson","Order of March","combo",["Through the Gate","crossing",L,1.1,{burn:1,ward:1}],["The Last Word","fall",O,1.7,{stun:1,burn:1}],["Fire by Ranks","volley",A,.68,{burn:1}]]],
 mira:[["light","Three Sunrises","combo3",["First Light","sever",O,1.7,{last:1.35}],["Roll of Dawn","calling",R,.9,{burn:1}]],
       ["wax","Left, Right, Together","combo2",["Flags Forward","crossing",L,1.15,{ward:1}],["Dance of the Colours","circle",R,.85,{breath:3}]]],
@@ -100,12 +100,12 @@ const thing=(K,el,kind,o,ms)=>{const P=[];K.fx(ms,(k,g,t)=>{o.f?.(t,k);if(!(o.z>
 const mid=T=>[T.reduce((a,t)=>a+t.x,0)/T.length,T.reduce((a,t)=>a+t.y,0)/T.length],ends=(K,d=60)=>{const X=K.T.map(t=>t.x),a=min(...X)-d,b=max(...X)+d;return K.s>0?[b,a]:[a,b]},pace=K=>K.T.length>4?.6:K.T.length>2?.8:1,
   go=async(K,x,y,ms,n=13)=>{K.P(n);K.dash(x,y,ms,n);await K.to(x,y,ms,.7)};
 /* what each element sounds like, what it throws, and what it leaves where it lands */
-const SND={violet:"flame",crimson:"flame",fire:"flame",ice:"ice",bolt:"thunder",light:"holy",star:"stars",gilt:"holy",shade:"shade",lamp:"shade",leaf:"gale",petal:"gale",gale:"gale",ink:"gale",quake:"quake",steel:"sword",ward:"block",glass:"ice",wax:"bell",bash:"heavy"},
-  SHOT={ice:"dart",steel:"dart",gilt:"dart",star:"blade",light:"blade",wax:"blade",violet:"flame",fire:"flame",crimson:"flame",lamp:"flame",shade:"feather",leaf:"feather",gale:"feather",petal:"feather",ink:"feather",quake:"crag",bash:"crag",ward:"hex",glass:"glass",bolt:"dart"},
+const SND={violet:"flame",azure:"flame",crimson:"flame",fire:"flame",ice:"ice",bolt:"thunder",light:"holy",star:"stars",gilt:"holy",shade:"shade",lamp:"shade",leaf:"gale",petal:"gale",gale:"gale",ink:"gale",quake:"quake",steel:"sword",ward:"block",glass:"ice",wax:"bell",bash:"heavy"},
+  SHOT={ice:"dart",steel:"dart",gilt:"dart",star:"blade",light:"blade",wax:"blade",violet:"flame",azure:"flame",fire:"flame",crimson:"flame",lamp:"flame",shade:"feather",leaf:"feather",gale:"feather",petal:"feather",ink:"feather",quake:"crag",bash:"crag",ward:"hex",glass:"glass",bolt:"dart"},
   own=el=>el==="glass"?"ward":el;
 const say=(K,el,o)=>K.S(SND[el]||"force",o);
 const lands=(K,el,t,z=1)=>{const x=t.x,y=t.y;
-  if(/violet|crimson|fire/.test(el))K.pyre(x,y+3,(K.T.length>2?92:116)*z,900);
+  if(/violet|azure|crimson|fire/.test(el))K.pyre(x,y+3,(K.T.length>2?92:116)*z,900);
   else if(/ice|glass/.test(el)){K.spike(x-10,y+2,1.05*z,-.24);K.spike(x+11,y+3,1.2*z,.2);K.shatter(x,y-H)}
   else if(el==="bolt"){for(const d of[-22,18])K.bolt(x+d,y-210,x+d*.2,y,380,d<0?4:2.4);K.crack(x,y,30*z)}
   else if(/light|star|gilt/.test(el)){K.pillar(x,y,11*z,460);for(let i=0;i<3;i++)K.star(x+rnd(-24,24),y-rnd(8,52),15,i*60)}

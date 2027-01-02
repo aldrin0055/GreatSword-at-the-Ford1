@@ -46,7 +46,7 @@ const finish=(c,D,kind,name)=>{const t=D[3],[,,w,h]=AT[name],ref=kind==="hawk_"?
 const get=(el,kind,n=0,f)=>{const D=K_[kind];if(!on||!D||kind==="dart"&&el==="gilt")return null;const id=el+kind;let s=store.get(id);if(!s)store.set(id,s={L:[],b:[]});s.t=performance.now();const m=D[4]||1;n=((n|0)%m+m)%m;const own=D[2][el],name=(own||D[2]["*"])+(m>1?n:""),still=kind==="flame";f=still?0:f??(s.t/85|0)%N;const L=LIFE[name],i=n*N+f;if(s.L[i])return s.L[i];
   if(!L&&f>3)f=4;const j=n*N+f;if(s.L[j])return s.L[i]=s.L[j];const b=s.b[n]||=sheet(name,own?null:el);const c=finish(still?b.c:L?moved(b,L,f):shine(b,f),D,kind,name);s.L[j]=s.L[i]=c;if(f===N-1||still)s.b[n]=null;return c};
 /* ---- what a great blow leaves behind. The big piece comes up, lives, and goes; the loose ones fly */
-const HIT={fire:["hfire","blaze"],paper:["hfire","blaze"],crimson:["hfire","blaze",1],violet:["hviolet","blaze"],lamp:["hviolet","blaze",1],ink:["hsteel","cut",1],ice:["hice","grow"],ward:["hice","grow",1],bolt:["hbolt","flash"],light:["hlight","beam"],gilt:["hlight","beam"],star:["hlight","beam",1],leaf:["hleaf","pop"],bark:["hleaf","pop"],petal:["hpetal","pop"],bloom:["hpetal","pop",1],wax:["hpetal","pop",1],quake:["hquake","grow"],iron:["hquake","grow"],rock:["hquake","grow"],shade:["hshade","grow"],gale:["hgale","twirl"],wind:["hgale","twirl"],steel:["hsteel","cut"],soil:["hsoil","roll"]};
+const HIT={azure:["hviolet","blaze",1],hell:["hfire","blaze",1],fire:["hfire","blaze"],paper:["hfire","blaze"],crimson:["hfire","blaze",1],violet:["hviolet","blaze"],lamp:["hviolet","blaze",1],ink:["hsteel","cut",1],ice:["hice","grow"],ward:["hice","grow",1],bolt:["hbolt","flash"],light:["hlight","beam"],gilt:["hlight","beam"],star:["hlight","beam",1],leaf:["hleaf","pop"],bark:["hleaf","pop"],petal:["hpetal","pop"],bloom:["hpetal","pop",1],wax:["hpetal","pop",1],quake:["hquake","grow"],iron:["hquake","grow"],rock:["hquake","grow"],shade:["hshade","grow"],gale:["hgale","twirl"],wind:["hgale","twirl"],steel:["hsteel","cut"],soil:["hsoil","roll"]};
 /* the column of light and the middle bolt were painted running out of the picture. Here what touches the upper edge goes on, in rays that narrow to a point.
    E: how far up, S: how wide one ray is */
 const crown=(m,E,S,T=E>60?16:4)=>{const{c,w,h}=m,o=cv(w,h+E),g=ctx(o),row=ctx(c).getImageData(0,T,w,1).data,on=x=>x>=0&&x<w&&row[x*4+3]>120;g.drawImage(c,0,E);
@@ -165,7 +165,7 @@ const DO={
 };
 /* element; for one enemy; for a line of them; for everybody */
 const G={
-ren_a0:["violet",["cross","blade",3.6],["cleave","blade",4.4],["storm","blade",1.7,10]],ren_a1:["crimson",["fall","blade",5.2],["rise","blade",2.7,7],["rain","blade",1.9,14]],
+ren_a0:["azure",["cross","blade",3.6],["cleave","blade",4.4],["storm","blade",1.7,10]],ren_a1:["crimson",["fall","blade",5.2],["rise","blade",2.7,7],["rain","blade",1.9,14]],
 guard_a0:["ward",["clap","tower",2.1],["fall","tower",2.7],["rise","tower",1.5,7]],guard_a1:["gilt",["fall","spear_",1.7],["rise","spear_",1.05,9],["rain","spear_",.8,14]],
 mira_a0:["light",["fall","spear_",2.1],["cross","spear_",1.6],["rise","spear_",1.3,9]],mira_a1:["wax",["fall","spear_",1.8],["run","cloth",1.15,6],["run","cloth",1.2,7]],
 mage_a0:["fire",["storm","letter",1.3,12],["fall","book_",1.7],["rain","crag",.75,12]],mage_a1:["ice",["clap","book_",1.5],["rise","glass",2.3,9],["rain","glass",1.5,18]],
