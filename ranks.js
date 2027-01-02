@@ -51,7 +51,7 @@ const gains=w=>Object.entries(w.b).map(([k,v])=>`+${v} ${STATN[k]}`).join(", ");
 /* Leaders. Badly hurt, they change: a new stance, and a great blow that is announced before it lands.
    The marked fighters show in red. Hit the leader's weak spot, or hurt them enough, and the blow never comes. */
 const KING={
-  Varg:{size:1,weak:["lance"],wn:"lances",area:"front",big:"Bell of Winter",an:"special",pw:1.45,say:["Enough games.","I will not lose it again!"]},
+  Varg:{size:1,weak:["lance"],wn:"lances",area:"front",big:"Every Sword He Took",an:"special",pw:1.45,say:["Enough games.","I will not lose it again!"]},
   Gorrak:{size:1.15,weak:["sword"],wn:"swords",area:"lane",big:"Timberfall",an:"special",pw:1.5,say:["Gorrak is only getting warm.","Forest! Fall on them!"]},
   Ysolde:{size:1,weak:["bow","gun"],wn:"bows and guns",area:"back",big:"Drowned Choir",an:"special1",pw:1.45,say:["Then hear what the marsh hears.","Sing, all of you. Sing!"]},
   Orrun:{size:1.12,weak:["tome"],wn:"magic",area:"all",big:"The Mountain Wakes",an:"special",pw:.75,say:["The stone under you is mine.","Let it all burn, then."]},

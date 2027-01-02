@@ -78,7 +78,7 @@ garrick:["Thrown to the Wind",async K=>{const t=K.T[0];K.P(21);K.S("gale");K.twi
 // the moon comes up behind him and he stops being careful
 rafe:["Moonrise",async K=>{const t=K.T[0];K.dim(.64);K.disc(K.v.x+K.s*8,K.v.y-92,24,900);K.P(8);K.S("howl",{rate:.95});await K.w(260);for(let i=0;i<3;i++){K.P(i%2?20:6);K.claws(t.x,t.y-H,i%2?-.7:.6,1);K.hit(t,i,4);await K.w(74)}K.P(5);await K.w(90);K.P(22);K.claws(t.x,t.y-H,.05,2);K.quake(180);K.finish(t);await K.w(400)}],
 // Varg: no hurry at all
-boss:["Winter's Verdict",async K=>{const t=K.T[0];K.dim(.7);K.P(8);K.S("roar",{rate:.8});K.glowUp(420);await K.w(340);K.P(5);await K.w(150);K.P(22);K.S("swingbig",{rate:.6});K.moon(t.x+K.s*8,t.y-H-4,72,-K.s,440);for(let i=0;i<4;i++)K.spike(t.x-K.s*i*24,t.y,1-i*.12,-K.s*.3);K.crack(t.x,t.y,46);K.quake(320);K.finish(t);await K.w(460)}],
+boss:["Paid in Full",async K=>{const t=K.T[0],s=K.s;K.dim(.7);K.P(8);K.S("roar",{rate:.8});K.glowUp(420);await K.w(340);K.P(5);await K.w(150);K.P(22);K.S("swingbig",{rate:.6});K.S("great",{rate:.6});K.strip("double","crimson",t.x,t.y-H,{z:1.7});K.strip("fissure","crimson",t.x,t.y+4,{span:210});K.strip("boom","crimson",t.x,t.y+4,{z:1.2,at:110});K.crack(t.x,t.y,46);K.quake(320);K.finish(t);await K.w(460)}],
 // everyone else, by what they hold
 sword:["Cruel Cut",async K=>{const t=K.T[0];K.P(6);K.cut(t.x,t.y-H,.6,36);K.hit(t,0,2);await K.w(130);K.P(5);await K.w(120);K.P(22);K.moon(t.x,t.y-H,48,-K.s,360);K.finish(t);await K.w(380)}],
 lance:["Run Through",async K=>{const t=K.T[0];await back(K,34,150);K.P(12);await K.w(110);await step(K,t,34,100);K.P(22);K.beam(t.x+K.s*30,t.y-H,t.x-K.s*80,t.y-H,9,320);K.ring(t.x,t.y-H,32,0,1);K.finish(t);await K.w(380)}],
