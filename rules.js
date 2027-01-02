@@ -392,7 +392,7 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
   const land=q=>flat?{a:0,d:0}:World.land(q.x,q.y);
   let r=S.seed*7919+S.clashes*104729+roll*7717+[...(A.id+D.id)].reduce((s,c)=>s*31+c.charCodeAt(0)|0,7);const rnd=()=>{r=r+0x6D2B79F5|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const gd={},open={},risen=[],au={},lit={},burning={},hp={},ap={},pp={},ev=[],kst={ph:0,dim:0,wind:null,brk:false,stun:0},bless={},bs={},bd={},fired={},cues={},linked={},wall={},round={},used={},dealt={[A.id]:0,[D.id]:0},own=new Map;
-  for(const q of[A,D])for(const m of alive(q)){hp[m.id]=m.hp;gd[m.id]=guardOf(m);ap[m.id]=cls(m).ap+fx(m,"ap");pp[m.id]=cls(m).pp+fx(m,"pp");own.set(m,q);if(rl(m,"crow"))ap[m.id]++;if(rl(m,"mirror"))pp[m.id]=0;/* the aura a fight broke off with: 100 is one that was burning */if(!flat&&m.au)au[m.id]=m.au}
+  for(const q of[A,D])for(const m of alive(q)){hp[m.id]=m.hp;/* m.wu: what is used up for this whole fight, also in its next rounds. x, a: saved from a deadly blow. c: called a fallen one back. 1, 2: changes already made */if(m.wu?.includes("x"))used["will"+m.id]=1;if(m.wu?.includes("a"))used["will"+m.id+"a"]=1;gd[m.id]=guardOf(m);ap[m.id]=cls(m).ap+fx(m,"ap");pp[m.id]=cls(m).pp+fx(m,"pp");own.set(m,q);if(rl(m,"crow"))ap[m.id]++;if(rl(m,"mirror"))pp[m.id]=0;/* the aura a fight broke off with: 100 is one that was burning */if(!flat&&m.au)au[m.id]=m.au}
   const king=flat?null:[...own.keys()].find(m=>KING[m.name]),KG=king&&KING[king.name],most_=king?!KG.mini&&(S.ch||window.THEATRE||S.spire?.floor>5)?2:1:0,
     // how the leader fights just now
     now_=()=>KG?.turns?.[kst.ph-1]?.[1]||{},kf=(m,k)=>m===king?now_()[k]||0:0,soft=a=>(now_().weak||KG.weak).includes(cls(a).w);
@@ -525,12 +525,12 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
     if((guards_.length||own.get(king).m.length>1)&&!kst.alone&&hp[king.id]>0&&!guards_.some(m=>hp[m.id]>0)){kst.alone=1;bs[king.id]=(bs[king.id]||0)+2;bd[king.id]=(bd[king.id]||0)-3;if(guards_.length)ap[king.id]++;ev.push({k:"buff",x:king,n:"Alone",alone:1,say:"Attack up, defence down",tg:[{y:king}],ap:ap[king.id]})}
     if(kst.brk){if(hp[king.id]>0)ev.push({k:"break",x:king,by:kst.brk,n:"Broken!",tg:[]});kst.brk=false}
     while(kst.ph<most_&&hp[king.id]>0&&hp[king.id]<=king.max*PHASES[kst.ph]){kst.ph++;if(!KG.mini&&(S.ch||window.THEATRE)){bs[king.id]=(bs[king.id]||0)+1;ap[king.id]++}const o=own.get(king)===A?D:A;if(kst.ph<Math.min(2,most_)&&hp[king.id]<=king.max*PHASES[1])continue;if(!up(o).length)return;kst.stun=0;
-      const f=now_(),q=own.get(king),again=turnAt(king,king.hp,most_)>=kst.ph,mv=[],tg=[],all=(L,b,n)=>{for(const m of L)b[m.id]=(b[m.id]||0)+n};let mvn;
+      const f=now_(),q=own.get(king),again=turnAt(king,king.hp,most_)>=kst.ph||!!king.wu?.includes(kst.ph),mv=[],tg=[],all=(L,b,n)=>{for(const m of L)b[m.id]=(b[m.id]||0)+n};let mvn;
       if(f.quick)ap[king.id]++;if(f.rally)all(up(q).filter(m=>m!==king),bs,f.rally);if(f.chill)all(up(o),bs,-f.chill);if(f.soft)all(up(o),bd,-f.soft);kst.dim=f.dim||0;
       // what only happens the first time, and not again when the next round begins
       if(!again){if(f.mend){const n=Math.min(room(king),Math.round(king.max*f.mend));if(n>0){hp[king.id]+=n;tg.push({y:king,heal:n,left:hp[king.id]})}}if(f.scatter&&free(o).length>1){mv.push(...scatter(o));mvn="all"}if(f.pull&&rear(o).length){place_(rear(o)[0],lead_(o)*ROWS+rowOf(rear(o)[0]),mv);mvn="front"}}
-      // in the last stretch a boss calls whoever has fallen back to their feet, once
-      const back=[];if(!again&&!KG.mini&&kst.ph===2&&!kst.called){const F=guards_.filter(m=>hp[m.id]<=0&&!wide(m)&&!up(q).some(o=>whereIs(o)===whereIs(m))).sort((a,b)=>b.max-a.max).slice(0,guards_.length>3?2:1);if(F.length){kst.called=1;for(const y of F){hp[y.id]=Math.max(1,Math.round(y.max*.45));ap[y.id]=1;gd[y.id]=guardOf(y);open[y.id]=0;back.push({y,left:hp[y.id]})}}}
+      // in the last stretch a boss calls one of the fallen back to their feet, once in the whole fight
+      const back=[];if(!again&&!KG.mini&&kst.ph===2&&!kst.called&&!king.wu?.includes("c")){const F=guards_.filter(m=>hp[m.id]<=0&&!wide(m)&&!up(q).some(o=>whereIs(o)===whereIs(m))).sort((a,b)=>b.max-a.max).slice(0,1);if(F.length){kst.called=1;for(const y of F){hp[y.id]=Math.max(1,Math.round(y.max*.45));ap[y.id]=1;gd[y.id]=guardOf(y);open[y.id]=0;back.push({y,left:hp[y.id]})}}}
       kst.wind={area:f.area||KG.area,tg:marked(),took:0,need:Math.max(6,Math.round(king.max*(KG.mini?.16:.2)))};ev.push({k:"phase",x:king,ph:kst.ph,say:KG.say[kst.ph-1],n:KG.big,area:kst.wind.area,again,turn:KG.turns?.[kst.ph-1]?.[0],f,tell:KG.turns?turnTell(KG,f):"",marks:kst.wind.tg.slice(),tg,...(back.length?{back}:{}),...(mv.length?{mv,mvn}:{}),ap:ap[king.id]})}};
   // changing places. The changes last until the battle ends
   const pin=m=>m===king||wide(m),free=q=>up(q).filter(m=>!pin(m));
@@ -605,4 +605,4 @@ function sim_(A,D,flat,roll=0){let turn=0,init,aim=null;const by_=(m,k)=>picks(m
   turn=2;for(const a of again)if(hp[a.id]>0&&ap[a.id]>0&&up(A).length&&up(D).length){const n=ev.length;act(a);if(!flat)react(n);shift();ignite();muster(A,D);muster(D,A)}
   // time runs out with the blow still hanging: it falls now
   if(king&&kst.wind&&hp[king.id]>0&&up(own.get(king)===A?D:A).length){strike_();shift()}
-  return{ev,hp,dealt,au:Object.fromEntries([...own.keys()].filter(m=>hp[m.id]>0).map(m=>[m.id,lit[m.id]?100:Math.min(99,au[m.id]||0)]))}}
+  return{ev,hp,dealt,wu:Object.fromEntries([...own.keys()].map(m=>[m.id,[...new Set((m.wu||"")+(used["will"+m.id]?"x":"")+(used["will"+m.id+"a"]?"a":"")+(m===king?(kst.called?"c":"")+(kst.ph>0?"1":"")+(kst.ph>1?"2":""):""))].join("")])),au:Object.fromEntries([...own.keys()].filter(m=>hp[m.id]>0).map(m=>[m.id,lit[m.id]?100:Math.min(99,au[m.id]||0)]))}}
