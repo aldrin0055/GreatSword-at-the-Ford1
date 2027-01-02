@@ -2,6 +2,8 @@
 /* The lower screen: draws the buttons the game sends, sends back taps, and passes on the handheld's own buttons, which go to whichever screen was touched last. */
 const gone=()=>!window.FordLink&&document.hidden,C=(()=>{const L=window.FordLink;if(!L)return new BroadcastChannel("ford-second");const c={onmessage:null,postMessage:m=>L.send(JSON.stringify(m))};window.fordGot=s=>c.onmessage?.({data:JSON.parse(s)});return c})(),stage=document.getElementById("stage"),lost=document.getElementById("lost"),full=document.getElementById("full");let v=0,heard=-1e9,kind="";
 document.documentElement.style.setProperty("--planks",`url("${new URL("../img/ui/planks.webp",location.href).href}")`);
+/* one layout for every density: everything is laid out 520 wide and at least 440 high, then enlarged to fill the screen */
+const fit_=()=>{const z=Math.min(innerWidth/520,innerHeight/440);document.body.style.zoom=z;document.documentElement.style.setProperty("--H",innerHeight/z+"px")};fit_();addEventListener("resize",fit_);
 const hi=()=>{if(!gone())C.postMessage({t:"hi",v});lost.hidden=performance.now()-heard<3200;full.hidden=/[?&]app/.test(location.search)||!!document.fullscreenElement||matchMedia("(display-mode:fullscreen)").matches};
 C.onmessage=({data:m})=>{if(m.t==="yo"){heard=performance.now();lost.hidden=true;return}if(m.t==="view")draw(m)};let page=0,shown_=null;
 function draw(m){shown_=m;heard=performance.now();lost.hidden=true;v=m.v;
@@ -19,7 +21,7 @@ if(/[?&]auto/.test(location.search))addEventListener("click",()=>{if(!document.f
 stage.addEventListener("click",e=>{if(e.target.closest("#more")){page++;draw(shown_);return}const b=e.target.closest("[data-dk]");if(!b)return;e.preventDefault();navigator.vibrate?.(12);C.postMessage({t:"tap",v,i:+b.dataset.dk})});
 full.onclick=()=>document.documentElement.requestFullscreen?.().catch(()=>{});
 document.addEventListener("visibilitychange",()=>gone()?C.postMessage({t:"bye"}):hi());addEventListener("pagehide",()=>C.postMessage({t:"bye"}));setInterval(hi,900);hi();
-let was="",beat=0;setInterval(()=>{let p=null;try{p=[...navigator.getGamepads()].find(p=>p&&p.connected)}catch{}if(!p||gone())return;const o={connected:true,mapping:p.mapping,axes:p.axes.map(a=>Math.abs(a)<.2?0:Math.round(a*20)/20),buttons:p.buttons.map(b=>({pressed:b.pressed,value:b.pressed?1:Math.round(b.value*10)/10}))},s=JSON.stringify(o),n=performance.now();if(s!==was||n-beat>200){was=s;beat=n;C.postMessage({t:"pad",p:o})}},16);
+let was="",beat=0;setInterval(()=>{let p=null;try{p=[...navigator.getGamepads()].find(p=>p&&p.connected)}catch{}if(!p||gone())return;const o={connected:true,mapping:p.mapping,axes:p.axes.map(a=>Math.abs(a)<.2?0:Math.round(a*20)/20),buttons:p.buttons.map(b=>({pressed:b.pressed,value:b.pressed?1:Math.round(b.value*10)/10}))},s=JSON.stringify(o),n=performance.now();if(s!==was||n-beat>200){was=s;beat=n;C.postMessage({t:"pad",p:o})}},window.FordLink?33:16);
 // keeps the screen from falling asleep while playing with the buttons above
 let lock=null;const awake=async()=>{try{if(!gone()&&(!lock||lock.released))lock=await navigator.wakeLock?.request("screen")}catch{}};addEventListener("pointerdown",awake);document.addEventListener("visibilitychange",awake);awake();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});

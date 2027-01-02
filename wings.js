@@ -27,7 +27,7 @@ const make=(k,i)=>{const[t]=KIND[k]||["feather"],C=pal(k),c=document.createEleme
   for(let n=0;n<9;n++){const u=.06+n/9*.9;feather(...on(u),rad(92-n*9)-.35*sin(p-.5)*u,14+n*.7,3.1,3,n+20)}
   for(let n=0;n<10;n++){const u=.04+n/10*.96;feather(...on(u),rad(84-n*8)-.3*sin(p-.5)*u,7.5,2.7,4,n+40)}
   line([[0,0],E,w],3.6,C[3]);line([[0,-.6],[E[0],E[1]-.6],[w[0],w[1]-.6]],1.9,C[5])}
- const I=g.getImageData(0,0,c.width,c.height),d=I.data;for(let q=3;q<d.length;q+=4)d[q]=d[q]>118?255:0;g.putImageData(I,0,0);return c};
+ const I=g.getImageData(0,0,c.width,c.height),d=I.data;for(let q=3;q<d.length;q+=4)d[q]=d[q]>118?255:0;g.putImageData(I,0,0);const o=document.createElement("canvas");o.width=c.width;o.height=c.height;o.getContext("2d").drawImage(c,0,0);c.width=c.height=0;return o};
 const get=(k,i)=>{const L=sets[k]??=[];return L[i]??=make(k,i)},warm=k=>{for(let i=0;i<N;i++)setTimeout(()=>get(k,i),60+i*45)};
 // both wings at once. d: 1 when the body looks left; o: 0 closed, 1 open; beat: where in the stroke
 const pair=(g,k,x,y,d,z,o,beat)=>{if(o<=.02)return;const i=((beat*N|0)%N+N)%N,c=get(k,i),S=g.imageSmoothingEnabled;g.imageSmoothingEnabled=false;for(const[s,sx,sy,dx]of[[-1,.78,.94,-5],[1,1,1,3]]){g.save();g.translate(x+d*dx*z,y);g.scale(d*s*sx*z*(.35+.65*o),sy*z*(.55+.45*o));g.rotate((1-o)*1.05);g.drawImage(c,-OX,-OY,W,H);g.restore()}g.imageSmoothingEnabled=S};

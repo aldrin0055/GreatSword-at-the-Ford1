@@ -21,6 +21,8 @@ function look(){const d=top_();dress_(d?.id==="spire"?/^(lobby|over)$/.test(d.da
       return out}
     // the altar: both paths side by side, with the oath under them
     if(r.id==="altar"){const S_=[...r.querySelectorAll("[data-side]")];if(S_.length){out.parts.list=`<div class="paths">${S_.map(b=>copy(b,out)).join("")}</div><div class="foot">${["algo","alx"].map(i=>copy(el(i),out)).join("")}</div>`;return out}}
+    // formations: those that can be chosen now come down; the full list with what is missing stays above
+    if(r.id==="arrays"){const F_=[...r.querySelectorAll(".arrs [data-f]:not([aria-disabled])")].slice(0,10),x=r.querySelector("#arrx");if(F_.length){out.parts.list=`<div class="arrl">${F_.map(b=>copy(b,out)).join("")}</div><div class="foot">${x?copy(x,out).replace(/<\/button>$/,"<span>Done</span></button>"):""}</div>`;return out}}
     const all=[...r.querySelectorAll("button")].filter(b=>shown(b)&&!b.closest(".slot")),text=b=>b.textContent.trim(),brief=all.filter(b=>text(b).length<=18&&!b.querySelector("canvas"));
     // a page with a lot on it stays on the upper screen; only its main buttons come down here
     const few=all.length<=9&&brief.length===all.length,way=b=>b.matches(".go")||/^(close|back|skip|leave|done)\b/i.test(text(b)||b.getAttribute("aria-label")||b.title)||/close/.test(b.id+(b.dataset.ic||"")),
@@ -33,7 +35,7 @@ function look(){const d=top_();dress_(d?.id==="spire"?/^(lobby|over)$/.test(d.da
 let stale=true,seen_t=0;new MutationObserver(()=>{stale=true}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["class","hidden","open","disabled","aria-pressed","aria-checked","aria-disabled","style","data-step"]});
 function send(force){const n_=performance.now();if(!force&&!stale&&!(late&&n_>late)&&n_-seen_t<1000)return;seen_t=n_;const o=look();stale=false;const s=JSON.stringify([o.parts,o.title,o.kind,o.cls]);if(s!==sent||force){sent=s;kept.set(++ver,o.live);kept.delete(ver-4);late=performance.now()+700;return post(o)}if(late&&performance.now()>late){late=0;post(o,true)}}
 let drawn_="";function post(o,again){const pics=o.cv.map(c=>{try{return c.width*c.height>9e4?"":c.toDataURL("image/webp",.85)}catch{return""}}),all_=pics.join();if(again&&all_===drawn_)return;drawn_=all_;C.postMessage({t:"view",v:ver,parts:o.parts,title:o.title,kind:o.kind,cls:o.cls,rest:!!o.rest,note:o.note||"",pics})}
-function set(v){if(on===v)return;on=v;document.body.classList.toggle("decked",v);if(!v)dress_("");clearInterval(tick);if(v){sent="";stale=true;tick=setInterval(()=>{if(performance.now()-heard>3500)return set(false);if(!gone())send()},120)}}
+function set(v){if(on===v)return;on=v;document.body.classList.toggle("decked",v);if(!v)dress_("");clearInterval(tick);if(v){sent="";stale=true;tick=setInterval(()=>{if(performance.now()-heard>3500)return set(false);if(!gone()&&!(typeof fight!=="undefined"&&fight?.busy&&performance.now()-seen_t<450))send()},120)}}
 let tick=0;
 C.onmessage=({data:m})=>{if(gone()&&m.t!=="bye")return;
   if(m.t==="hi"){heard=performance.now();if(!on){set(true);send(true)}else if(m.v!==ver)send(true);C.postMessage({t:"yo"})}

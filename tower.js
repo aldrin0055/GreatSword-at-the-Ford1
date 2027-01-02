@@ -255,7 +255,7 @@ const invite=p=>{if(!full()){join(hire(p,level()));snd("level");done_()}else{run
 const parcel=()=>{const k=run().stock,id=find(S,R()<.25?[0,0]:[.45,.4]);k.p=0;S.bag.push(id);Gear.best(me().m.filter(m=>m.hp>0));run().loot=[{id,who:""}];run().news="Inside the parcel:"};
 const relicCost=f=>80+f*2;
 const done_=()=>{const r=run();if(r.visit&&!r.q?.length){r.visit=0;r.step="doors";r.news="";r.loot=null;return}if(r.wait){r.step="shop";r.news="";return}if(r.then){r.then=0;r.step="relic";r.offer=charms(3);r.news="";return}if(r.q?.length){r.news="";prize(r.q.shift());return}r.loot=null;if(r.hid)return hidden();busy=true;advance();busy=false};
-function go_door(d){const i=run().doors.indexOf(d);walk={i,t:performance.now(),n:run().doors.length};busy=true;const g=()=>{walk=null;busy=false;enter(d)};quick||calm.matches?g():(snd("march"),setTimeout(()=>snd("dodge",{rate:.9}),170),setTimeout(g,900))}
+function go_door(d){if(!run()?.doors)return;const i=run().doors.indexOf(d);walk={i,t:performance.now(),n:run().doors.length};busy=true;const g=()=>{walk=null;busy=false;enter(d)};quick||calm.matches?g():(snd("march"),setTimeout(()=>snd("dodge",{rate:.9}),170),setTimeout(g,900))}
 function choose(i){if(busy||!opts[i]||opts[i].off||opts[i].price>S.coins)return;const o=opts[i],was=run().step;if(!o.price)blip(520);o.go();if(run().step==="doors"&&was==="doors")return;if(!on)return;if(was!=="doors"&&!busy&&run().step!=="fight"){save_();paint(/draft|shop|secret/.test(was)&&run().step===was?i:undefined)}}
 
 /* ---- the window ---- */

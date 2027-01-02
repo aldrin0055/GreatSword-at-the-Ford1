@@ -17,7 +17,7 @@ const FIRE=["#fffbe0","#ffe070","#ff9a30","#e04818","#7c1c14"],E_={
  SAME={rock:"quake",soil:"quake",iron:"steel",bash:"quake",force:"steel",ward:"ice",gale:"violet",star:"light",gilt:"light",lamp:"leaf",bark:"leaf",bloom:"leaf",wax:"crimson",paper:"fire"},of=e=>E_[e]||E_[SAME[e]]||E_.steel;
 const cs=new Map,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const sheet=e=>{if(!on)return null;if(!e[1])return im;let c=cs.get(e);if(c)return c;c=document.createElement("canvas");c.width=im.width;c.height=im.height;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0);const I=g.getImageData(0,0,c.width,c.height),d=I.data,C=e[1].map(rgb),top=e[0]?225:150;
- for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=min(.999,max(0,(d[i]*.4+d[i+1]*.48+d[i+2]*.12-20)/top))*5,a=C[l|0],b=C[(l|0)+1],f=l%1;for(let j=0;j<3;j++)d[i+j]=a[j]+(b[j]-a[j])*f}g.putImageData(I,0,0);cs.set(e,c);return c};
+ for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const l=min(.999,max(0,(d[i]*.4+d[i+1]*.48+d[i+2]*.12-20)/top))*5,a=C[l|0],b=C[(l|0)+1],f=l%1;for(let j=0;j<3;j++)d[i+j]=a[j]+(b[j]-a[j])*f}g.putImageData(I,0,0);const o=document.createElement("canvas");o.width=c.width;o.height=c.height;o.getContext("2d").drawImage(c,0,0);c.width=c.height=0;cs.set(e,o);return o};
 let L=[],S=[],few=false;
 // n pieces out of the ground at x,y
 const fly=(el,x,y,n,t,pow=1)=>{const e=of(el),K=P[e[0]],M=few?44:80;n=few?Math.ceil(n*.6):n;for(let i=0;i<n;i++){const q=K[floor(R()*K.length)],a=-1.57+((i+.5)/n-.5)*2.6+(R()-.5)*.4,s=(130+R()*120)*pow,vx=cos(a)*s*1.05,sp=(R()<.5?-1:1)*(9+R()*9),r=R()*8;let v=-sin(a)*s*1.15+30,u=vx,w=sp,X=x,T=0,turn=0;const H=[];
